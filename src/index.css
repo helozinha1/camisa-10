@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #1A1A1A;
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+/* Paleta Estrita Global: #1A1A1A, #1B5E20, #B7FF00, #FFEA00, #FFFFFF */
+.bg-\[\#090C12\],
+.bg-\[\#111622\],
+.bg-\[\#111622\]\/95,
+.bg-\[\#111622\]\/90,
+.bg-\[\#111622\]\/70,
+.bg-\[\#1A2336\],
+.bg-\[\#1A2336\]\/50,
+.bg-\[\#F2F6FC\],
+.bg-white,
+.bg-white\/95,
+.bg-white\/80,
+.bg-white\/60 {
+  background-color: #1A1A1A !important;
+}
+
+.bg-\[\#0B4F9C\],
+.bg-\[\#073973\],
+.bg-\[\#0d5db8\],
+.bg-\[\#1E293B\],
+.bg-\[\#334155\],
+.bg-\[\#E5EFFC\] {
+  background-color: #1B5E20 !important;
+}
+
+.bg-\[\#22C55E\],
+.bg-\[\#129C52\],
+.bg-\[\#38BDF8\] {
+  background-color: #B7FF00 !important;
+  color: #1A1A1A !important;
+}
+
+.bg-\[\#F5B700\],
+.bg-\[\#e0a800\],
+.bg-\[\#FFF6D6\] {
+  background-color: #FFEA00 !important;
+  color: #1A1A1A !important;
+}
+
+.text-\[\#F8FAFC\],
+.text-\[\#1A2233\],
+.text-\[\#E5EFFC\],
+.text-\[\#94A3B8\],
+.text-\[\#5A6780\] {
+  color: #FFFFFF !important;
+}
+
+.text-\[\#38BDF8\],
+.text-\[\#22C55E\],
+.text-\[\#129C52\],
+.text-\[\#86EFAC\],
+.text-\[\#0B4F9C\] {
+  color: #B7FF00 !important;
+}
+
+.text-\[\#F5B700\] {
+  color: #FFEA00 !important;
+}
+
+.text-\[\#090C12\] {
+  color: #1A1A1A !important;
+}
+
+.border-\[\#1E293B\],
+.border-\[\#DCE5F2\],
+.border-\[\#0B4F9C\] {
+  border-color: #1B5E20 !important;
+}
+
+.border-\[\#38BDF8\],
+.border-\[\#22C55E\] {
+  border-color: #B7FF00 !important;
+}
+
+.border-\[\#F5B700\] {
+  border-color: #FFEA00 !important;
+}
+
+.divide-\[\#1E293B\] > :not([hidden]) ~ :not([hidden]),
+.divide-\[\#DCE5F2\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1B5E20 !important;
+}
+
+/* Scrollbar na paleta oficial */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1B5E20;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B7FF00;
+}

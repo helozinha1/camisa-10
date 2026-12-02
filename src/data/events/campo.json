@@ -1,0 +1,2727 @@
+[
+  {
+    "id": "campo_001",
+    "category": "campo",
+    "title": "Pênalti nos Acréscimos — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, o árbitro marca pênalti aos 46 do segundo tempo. {companheiro_real} olha para você, {sobrenome}, esperando definição.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pegar a bola e assumir a cobrança agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você caminhou até a marca da cal sob gritos da arquibancada. (Repercussão imediata na súmula)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "fama": 2,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Deixar a cobrança para {companheiro_real}",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "{companheiro_real} converteu o chute e agradeceu sua postura coletiva. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{companheiro_real} desperdiçou e a torcida questionou sua omissão.",
+          "attributesDelta": {
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_002",
+    "category": "campo",
+    "title": "Pênalti nos Acréscimos — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, o árbitro marca pênalti aos 46 do segundo tempo. {companheiro_real} olha para você, {sobrenome}, esperando definição.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pegar a bola e assumir a cobrança agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você caminhou até a marca da cal sob gritos da arquibancada. (Clima quente no estádio)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "fama": 2,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Deixar a cobrança para {companheiro_real}",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "{companheiro_real} converteu o chute e agradeceu sua postura coletiva. (Clima quente no estádio)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{companheiro_real} desperdiçou e a torcida questionou sua omissão.",
+          "attributesDelta": {
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_003",
+    "category": "campo",
+    "title": "Pênalti nos Acréscimos — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, o árbitro marca pênalti aos 46 do segundo tempo. {companheiro_real} olha para você, {sobrenome}, esperando definição.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pegar a bola e assumir a cobrança agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você caminhou até a marca da cal sob gritos da arquibancada. (Olheiros acompanhando da tribuna)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "fama": 2,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Deixar a cobrança para {companheiro_real}",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "{companheiro_real} converteu o chute e agradeceu sua postura coletiva. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{companheiro_real} desperdiçou e a torcida questionou sua omissão.",
+          "attributesDelta": {
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_004",
+    "category": "campo",
+    "title": "Pênalti nos Acréscimos — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, o árbitro marca pênalti aos 46 do segundo tempo. {companheiro_real} olha para você, {sobrenome}, esperando definição.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pegar a bola e assumir a cobrança agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você caminhou até a marca da cal sob gritos da arquibancada. (Pressão máxima por resultado)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "fama": 2,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Deixar a cobrança para {companheiro_real}",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "{companheiro_real} converteu o chute e agradeceu sua postura coletiva. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{companheiro_real} desperdiçou e a torcida questionou sua omissão.",
+          "attributesDelta": {
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_005",
+    "category": "campo",
+    "title": "Pênalti nos Acréscimos — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, o árbitro marca pênalti aos 46 do segundo tempo. {companheiro_real} olha para você, {sobrenome}, esperando definição.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pegar a bola e assumir a cobrança agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você caminhou até a marca da cal sob gritos da arquibancada. (Exigência física elevada)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "fama": 2,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Deixar a cobrança para {companheiro_real}",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "{companheiro_real} converteu o chute e agradeceu sua postura coletiva. (Exigência física elevada)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{companheiro_real} desperdiçou e a torcida questionou sua omissão.",
+          "attributesDelta": {
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_006",
+    "category": "campo",
+    "title": "Falta Frontal Perigosa — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, surge uma falta na entrada da área. O técnico {tecnico} pede cruzamento, mas o ângulo favorece chute direto.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Bater colocado buscando o ângulo",
+        "attributeCheck": "chute",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A bola entrou na gaveta! Gol memorável de {sobrenome} pelo {clube_atual}. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 3200
+        },
+        "failOutcome": {
+          "text": "A bola subiu demais e {tecnico} reclamou na beira do campo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      },
+      {
+        "label": "Seguir a orientação e cruzar na área",
+        "attributeCheck": "passe",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Cruzamento preciso na cabeça de {companheiro_real}! Assistência registrada. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "A zaga afastou o cruzamento, mas {tecnico} elogiou sua disciplina tática.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_007",
+    "category": "campo",
+    "title": "Falta Frontal Perigosa — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, surge uma falta na entrada da área. O técnico {tecnico} pede cruzamento, mas o ângulo favorece chute direto.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Bater colocado buscando o ângulo",
+        "attributeCheck": "chute",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A bola entrou na gaveta! Gol memorável de {sobrenome} pelo {clube_atual}. (Clima quente no estádio)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 3200
+        },
+        "failOutcome": {
+          "text": "A bola subiu demais e {tecnico} reclamou na beira do campo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      },
+      {
+        "label": "Seguir a orientação e cruzar na área",
+        "attributeCheck": "passe",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Cruzamento preciso na cabeça de {companheiro_real}! Assistência registrada. (Clima quente no estádio)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "A zaga afastou o cruzamento, mas {tecnico} elogiou sua disciplina tática.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_008",
+    "category": "campo",
+    "title": "Falta Frontal Perigosa — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, surge uma falta na entrada da área. O técnico {tecnico} pede cruzamento, mas o ângulo favorece chute direto.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Bater colocado buscando o ângulo",
+        "attributeCheck": "chute",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A bola entrou na gaveta! Gol memorável de {sobrenome} pelo {clube_atual}. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 3200
+        },
+        "failOutcome": {
+          "text": "A bola subiu demais e {tecnico} reclamou na beira do campo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      },
+      {
+        "label": "Seguir a orientação e cruzar na área",
+        "attributeCheck": "passe",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Cruzamento preciso na cabeça de {companheiro_real}! Assistência registrada. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "A zaga afastou o cruzamento, mas {tecnico} elogiou sua disciplina tática.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_009",
+    "category": "campo",
+    "title": "Falta Frontal Perigosa — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, surge uma falta na entrada da área. O técnico {tecnico} pede cruzamento, mas o ângulo favorece chute direto.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Bater colocado buscando o ângulo",
+        "attributeCheck": "chute",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A bola entrou na gaveta! Gol memorável de {sobrenome} pelo {clube_atual}. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 3200
+        },
+        "failOutcome": {
+          "text": "A bola subiu demais e {tecnico} reclamou na beira do campo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      },
+      {
+        "label": "Seguir a orientação e cruzar na área",
+        "attributeCheck": "passe",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Cruzamento preciso na cabeça de {companheiro_real}! Assistência registrada. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "A zaga afastou o cruzamento, mas {tecnico} elogiou sua disciplina tática.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_010",
+    "category": "campo",
+    "title": "Falta Frontal Perigosa — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, surge uma falta na entrada da área. O técnico {tecnico} pede cruzamento, mas o ângulo favorece chute direto.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Bater colocado buscando o ângulo",
+        "attributeCheck": "chute",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A bola entrou na gaveta! Gol memorável de {sobrenome} pelo {clube_atual}. (Exigência física elevada)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 3200
+        },
+        "failOutcome": {
+          "text": "A bola subiu demais e {tecnico} reclamou na beira do campo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      },
+      {
+        "label": "Seguir a orientação e cruzar na área",
+        "attributeCheck": "passe",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Cruzamento preciso na cabeça de {companheiro_real}! Assistência registrada. (Exigência física elevada)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "A zaga afastou o cruzamento, mas {tecnico} elogiou sua disciplina tática.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_011",
+    "category": "campo",
+    "title": "Dividida Ríspida com Zagueiro — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, o marcador do {rival} deixa as travas da chuteira na sua canela e provoca seu sobrenome em voz alta.",
+    "icon": "icon-yellow-card",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder na bola com arrancada em velocidade",
+        "attributeCheck": "velocidade",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Você deixou o marcador no chão e arrancou aplausos da arquibancada. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "aprovacao_torcida": 4,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O marcador fez falta tática e parou o lance.",
+          "attributesDelta": {
+            "fisico": -3
+          }
+        }
+      },
+      {
+        "label": "Tirar satisfação peitando o adversário",
+        "successChance": 45,
+        "successOutcome": {
+          "text": "A torcida inflamou com sua raça e o adversário recuou intimidado. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "relacao_tecnico": -1
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Chamar o árbitro e manter foco tático",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O adversário recebeu amarelo na jogada seguinte e ficou pendurado. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_012",
+    "category": "campo",
+    "title": "Dividida Ríspida com Zagueiro — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, o marcador do {rival} deixa as travas da chuteira na sua canela e provoca seu sobrenome em voz alta.",
+    "icon": "icon-yellow-card",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder na bola com arrancada em velocidade",
+        "attributeCheck": "velocidade",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Você deixou o marcador no chão e arrancou aplausos da arquibancada. (Clima quente no estádio)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "aprovacao_torcida": 4,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O marcador fez falta tática e parou o lance.",
+          "attributesDelta": {
+            "fisico": -3
+          }
+        }
+      },
+      {
+        "label": "Tirar satisfação peitando o adversário",
+        "successChance": 45,
+        "successOutcome": {
+          "text": "A torcida inflamou com sua raça e o adversário recuou intimidado. (Clima quente no estádio)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "relacao_tecnico": -1
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Chamar o árbitro e manter foco tático",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O adversário recebeu amarelo na jogada seguinte e ficou pendurado. (Clima quente no estádio)",
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_013",
+    "category": "campo",
+    "title": "Dividida Ríspida com Zagueiro — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, o marcador do {rival} deixa as travas da chuteira na sua canela e provoca seu sobrenome em voz alta.",
+    "icon": "icon-yellow-card",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder na bola com arrancada em velocidade",
+        "attributeCheck": "velocidade",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Você deixou o marcador no chão e arrancou aplausos da arquibancada. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "aprovacao_torcida": 4,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O marcador fez falta tática e parou o lance.",
+          "attributesDelta": {
+            "fisico": -3
+          }
+        }
+      },
+      {
+        "label": "Tirar satisfação peitando o adversário",
+        "successChance": 45,
+        "successOutcome": {
+          "text": "A torcida inflamou com sua raça e o adversário recuou intimidado. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "relacao_tecnico": -1
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Chamar o árbitro e manter foco tático",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O adversário recebeu amarelo na jogada seguinte e ficou pendurado. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_014",
+    "category": "campo",
+    "title": "Dividida Ríspida com Zagueiro — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, o marcador do {rival} deixa as travas da chuteira na sua canela e provoca seu sobrenome em voz alta.",
+    "icon": "icon-yellow-card",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder na bola com arrancada em velocidade",
+        "attributeCheck": "velocidade",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Você deixou o marcador no chão e arrancou aplausos da arquibancada. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "aprovacao_torcida": 4,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O marcador fez falta tática e parou o lance.",
+          "attributesDelta": {
+            "fisico": -3
+          }
+        }
+      },
+      {
+        "label": "Tirar satisfação peitando o adversário",
+        "successChance": 45,
+        "successOutcome": {
+          "text": "A torcida inflamou com sua raça e o adversário recuou intimidado. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "relacao_tecnico": -1
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Chamar o árbitro e manter foco tático",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O adversário recebeu amarelo na jogada seguinte e ficou pendurado. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_015",
+    "category": "campo",
+    "title": "Dividida Ríspida com Zagueiro — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, o marcador do {rival} deixa as travas da chuteira na sua canela e provoca seu sobrenome em voz alta.",
+    "icon": "icon-yellow-card",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder na bola com arrancada em velocidade",
+        "attributeCheck": "velocidade",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Você deixou o marcador no chão e arrancou aplausos da arquibancada. (Exigência física elevada)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "aprovacao_torcida": 4,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O marcador fez falta tática e parou o lance.",
+          "attributesDelta": {
+            "fisico": -3
+          }
+        }
+      },
+      {
+        "label": "Tirar satisfação peitando o adversário",
+        "successChance": 45,
+        "successOutcome": {
+          "text": "A torcida inflamou com sua raça e o adversário recuou intimidado. (Exigência física elevada)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "relacao_tecnico": -1
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Chamar o árbitro e manter foco tático",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O adversário recebeu amarelo na jogada seguinte e ficou pendurado. (Exigência física elevada)",
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_016",
+    "category": "campo",
+    "title": "Intensidade Extra no CT — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, após o treino tático no {clube_atual}, o preparador pergunta se você quer sessão extra de finalização.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Treinar 100 finalizações extras",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sua calibragem melhorou visivelmente e {tecnico} anotou sua evolução. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fisico": -5
+          }
+        },
+        "failOutcome": {
+          "text": "Você sentiu fadiga muscular na coxa e precisou de gelo.",
+          "attributesDelta": {
+            "fisico": -10
+          }
+        }
+      },
+      {
+        "label": "Focar em treino de explosão e passes curtos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Seus passes em profundidade ganharam precisão cirúrgica. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "passe": 1,
+            "velocidade": 1,
+            "fisico": -4
+          }
+        }
+      },
+      {
+        "label": "Ir para a crioterapia recuperar o físico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Recuperação muscular completa para a sequência de jogos. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "fisico": 8,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_017",
+    "category": "campo",
+    "title": "Intensidade Extra no CT — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, após o treino tático no {clube_atual}, o preparador pergunta se você quer sessão extra de finalização.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Treinar 100 finalizações extras",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sua calibragem melhorou visivelmente e {tecnico} anotou sua evolução. (Clima quente no estádio)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fisico": -5
+          }
+        },
+        "failOutcome": {
+          "text": "Você sentiu fadiga muscular na coxa e precisou de gelo.",
+          "attributesDelta": {
+            "fisico": -10
+          }
+        }
+      },
+      {
+        "label": "Focar em treino de explosão e passes curtos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Seus passes em profundidade ganharam precisão cirúrgica. (Clima quente no estádio)",
+          "attributesDelta": {
+            "passe": 1,
+            "velocidade": 1,
+            "fisico": -4
+          }
+        }
+      },
+      {
+        "label": "Ir para a crioterapia recuperar o físico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Recuperação muscular completa para a sequência de jogos. (Clima quente no estádio)",
+          "attributesDelta": {
+            "fisico": 8,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_018",
+    "category": "campo",
+    "title": "Intensidade Extra no CT — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, após o treino tático no {clube_atual}, o preparador pergunta se você quer sessão extra de finalização.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Treinar 100 finalizações extras",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sua calibragem melhorou visivelmente e {tecnico} anotou sua evolução. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fisico": -5
+          }
+        },
+        "failOutcome": {
+          "text": "Você sentiu fadiga muscular na coxa e precisou de gelo.",
+          "attributesDelta": {
+            "fisico": -10
+          }
+        }
+      },
+      {
+        "label": "Focar em treino de explosão e passes curtos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Seus passes em profundidade ganharam precisão cirúrgica. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "passe": 1,
+            "velocidade": 1,
+            "fisico": -4
+          }
+        }
+      },
+      {
+        "label": "Ir para a crioterapia recuperar o físico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Recuperação muscular completa para a sequência de jogos. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "fisico": 8,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_019",
+    "category": "campo",
+    "title": "Intensidade Extra no CT — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, após o treino tático no {clube_atual}, o preparador pergunta se você quer sessão extra de finalização.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Treinar 100 finalizações extras",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sua calibragem melhorou visivelmente e {tecnico} anotou sua evolução. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fisico": -5
+          }
+        },
+        "failOutcome": {
+          "text": "Você sentiu fadiga muscular na coxa e precisou de gelo.",
+          "attributesDelta": {
+            "fisico": -10
+          }
+        }
+      },
+      {
+        "label": "Focar em treino de explosão e passes curtos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Seus passes em profundidade ganharam precisão cirúrgica. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "passe": 1,
+            "velocidade": 1,
+            "fisico": -4
+          }
+        }
+      },
+      {
+        "label": "Ir para a crioterapia recuperar o físico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Recuperação muscular completa para a sequência de jogos. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "fisico": 8,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_020",
+    "category": "campo",
+    "title": "Intensidade Extra no CT — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, após o treino tático no {clube_atual}, o preparador pergunta se você quer sessão extra de finalização.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Treinar 100 finalizações extras",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sua calibragem melhorou visivelmente e {tecnico} anotou sua evolução. (Exigência física elevada)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fisico": -5
+          }
+        },
+        "failOutcome": {
+          "text": "Você sentiu fadiga muscular na coxa e precisou de gelo.",
+          "attributesDelta": {
+            "fisico": -10
+          }
+        }
+      },
+      {
+        "label": "Focar em treino de explosão e passes curtos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Seus passes em profundidade ganharam precisão cirúrgica. (Exigência física elevada)",
+          "attributesDelta": {
+            "passe": 1,
+            "velocidade": 1,
+            "fisico": -4
+          }
+        }
+      },
+      {
+        "label": "Ir para a crioterapia recuperar o físico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Recuperação muscular completa para a sequência de jogos. (Exigência física elevada)",
+          "attributesDelta": {
+            "fisico": 8,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_021",
+    "category": "campo",
+    "title": "Desconforto Muscular no Aquecimento — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, minutos antes do apito inicial, você sente uma fisgada leve na posterior da coxa.",
+    "icon": "icon-injury",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Jogar no sacrifício pelo {clube_atual}",
+        "attributeCheck": "fisico",
+        "successChance": 62,
+        "successOutcome": {
+          "text": "Você suportou os 90 minutos com entrega total e ganhou respeito do grupo. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 4,
+            "fisico": -12
+          }
+        },
+        "failOutcome": {
+          "text": "A lesão agravou no primeiro tempo e você precisará de tratamento.",
+          "injuryMonths": 1,
+          "attributesDelta": {
+            "fisico": -18,
+            "felicidade": -6
+          }
+        }
+      },
+      {
+        "label": "Avisar o departamento médico com prudência",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Os médicos evitaram uma lesão grave com fisioterapia preventiva. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_022",
+    "category": "campo",
+    "title": "Desconforto Muscular no Aquecimento — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, minutos antes do apito inicial, você sente uma fisgada leve na posterior da coxa.",
+    "icon": "icon-injury",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Jogar no sacrifício pelo {clube_atual}",
+        "attributeCheck": "fisico",
+        "successChance": 62,
+        "successOutcome": {
+          "text": "Você suportou os 90 minutos com entrega total e ganhou respeito do grupo. (Clima quente no estádio)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 4,
+            "fisico": -12
+          }
+        },
+        "failOutcome": {
+          "text": "A lesão agravou no primeiro tempo e você precisará de tratamento.",
+          "injuryMonths": 1,
+          "attributesDelta": {
+            "fisico": -18,
+            "felicidade": -6
+          }
+        }
+      },
+      {
+        "label": "Avisar o departamento médico com prudência",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Os médicos evitaram uma lesão grave com fisioterapia preventiva. (Clima quente no estádio)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_023",
+    "category": "campo",
+    "title": "Desconforto Muscular no Aquecimento — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, minutos antes do apito inicial, você sente uma fisgada leve na posterior da coxa.",
+    "icon": "icon-injury",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Jogar no sacrifício pelo {clube_atual}",
+        "attributeCheck": "fisico",
+        "successChance": 62,
+        "successOutcome": {
+          "text": "Você suportou os 90 minutos com entrega total e ganhou respeito do grupo. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 4,
+            "fisico": -12
+          }
+        },
+        "failOutcome": {
+          "text": "A lesão agravou no primeiro tempo e você precisará de tratamento.",
+          "injuryMonths": 1,
+          "attributesDelta": {
+            "fisico": -18,
+            "felicidade": -6
+          }
+        }
+      },
+      {
+        "label": "Avisar o departamento médico com prudência",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Os médicos evitaram uma lesão grave com fisioterapia preventiva. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_024",
+    "category": "campo",
+    "title": "Desconforto Muscular no Aquecimento — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, minutos antes do apito inicial, você sente uma fisgada leve na posterior da coxa.",
+    "icon": "icon-injury",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Jogar no sacrifício pelo {clube_atual}",
+        "attributeCheck": "fisico",
+        "successChance": 62,
+        "successOutcome": {
+          "text": "Você suportou os 90 minutos com entrega total e ganhou respeito do grupo. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 4,
+            "fisico": -12
+          }
+        },
+        "failOutcome": {
+          "text": "A lesão agravou no primeiro tempo e você precisará de tratamento.",
+          "injuryMonths": 1,
+          "attributesDelta": {
+            "fisico": -18,
+            "felicidade": -6
+          }
+        }
+      },
+      {
+        "label": "Avisar o departamento médico com prudência",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Os médicos evitaram uma lesão grave com fisioterapia preventiva. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_025",
+    "category": "campo",
+    "title": "Desconforto Muscular no Aquecimento — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, minutos antes do apito inicial, você sente uma fisgada leve na posterior da coxa.",
+    "icon": "icon-injury",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Jogar no sacrifício pelo {clube_atual}",
+        "attributeCheck": "fisico",
+        "successChance": 62,
+        "successOutcome": {
+          "text": "Você suportou os 90 minutos com entrega total e ganhou respeito do grupo. (Exigência física elevada)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 4,
+            "fisico": -12
+          }
+        },
+        "failOutcome": {
+          "text": "A lesão agravou no primeiro tempo e você precisará de tratamento.",
+          "injuryMonths": 1,
+          "attributesDelta": {
+            "fisico": -18,
+            "felicidade": -6
+          }
+        }
+      },
+      {
+        "label": "Avisar o departamento médico com prudência",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Os médicos evitaram uma lesão grave com fisioterapia preventiva. (Exigência física elevada)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_026",
+    "category": "campo",
+    "title": "Contra-Ataque em Superioridade — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, o {clube_atual} recupera a bola aos 41 minutos em um 3 contra 2 mortal. Você conduz pelo meio.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Enfiar passe entre os zagueiros para {companheiro_real}",
+        "attributeCheck": "passe",
+        "successChance": 76,
+        "successOutcome": {
+          "text": "Passe milimétrico que deixou {companheiro_real} na cara do gol! (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O goleiro adversário saiu nos pés do atacante e abafou.",
+          "attributesDelta": {
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "label": "Cortar para dentro e chutar forte da meia-lua",
+        "attributeCheck": "chute",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Bomba indefensável! Seu nome ecoou em todo o estádio. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5
+          },
+          "followersDelta": 2400
+        },
+        "failOutcome": {
+          "text": "A bola raspou a trave esquerda por centímetros.",
+          "attributesDelta": {
+            "relacao_tecnico": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_027",
+    "category": "campo",
+    "title": "Contra-Ataque em Superioridade — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, o {clube_atual} recupera a bola aos 41 minutos em um 3 contra 2 mortal. Você conduz pelo meio.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Enfiar passe entre os zagueiros para {companheiro_real}",
+        "attributeCheck": "passe",
+        "successChance": 76,
+        "successOutcome": {
+          "text": "Passe milimétrico que deixou {companheiro_real} na cara do gol! (Clima quente no estádio)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O goleiro adversário saiu nos pés do atacante e abafou.",
+          "attributesDelta": {
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "label": "Cortar para dentro e chutar forte da meia-lua",
+        "attributeCheck": "chute",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Bomba indefensável! Seu nome ecoou em todo o estádio. (Clima quente no estádio)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5
+          },
+          "followersDelta": 2400
+        },
+        "failOutcome": {
+          "text": "A bola raspou a trave esquerda por centímetros.",
+          "attributesDelta": {
+            "relacao_tecnico": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_028",
+    "category": "campo",
+    "title": "Contra-Ataque em Superioridade — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, o {clube_atual} recupera a bola aos 41 minutos em um 3 contra 2 mortal. Você conduz pelo meio.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Enfiar passe entre os zagueiros para {companheiro_real}",
+        "attributeCheck": "passe",
+        "successChance": 76,
+        "successOutcome": {
+          "text": "Passe milimétrico que deixou {companheiro_real} na cara do gol! (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O goleiro adversário saiu nos pés do atacante e abafou.",
+          "attributesDelta": {
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "label": "Cortar para dentro e chutar forte da meia-lua",
+        "attributeCheck": "chute",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Bomba indefensável! Seu nome ecoou em todo o estádio. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5
+          },
+          "followersDelta": 2400
+        },
+        "failOutcome": {
+          "text": "A bola raspou a trave esquerda por centímetros.",
+          "attributesDelta": {
+            "relacao_tecnico": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_029",
+    "category": "campo",
+    "title": "Contra-Ataque em Superioridade — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, o {clube_atual} recupera a bola aos 41 minutos em um 3 contra 2 mortal. Você conduz pelo meio.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Enfiar passe entre os zagueiros para {companheiro_real}",
+        "attributeCheck": "passe",
+        "successChance": 76,
+        "successOutcome": {
+          "text": "Passe milimétrico que deixou {companheiro_real} na cara do gol! (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O goleiro adversário saiu nos pés do atacante e abafou.",
+          "attributesDelta": {
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "label": "Cortar para dentro e chutar forte da meia-lua",
+        "attributeCheck": "chute",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Bomba indefensável! Seu nome ecoou em todo o estádio. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5
+          },
+          "followersDelta": 2400
+        },
+        "failOutcome": {
+          "text": "A bola raspou a trave esquerda por centímetros.",
+          "attributesDelta": {
+            "relacao_tecnico": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_030",
+    "category": "campo",
+    "title": "Contra-Ataque em Superioridade — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, o {clube_atual} recupera a bola aos 41 minutos em um 3 contra 2 mortal. Você conduz pelo meio.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Enfiar passe entre os zagueiros para {companheiro_real}",
+        "attributeCheck": "passe",
+        "successChance": 76,
+        "successOutcome": {
+          "text": "Passe milimétrico que deixou {companheiro_real} na cara do gol! (Exigência física elevada)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O goleiro adversário saiu nos pés do atacante e abafou.",
+          "attributesDelta": {
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "label": "Cortar para dentro e chutar forte da meia-lua",
+        "attributeCheck": "chute",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Bomba indefensável! Seu nome ecoou em todo o estádio. (Exigência física elevada)",
+          "attributesDelta": {
+            "chute": 1,
+            "fama": 3,
+            "aprovacao_torcida": 5
+          },
+          "followersDelta": 2400
+        },
+        "failOutcome": {
+          "text": "A bola raspou a trave esquerda por centímetros.",
+          "attributesDelta": {
+            "relacao_tecnico": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_031",
+    "category": "campo",
+    "title": "Pressão Alta nos Minutos Finais — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, o {clube_atual} vence por um gol de diferença e o {rival} lança todo o time para a área.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recuar para ajudar na marcação e travar chutes",
+        "attributeCheck": "defesa",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Você bloqueou um chute decisivo na pequena área e garantiu os 3 pontos! (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "defesa": 1,
+            "relacao_tecnico": 5,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Apesar do esforço, a defesa sofreu pressão até o apito final.",
+          "attributesDelta": {
+            "fisico": -5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Ficar aberto no meio-campo esperando o contra-ataque",
+        "attributeCheck": "velocidade",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "Você puxou o contra-ataque fatal que matou o jogo nos acréscimos! (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "fama": 2,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} gritou pedindo para você recompor a linha defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_032",
+    "category": "campo",
+    "title": "Pressão Alta nos Minutos Finais — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, o {clube_atual} vence por um gol de diferença e o {rival} lança todo o time para a área.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recuar para ajudar na marcação e travar chutes",
+        "attributeCheck": "defesa",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Você bloqueou um chute decisivo na pequena área e garantiu os 3 pontos! (Clima quente no estádio)",
+          "attributesDelta": {
+            "defesa": 1,
+            "relacao_tecnico": 5,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Apesar do esforço, a defesa sofreu pressão até o apito final.",
+          "attributesDelta": {
+            "fisico": -5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Ficar aberto no meio-campo esperando o contra-ataque",
+        "attributeCheck": "velocidade",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "Você puxou o contra-ataque fatal que matou o jogo nos acréscimos! (Clima quente no estádio)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "fama": 2,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} gritou pedindo para você recompor a linha defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_033",
+    "category": "campo",
+    "title": "Pressão Alta nos Minutos Finais — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, o {clube_atual} vence por um gol de diferença e o {rival} lança todo o time para a área.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recuar para ajudar na marcação e travar chutes",
+        "attributeCheck": "defesa",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Você bloqueou um chute decisivo na pequena área e garantiu os 3 pontos! (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "defesa": 1,
+            "relacao_tecnico": 5,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Apesar do esforço, a defesa sofreu pressão até o apito final.",
+          "attributesDelta": {
+            "fisico": -5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Ficar aberto no meio-campo esperando o contra-ataque",
+        "attributeCheck": "velocidade",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "Você puxou o contra-ataque fatal que matou o jogo nos acréscimos! (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "fama": 2,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} gritou pedindo para você recompor a linha defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_034",
+    "category": "campo",
+    "title": "Pressão Alta nos Minutos Finais — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, o {clube_atual} vence por um gol de diferença e o {rival} lança todo o time para a área.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recuar para ajudar na marcação e travar chutes",
+        "attributeCheck": "defesa",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Você bloqueou um chute decisivo na pequena área e garantiu os 3 pontos! (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "defesa": 1,
+            "relacao_tecnico": 5,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Apesar do esforço, a defesa sofreu pressão até o apito final.",
+          "attributesDelta": {
+            "fisico": -5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Ficar aberto no meio-campo esperando o contra-ataque",
+        "attributeCheck": "velocidade",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "Você puxou o contra-ataque fatal que matou o jogo nos acréscimos! (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "fama": 2,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} gritou pedindo para você recompor a linha defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_035",
+    "category": "campo",
+    "title": "Pressão Alta nos Minutos Finais — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, o {clube_atual} vence por um gol de diferença e o {rival} lança todo o time para a área.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recuar para ajudar na marcação e travar chutes",
+        "attributeCheck": "defesa",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Você bloqueou um chute decisivo na pequena área e garantiu os 3 pontos! (Exigência física elevada)",
+          "attributesDelta": {
+            "defesa": 1,
+            "relacao_tecnico": 5,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Apesar do esforço, a defesa sofreu pressão até o apito final.",
+          "attributesDelta": {
+            "fisico": -5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Ficar aberto no meio-campo esperando o contra-ataque",
+        "attributeCheck": "velocidade",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "Você puxou o contra-ataque fatal que matou o jogo nos acréscimos! (Exigência física elevada)",
+          "attributesDelta": {
+            "velocidade": 1,
+            "fama": 2,
+            "aprovacao_torcida": 4
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} gritou pedindo para você recompor a linha defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_036",
+    "category": "campo",
+    "title": "Reclamação com a Arbitragem — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, um lance duvidoso na área do {rival} não é revisado pelo árbitro de vídeo.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pressionar o árbitro pedindo revisão no monitor",
+        "successChance": 48,
+        "successOutcome": {
+          "text": "O árbitro foi ao monitor e marcou pênalti para o {clube_atual}! (Repercussão imediata na súmula)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro mandou seguir e advertiu você verbalmente.",
+          "attributesDelta": {
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Acalmar o time e focar na cobrança de escanteio",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Postura madura elogiada pela comissão técnica de {tecnico}. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_037",
+    "category": "campo",
+    "title": "Reclamação com a Arbitragem — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, um lance duvidoso na área do {rival} não é revisado pelo árbitro de vídeo.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pressionar o árbitro pedindo revisão no monitor",
+        "successChance": 48,
+        "successOutcome": {
+          "text": "O árbitro foi ao monitor e marcou pênalti para o {clube_atual}! (Clima quente no estádio)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro mandou seguir e advertiu você verbalmente.",
+          "attributesDelta": {
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Acalmar o time e focar na cobrança de escanteio",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Postura madura elogiada pela comissão técnica de {tecnico}. (Clima quente no estádio)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_038",
+    "category": "campo",
+    "title": "Reclamação com a Arbitragem — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, um lance duvidoso na área do {rival} não é revisado pelo árbitro de vídeo.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pressionar o árbitro pedindo revisão no monitor",
+        "successChance": 48,
+        "successOutcome": {
+          "text": "O árbitro foi ao monitor e marcou pênalti para o {clube_atual}! (Olheiros acompanhando da tribuna)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro mandou seguir e advertiu você verbalmente.",
+          "attributesDelta": {
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Acalmar o time e focar na cobrança de escanteio",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Postura madura elogiada pela comissão técnica de {tecnico}. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_039",
+    "category": "campo",
+    "title": "Reclamação com a Arbitragem — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, um lance duvidoso na área do {rival} não é revisado pelo árbitro de vídeo.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pressionar o árbitro pedindo revisão no monitor",
+        "successChance": 48,
+        "successOutcome": {
+          "text": "O árbitro foi ao monitor e marcou pênalti para o {clube_atual}! (Pressão máxima por resultado)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro mandou seguir e advertiu você verbalmente.",
+          "attributesDelta": {
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Acalmar o time e focar na cobrança de escanteio",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Postura madura elogiada pela comissão técnica de {tecnico}. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_040",
+    "category": "campo",
+    "title": "Reclamação com a Arbitragem — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, um lance duvidoso na área do {rival} não é revisado pelo árbitro de vídeo.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pressionar o árbitro pedindo revisão no monitor",
+        "successChance": 48,
+        "successOutcome": {
+          "text": "O árbitro foi ao monitor e marcou pênalti para o {clube_atual}! (Exigência física elevada)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "aprovacao_torcida": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O árbitro mandou seguir e advertiu você verbalmente.",
+          "attributesDelta": {
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "label": "Acalmar o time e focar na cobrança de escanteio",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Postura madura elogiada pela comissão técnica de {tecnico}. (Exigência física elevada)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_041",
+    "category": "campo",
+    "title": "Olheiro da Seleção na Tribuna — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, a comissão técnica da seleção nacional está no estádio observando seu desempenho pelo {clube_atual}.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Arriscar jogadas individuais de efeito",
+        "attributeCheck": "velocidade",
+        "successChance": 66,
+        "successOutcome": {
+          "text": "Atuação de gala! Seu nome entrou no radar oficial da próxima convocação. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "fama": 5,
+            "chute": 1,
+            "felicidade": 5
+          },
+          "followersDelta": 5500
+        },
+        "failOutcome": {
+          "text": "Você forçou alguns lances e {tecnico} pediu jogo simples.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Jogar com inteligência tática e alta eficiência",
+        "attributeCheck": "passe",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Os analistas destacaram sua maturidade tática e leitura de espaço. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 3,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_042",
+    "category": "campo",
+    "title": "Olheiro da Seleção na Tribuna — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, a comissão técnica da seleção nacional está no estádio observando seu desempenho pelo {clube_atual}.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Arriscar jogadas individuais de efeito",
+        "attributeCheck": "velocidade",
+        "successChance": 66,
+        "successOutcome": {
+          "text": "Atuação de gala! Seu nome entrou no radar oficial da próxima convocação. (Clima quente no estádio)",
+          "attributesDelta": {
+            "fama": 5,
+            "chute": 1,
+            "felicidade": 5
+          },
+          "followersDelta": 5500
+        },
+        "failOutcome": {
+          "text": "Você forçou alguns lances e {tecnico} pediu jogo simples.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Jogar com inteligência tática e alta eficiência",
+        "attributeCheck": "passe",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Os analistas destacaram sua maturidade tática e leitura de espaço. (Clima quente no estádio)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 3,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_043",
+    "category": "campo",
+    "title": "Olheiro da Seleção na Tribuna — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, a comissão técnica da seleção nacional está no estádio observando seu desempenho pelo {clube_atual}.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Arriscar jogadas individuais de efeito",
+        "attributeCheck": "velocidade",
+        "successChance": 66,
+        "successOutcome": {
+          "text": "Atuação de gala! Seu nome entrou no radar oficial da próxima convocação. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "fama": 5,
+            "chute": 1,
+            "felicidade": 5
+          },
+          "followersDelta": 5500
+        },
+        "failOutcome": {
+          "text": "Você forçou alguns lances e {tecnico} pediu jogo simples.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Jogar com inteligência tática e alta eficiência",
+        "attributeCheck": "passe",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Os analistas destacaram sua maturidade tática e leitura de espaço. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 3,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_044",
+    "category": "campo",
+    "title": "Olheiro da Seleção na Tribuna — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, a comissão técnica da seleção nacional está no estádio observando seu desempenho pelo {clube_atual}.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Arriscar jogadas individuais de efeito",
+        "attributeCheck": "velocidade",
+        "successChance": 66,
+        "successOutcome": {
+          "text": "Atuação de gala! Seu nome entrou no radar oficial da próxima convocação. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "fama": 5,
+            "chute": 1,
+            "felicidade": 5
+          },
+          "followersDelta": 5500
+        },
+        "failOutcome": {
+          "text": "Você forçou alguns lances e {tecnico} pediu jogo simples.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Jogar com inteligência tática e alta eficiência",
+        "attributeCheck": "passe",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Os analistas destacaram sua maturidade tática e leitura de espaço. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 3,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_045",
+    "category": "campo",
+    "title": "Olheiro da Seleção na Tribuna — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, a comissão técnica da seleção nacional está no estádio observando seu desempenho pelo {clube_atual}.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Arriscar jogadas individuais de efeito",
+        "attributeCheck": "velocidade",
+        "successChance": 66,
+        "successOutcome": {
+          "text": "Atuação de gala! Seu nome entrou no radar oficial da próxima convocação. (Exigência física elevada)",
+          "attributesDelta": {
+            "fama": 5,
+            "chute": 1,
+            "felicidade": 5
+          },
+          "followersDelta": 5500
+        },
+        "failOutcome": {
+          "text": "Você forçou alguns lances e {tecnico} pediu jogo simples.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Jogar com inteligência tática e alta eficiência",
+        "attributeCheck": "passe",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Os analistas destacaram sua maturidade tática e leitura de espaço. (Exigência física elevada)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 3,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_046",
+    "category": "campo",
+    "title": "Treino de Pênaltis Pós-Expediente — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, o goleiro titular do {clube_atual} desafia você para uma série decisiva no fim do treino.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o desafio na marca da cal agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Hora de testar sua pontaria no gol! (Repercussão imediata na súmula)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "chute": 1
+          }
+        }
+      },
+      {
+        "label": "Agradecer e preservar energia para a rodada",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você poupou as pernas para a partida do fim de semana. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_047",
+    "category": "campo",
+    "title": "Treino de Pênaltis Pós-Expediente — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, o goleiro titular do {clube_atual} desafia você para uma série decisiva no fim do treino.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o desafio na marca da cal agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Hora de testar sua pontaria no gol! (Clima quente no estádio)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "chute": 1
+          }
+        }
+      },
+      {
+        "label": "Agradecer e preservar energia para a rodada",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você poupou as pernas para a partida do fim de semana. (Clima quente no estádio)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_048",
+    "category": "campo",
+    "title": "Treino de Pênaltis Pós-Expediente — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, o goleiro titular do {clube_atual} desafia você para uma série decisiva no fim do treino.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o desafio na marca da cal agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Hora de testar sua pontaria no gol! (Olheiros acompanhando da tribuna)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "chute": 1
+          }
+        }
+      },
+      {
+        "label": "Agradecer e preservar energia para a rodada",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você poupou as pernas para a partida do fim de semana. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_049",
+    "category": "campo",
+    "title": "Treino de Pênaltis Pós-Expediente — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, o goleiro titular do {clube_atual} desafia você para uma série decisiva no fim do treino.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o desafio na marca da cal agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Hora de testar sua pontaria no gol! (Pressão máxima por resultado)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "chute": 1
+          }
+        }
+      },
+      {
+        "label": "Agradecer e preservar energia para a rodada",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você poupou as pernas para a partida do fim de semana. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_050",
+    "category": "campo",
+    "title": "Treino de Pênaltis Pós-Expediente — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, o goleiro titular do {clube_atual} desafia você para uma série decisiva no fim do treino.",
+    "icon": "icon-penalty",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o desafio na marca da cal agora",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Hora de testar sua pontaria no gol! (Exigência física elevada)",
+          "triggerPenalty": true,
+          "attributesDelta": {
+            "chute": 1
+          }
+        }
+      },
+      {
+        "label": "Agradecer e preservar energia para a rodada",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você poupou as pernas para a partida do fim de semana. (Exigência física elevada)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_051",
+    "category": "campo",
+    "title": "Mudança de Esquema Tático — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, {tecnico} testa uma formação mais ofensiva e pede para você flutuar entre as linhas.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abraçar a nova função e estudar vídeos táticos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Sua adaptação rápida impressionou {tecnico} e elevou seu nível. (Repercussão imediata na súmula)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 6
+          }
+        }
+      },
+      {
+        "label": "Pedir para manter sua faixa original do campo",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} aceitou manter seu posicionamento clássico. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} considerou sua resposta pouco flexível.",
+          "attributesDelta": {
+            "relacao_tecnico": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_052",
+    "category": "campo",
+    "title": "Mudança de Esquema Tático — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, {tecnico} testa uma formação mais ofensiva e pede para você flutuar entre as linhas.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abraçar a nova função e estudar vídeos táticos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Sua adaptação rápida impressionou {tecnico} e elevou seu nível. (Clima quente no estádio)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 6
+          }
+        }
+      },
+      {
+        "label": "Pedir para manter sua faixa original do campo",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} aceitou manter seu posicionamento clássico. (Clima quente no estádio)",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} considerou sua resposta pouco flexível.",
+          "attributesDelta": {
+            "relacao_tecnico": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_053",
+    "category": "campo",
+    "title": "Mudança de Esquema Tático — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, {tecnico} testa uma formação mais ofensiva e pede para você flutuar entre as linhas.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abraçar a nova função e estudar vídeos táticos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Sua adaptação rápida impressionou {tecnico} e elevou seu nível. (Olheiros acompanhando da tribuna)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 6
+          }
+        }
+      },
+      {
+        "label": "Pedir para manter sua faixa original do campo",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} aceitou manter seu posicionamento clássico. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} considerou sua resposta pouco flexível.",
+          "attributesDelta": {
+            "relacao_tecnico": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_054",
+    "category": "campo",
+    "title": "Mudança de Esquema Tático — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, {tecnico} testa uma formação mais ofensiva e pede para você flutuar entre as linhas.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abraçar a nova função e estudar vídeos táticos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Sua adaptação rápida impressionou {tecnico} e elevou seu nível. (Pressão máxima por resultado)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 6
+          }
+        }
+      },
+      {
+        "label": "Pedir para manter sua faixa original do campo",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} aceitou manter seu posicionamento clássico. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} considerou sua resposta pouco flexível.",
+          "attributesDelta": {
+            "relacao_tecnico": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_055",
+    "category": "campo",
+    "title": "Mudança de Esquema Tático — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, {tecnico} testa uma formação mais ofensiva e pede para você flutuar entre as linhas.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abraçar a nova função e estudar vídeos táticos",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "Sua adaptação rápida impressionou {tecnico} e elevou seu nível. (Exigência física elevada)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 6
+          }
+        }
+      },
+      {
+        "label": "Pedir para manter sua faixa original do campo",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} aceitou manter seu posicionamento clássico. (Exigência física elevada)",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} considerou sua resposta pouco flexível.",
+          "attributesDelta": {
+            "relacao_tecnico": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_056",
+    "category": "campo",
+    "title": "Bola Parada Ensaiada — Rodada Decisiva",
+    "text": "Em duelo tenso pela {liga}, na véspera do confronto, {companheiro_real} propõe ensaiar uma jogada curta de escanteio.",
+    "icon": "icon-assist",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Repetir a jogada até ficar automática",
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A jogada ensaiada funcionou na partida e gerou lance claro de gol! (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Preferir cobrança fechada direto na primeira trave",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Seus cruzamentos fechados levaram perigo constante à defesa rival. (Repercussão imediata na súmula)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_057",
+    "category": "campo",
+    "title": "Bola Parada Ensaiada — Clássico Regional",
+    "text": "Diante da torcida contra o {rival}, na véspera do confronto, {companheiro_real} propõe ensaiar uma jogada curta de escanteio.",
+    "icon": "icon-assist",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Repetir a jogada até ficar automática",
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A jogada ensaiada funcionou na partida e gerou lance claro de gol! (Clima quente no estádio)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Preferir cobrança fechada direto na primeira trave",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Seus cruzamentos fechados levaram perigo constante à defesa rival. (Clima quente no estádio)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_058",
+    "category": "campo",
+    "title": "Bola Parada Ensaiada — Jogo Noturno",
+    "text": "Sob refletores lotados pelo {clube_atual}, na véspera do confronto, {companheiro_real} propõe ensaiar uma jogada curta de escanteio.",
+    "icon": "icon-assist",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Repetir a jogada até ficar automática",
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A jogada ensaiada funcionou na partida e gerou lance claro de gol! (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Preferir cobrança fechada direto na primeira trave",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Seus cruzamentos fechados levaram perigo constante à defesa rival. (Olheiros acompanhando da tribuna)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_059",
+    "category": "campo",
+    "title": "Bola Parada Ensaiada — Semana de Copa",
+    "text": "Em partida eliminatória do {clube_atual}, na véspera do confronto, {companheiro_real} propõe ensaiar uma jogada curta de escanteio.",
+    "icon": "icon-assist",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Repetir a jogada até ficar automática",
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A jogada ensaiada funcionou na partida e gerou lance claro de gol! (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Preferir cobrança fechada direto na primeira trave",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Seus cruzamentos fechados levaram perigo constante à defesa rival. (Pressão máxima por resultado)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "campo_060",
+    "category": "campo",
+    "title": "Bola Parada Ensaiada — Gramado Pesado",
+    "text": "Com chuva forte no estádio do {clube_atual}, na véspera do confronto, {companheiro_real} propõe ensaiar uma jogada curta de escanteio.",
+    "icon": "icon-assist",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Repetir a jogada até ficar automática",
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A jogada ensaiada funcionou na partida e gerou lance claro de gol! (Exigência física elevada)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Preferir cobrança fechada direto na primeira trave",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Seus cruzamentos fechados levaram perigo constante à defesa rival. (Exigência física elevada)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  }
+]

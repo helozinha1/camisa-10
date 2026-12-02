@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "mercado_001",
+    "category": "mercado",
+    "title": "Empresário Sugere Pedir Valorização Salarial — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, seu agente afirma que seu rendimento atual justifica aumento salarial imediato no {clube_atual}.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar pedido formal de reajuste de 20% à diretoria",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A diretoria reconheceu sua importância e reajustou seu salário mensal! (Movimentação de bastidores)",
+          "salaryPctDelta": 20,
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "O diretor financeiro pediu para aguardar o fim da temporada.",
+          "attributesDelta": {
+            "felicidade": -2,
+            "relacao_tecnico": -1
+          }
+        }
+      },
+      {
+        "label": "Manter o foco em campo e negociar apenas na renovação",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu compromisso e pagou bônus de produtividade. (Movimentação de bastidores)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_002",
+    "category": "mercado",
+    "title": "Empresário Sugere Pedir Valorização Salarial — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, seu agente afirma que seu rendimento atual justifica aumento salarial imediato no {clube_atual}.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar pedido formal de reajuste de 20% à diretoria",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A diretoria reconheceu sua importância e reajustou seu salário mensal! (Valorização de mercado)",
+          "salaryPctDelta": 20,
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "O diretor financeiro pediu para aguardar o fim da temporada.",
+          "attributesDelta": {
+            "felicidade": -2,
+            "relacao_tecnico": -1
+          }
+        }
+      },
+      {
+        "label": "Manter o foco em campo e negociar apenas na renovação",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu compromisso e pagou bônus de produtividade. (Valorização de mercado)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_003",
+    "category": "mercado",
+    "title": "Empresário Sugere Pedir Valorização Salarial — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, seu agente afirma que seu rendimento atual justifica aumento salarial imediato no {clube_atual}.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar pedido formal de reajuste de 20% à diretoria",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A diretoria reconheceu sua importância e reajustou seu salário mensal! (Cotação em alta)",
+          "salaryPctDelta": 20,
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "O diretor financeiro pediu para aguardar o fim da temporada.",
+          "attributesDelta": {
+            "felicidade": -2,
+            "relacao_tecnico": -1
+          }
+        }
+      },
+      {
+        "label": "Manter o foco em campo e negociar apenas na renovação",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu compromisso e pagou bônus de produtividade. (Cotação em alta)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_004",
+    "category": "mercado",
+    "title": "Empresário Sugere Pedir Valorização Salarial — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, seu agente afirma que seu rendimento atual justifica aumento salarial imediato no {clube_atual}.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar pedido formal de reajuste de 20% à diretoria",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A diretoria reconheceu sua importância e reajustou seu salário mensal! (Gestão contratual)",
+          "salaryPctDelta": 20,
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "O diretor financeiro pediu para aguardar o fim da temporada.",
+          "attributesDelta": {
+            "felicidade": -2,
+            "relacao_tecnico": -1
+          }
+        }
+      },
+      {
+        "label": "Manter o foco em campo e negociar apenas na renovação",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu compromisso e pagou bônus de produtividade. (Gestão contratual)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_005",
+    "category": "mercado",
+    "title": "Empresário Sugere Pedir Valorização Salarial — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, seu agente afirma que seu rendimento atual justifica aumento salarial imediato no {clube_atual}.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar pedido formal de reajuste de 20% à diretoria",
+        "successChance": 68,
+        "successOutcome": {
+          "text": "A diretoria reconheceu sua importância e reajustou seu salário mensal! (Interesse de grandes ligas)",
+          "salaryPctDelta": 20,
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "O diretor financeiro pediu para aguardar o fim da temporada.",
+          "attributesDelta": {
+            "felicidade": -2,
+            "relacao_tecnico": -1
+          }
+        }
+      },
+      {
+        "label": "Manter o foco em campo e negociar apenas na renovação",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu compromisso e pagou bônus de produtividade. (Interesse de grandes ligas)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_006",
+    "category": "mercado",
+    "title": "Sondagem do Maior Rival — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, intermediários ligados ao {rival} consultam seu empresário sobre sua multa rescisória.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Rechaçar publicamente qualquer conversa com o {rival}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} cantou seu nome em coro no estádio! (Movimentação de bastidores)",
+          "attributesDelta": {
+            "aprovacao_torcida": 10,
+            "relacao_tecnico": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 5600
+        }
+      },
+      {
+        "label": "Usar a sondagem para pressionar a diretoria por bônus",
+        "successChance": 64,
+        "successOutcome": {
+          "text": "O {clube_atual} depositou luvas de retenção para blindar seu contrato! (Movimentação de bastidores)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "aprovacao_torcida": -2,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O rumor vazou e parte da torcida ficou desconfiada.",
+          "attributesDelta": {
+            "aprovacao_torcida": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_007",
+    "category": "mercado",
+    "title": "Sondagem do Maior Rival — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, intermediários ligados ao {rival} consultam seu empresário sobre sua multa rescisória.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Rechaçar publicamente qualquer conversa com o {rival}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} cantou seu nome em coro no estádio! (Valorização de mercado)",
+          "attributesDelta": {
+            "aprovacao_torcida": 10,
+            "relacao_tecnico": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 5600
+        }
+      },
+      {
+        "label": "Usar a sondagem para pressionar a diretoria por bônus",
+        "successChance": 64,
+        "successOutcome": {
+          "text": "O {clube_atual} depositou luvas de retenção para blindar seu contrato! (Valorização de mercado)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "aprovacao_torcida": -2,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O rumor vazou e parte da torcida ficou desconfiada.",
+          "attributesDelta": {
+            "aprovacao_torcida": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_008",
+    "category": "mercado",
+    "title": "Sondagem do Maior Rival — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, intermediários ligados ao {rival} consultam seu empresário sobre sua multa rescisória.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Rechaçar publicamente qualquer conversa com o {rival}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} cantou seu nome em coro no estádio! (Cotação em alta)",
+          "attributesDelta": {
+            "aprovacao_torcida": 10,
+            "relacao_tecnico": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 5600
+        }
+      },
+      {
+        "label": "Usar a sondagem para pressionar a diretoria por bônus",
+        "successChance": 64,
+        "successOutcome": {
+          "text": "O {clube_atual} depositou luvas de retenção para blindar seu contrato! (Cotação em alta)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "aprovacao_torcida": -2,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O rumor vazou e parte da torcida ficou desconfiada.",
+          "attributesDelta": {
+            "aprovacao_torcida": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_009",
+    "category": "mercado",
+    "title": "Sondagem do Maior Rival — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, intermediários ligados ao {rival} consultam seu empresário sobre sua multa rescisória.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Rechaçar publicamente qualquer conversa com o {rival}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} cantou seu nome em coro no estádio! (Gestão contratual)",
+          "attributesDelta": {
+            "aprovacao_torcida": 10,
+            "relacao_tecnico": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 5600
+        }
+      },
+      {
+        "label": "Usar a sondagem para pressionar a diretoria por bônus",
+        "successChance": 64,
+        "successOutcome": {
+          "text": "O {clube_atual} depositou luvas de retenção para blindar seu contrato! (Gestão contratual)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "aprovacao_torcida": -2,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O rumor vazou e parte da torcida ficou desconfiada.",
+          "attributesDelta": {
+            "aprovacao_torcida": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_010",
+    "category": "mercado",
+    "title": "Sondagem do Maior Rival — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, intermediários ligados ao {rival} consultam seu empresário sobre sua multa rescisória.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Rechaçar publicamente qualquer conversa com o {rival}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} cantou seu nome em coro no estádio! (Interesse de grandes ligas)",
+          "attributesDelta": {
+            "aprovacao_torcida": 10,
+            "relacao_tecnico": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 5600
+        }
+      },
+      {
+        "label": "Usar a sondagem para pressionar a diretoria por bônus",
+        "successChance": 64,
+        "successOutcome": {
+          "text": "O {clube_atual} depositou luvas de retenção para blindar seu contrato! (Interesse de grandes ligas)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "aprovacao_torcida": -2,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O rumor vazou e parte da torcida ficou desconfiada.",
+          "attributesDelta": {
+            "aprovacao_torcida": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_011",
+    "category": "mercado",
+    "title": "Olheiros Europeus no Estádio — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, representantes de clubes europeus vieram a {cidade} observar exclusivamente o camisa {sobrenome}.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Chamar a responsabilidade em todas as jogadas",
+        "attributeCheck": "chute",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Relatório nota 10! Seu valor de mercado disparou internacionalmente. (Movimentação de bastidores)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 8400
+        },
+        "failOutcome": {
+          "text": "Partida discreta, mas seu nome permaneceu na lista de monitoramento.",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Manter seu jogo coletivo habitual sem ansiedade",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Consistência tática muito elogiada pelos olheiros. (Movimentação de bastidores)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 4,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_012",
+    "category": "mercado",
+    "title": "Olheiros Europeus no Estádio — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, representantes de clubes europeus vieram a {cidade} observar exclusivamente o camisa {sobrenome}.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Chamar a responsabilidade em todas as jogadas",
+        "attributeCheck": "chute",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Relatório nota 10! Seu valor de mercado disparou internacionalmente. (Valorização de mercado)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 8400
+        },
+        "failOutcome": {
+          "text": "Partida discreta, mas seu nome permaneceu na lista de monitoramento.",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Manter seu jogo coletivo habitual sem ansiedade",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Consistência tática muito elogiada pelos olheiros. (Valorização de mercado)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 4,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_013",
+    "category": "mercado",
+    "title": "Olheiros Europeus no Estádio — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, representantes de clubes europeus vieram a {cidade} observar exclusivamente o camisa {sobrenome}.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Chamar a responsabilidade em todas as jogadas",
+        "attributeCheck": "chute",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Relatório nota 10! Seu valor de mercado disparou internacionalmente. (Cotação em alta)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 8400
+        },
+        "failOutcome": {
+          "text": "Partida discreta, mas seu nome permaneceu na lista de monitoramento.",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Manter seu jogo coletivo habitual sem ansiedade",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Consistência tática muito elogiada pelos olheiros. (Cotação em alta)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 4,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_014",
+    "category": "mercado",
+    "title": "Olheiros Europeus no Estádio — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, representantes de clubes europeus vieram a {cidade} observar exclusivamente o camisa {sobrenome}.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Chamar a responsabilidade em todas as jogadas",
+        "attributeCheck": "chute",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Relatório nota 10! Seu valor de mercado disparou internacionalmente. (Gestão contratual)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 8400
+        },
+        "failOutcome": {
+          "text": "Partida discreta, mas seu nome permaneceu na lista de monitoramento.",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Manter seu jogo coletivo habitual sem ansiedade",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Consistência tática muito elogiada pelos olheiros. (Gestão contratual)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 4,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_015",
+    "category": "mercado",
+    "title": "Olheiros Europeus no Estádio — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, representantes de clubes europeus vieram a {cidade} observar exclusivamente o camisa {sobrenome}.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Chamar a responsabilidade em todas as jogadas",
+        "attributeCheck": "chute",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "Relatório nota 10! Seu valor de mercado disparou internacionalmente. (Interesse de grandes ligas)",
+          "overallDelta": 1,
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 8400
+        },
+        "failOutcome": {
+          "text": "Partida discreta, mas seu nome permaneceu na lista de monitoramento.",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Manter seu jogo coletivo habitual sem ansiedade",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Consistência tática muito elogiada pelos olheiros. (Interesse de grandes ligas)",
+          "attributesDelta": {
+            "passe": 1,
+            "fama": 4,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_016",
+    "category": "mercado",
+    "title": "Proposta de Patrocínio de Chuteiras — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, uma fornecedora esportiva oferece bônus de R$ {valor} para você testar um modelo exclusivo.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar o teste promocional e usar a chuteira dourada",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "As chuteiras novas deram sorte e o bônus entrou na conta! (Movimentação de bastidores)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "chute": 1,
+            "felicidade": 3
+          },
+          "followersDelta": 3800
+        }
+      },
+      {
+        "label": "Manter seu modelo atual já amaciado",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Conforto e segurança preservados nos jogos. (Movimentação de bastidores)",
+          "attributesDelta": {
+            "fisico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_017",
+    "category": "mercado",
+    "title": "Proposta de Patrocínio de Chuteiras — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, uma fornecedora esportiva oferece bônus de R$ {valor} para você testar um modelo exclusivo.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar o teste promocional e usar a chuteira dourada",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "As chuteiras novas deram sorte e o bônus entrou na conta! (Valorização de mercado)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "chute": 1,
+            "felicidade": 3
+          },
+          "followersDelta": 3800
+        }
+      },
+      {
+        "label": "Manter seu modelo atual já amaciado",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Conforto e segurança preservados nos jogos. (Valorização de mercado)",
+          "attributesDelta": {
+            "fisico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_018",
+    "category": "mercado",
+    "title": "Proposta de Patrocínio de Chuteiras — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, uma fornecedora esportiva oferece bônus de R$ {valor} para você testar um modelo exclusivo.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar o teste promocional e usar a chuteira dourada",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "As chuteiras novas deram sorte e o bônus entrou na conta! (Cotação em alta)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "chute": 1,
+            "felicidade": 3
+          },
+          "followersDelta": 3800
+        }
+      },
+      {
+        "label": "Manter seu modelo atual já amaciado",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Conforto e segurança preservados nos jogos. (Cotação em alta)",
+          "attributesDelta": {
+            "fisico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_019",
+    "category": "mercado",
+    "title": "Proposta de Patrocínio de Chuteiras — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, uma fornecedora esportiva oferece bônus de R$ {valor} para você testar um modelo exclusivo.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar o teste promocional e usar a chuteira dourada",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "As chuteiras novas deram sorte e o bônus entrou na conta! (Gestão contratual)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "chute": 1,
+            "felicidade": 3
+          },
+          "followersDelta": 3800
+        }
+      },
+      {
+        "label": "Manter seu modelo atual já amaciado",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Conforto e segurança preservados nos jogos. (Gestão contratual)",
+          "attributesDelta": {
+            "fisico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_020",
+    "category": "mercado",
+    "title": "Proposta de Patrocínio de Chuteiras — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, uma fornecedora esportiva oferece bônus de R$ {valor} para você testar um modelo exclusivo.",
+    "icon": "icon-boot",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar o teste promocional e usar a chuteira dourada",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "As chuteiras novas deram sorte e o bônus entrou na conta! (Interesse de grandes ligas)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "chute": 1,
+            "felicidade": 3
+          },
+          "followersDelta": 3800
+        }
+      },
+      {
+        "label": "Manter seu modelo atual já amaciado",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Conforto e segurança preservados nos jogos. (Interesse de grandes ligas)",
+          "attributesDelta": {
+            "fisico": 3,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_021",
+    "category": "mercado",
+    "title": "Cláusula de Metas por Gols e Assistências — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, o diretor executivo do {clube_atual} propõe um aditivo contratual focado em metas ofensivas.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar meta audaciosa com prêmio imediato",
+        "attributeCheck": "chute",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Meta batida nas rodadas seguintes! Prêmio creditado integralmente. (Movimentação de bastidores)",
+          "balanceDelta": 18000,
+          "attributesDelta": {
+            "chute": 1,
+            "felicidade": 5,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Faltou um gol para o bônus máximo, mas você recebeu metade.",
+          "balanceDelta": 6000
+        }
+      },
+      {
+        "label": "Optar por bônus fixo de participação em jogos",
+        "successChance": 98,
+        "successOutcome": {
+          "text": "Valor garantido pela sua frequência nas partidas. (Movimentação de bastidores)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_022",
+    "category": "mercado",
+    "title": "Cláusula de Metas por Gols e Assistências — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, o diretor executivo do {clube_atual} propõe um aditivo contratual focado em metas ofensivas.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar meta audaciosa com prêmio imediato",
+        "attributeCheck": "chute",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Meta batida nas rodadas seguintes! Prêmio creditado integralmente. (Valorização de mercado)",
+          "balanceDelta": 18000,
+          "attributesDelta": {
+            "chute": 1,
+            "felicidade": 5,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Faltou um gol para o bônus máximo, mas você recebeu metade.",
+          "balanceDelta": 6000
+        }
+      },
+      {
+        "label": "Optar por bônus fixo de participação em jogos",
+        "successChance": 98,
+        "successOutcome": {
+          "text": "Valor garantido pela sua frequência nas partidas. (Valorização de mercado)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_023",
+    "category": "mercado",
+    "title": "Cláusula de Metas por Gols e Assistências — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, o diretor executivo do {clube_atual} propõe um aditivo contratual focado em metas ofensivas.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar meta audaciosa com prêmio imediato",
+        "attributeCheck": "chute",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Meta batida nas rodadas seguintes! Prêmio creditado integralmente. (Cotação em alta)",
+          "balanceDelta": 18000,
+          "attributesDelta": {
+            "chute": 1,
+            "felicidade": 5,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Faltou um gol para o bônus máximo, mas você recebeu metade.",
+          "balanceDelta": 6000
+        }
+      },
+      {
+        "label": "Optar por bônus fixo de participação em jogos",
+        "successChance": 98,
+        "successOutcome": {
+          "text": "Valor garantido pela sua frequência nas partidas. (Cotação em alta)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_024",
+    "category": "mercado",
+    "title": "Cláusula de Metas por Gols e Assistências — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, o diretor executivo do {clube_atual} propõe um aditivo contratual focado em metas ofensivas.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar meta audaciosa com prêmio imediato",
+        "attributeCheck": "chute",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Meta batida nas rodadas seguintes! Prêmio creditado integralmente. (Gestão contratual)",
+          "balanceDelta": 18000,
+          "attributesDelta": {
+            "chute": 1,
+            "felicidade": 5,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Faltou um gol para o bônus máximo, mas você recebeu metade.",
+          "balanceDelta": 6000
+        }
+      },
+      {
+        "label": "Optar por bônus fixo de participação em jogos",
+        "successChance": 98,
+        "successOutcome": {
+          "text": "Valor garantido pela sua frequência nas partidas. (Gestão contratual)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_025",
+    "category": "mercado",
+    "title": "Cláusula de Metas por Gols e Assistências — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, o diretor executivo do {clube_atual} propõe um aditivo contratual focado em metas ofensivas.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar meta audaciosa com prêmio imediato",
+        "attributeCheck": "chute",
+        "successChance": 74,
+        "successOutcome": {
+          "text": "Meta batida nas rodadas seguintes! Prêmio creditado integralmente. (Interesse de grandes ligas)",
+          "balanceDelta": 18000,
+          "attributesDelta": {
+            "chute": 1,
+            "felicidade": 5,
+            "fama": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Faltou um gol para o bônus máximo, mas você recebeu metade.",
+          "balanceDelta": 6000
+        }
+      },
+      {
+        "label": "Optar por bônus fixo de participação em jogos",
+        "successChance": 98,
+        "successOutcome": {
+          "text": "Valor garantido pela sua frequência nas partidas. (Interesse de grandes ligas)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_026",
+    "category": "mercado",
+    "title": "Troca de Empresário no Mercado — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, um mega-agente internacional convida você para integrar o escritório dele sem custo inicial.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Migrar para a agência internacional buscando grandes contratos",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O novo agente já renegociou suas luvas comerciais com sucesso! (Movimentação de bastidores)",
+          "balanceDelta": 14000,
+          "salaryPctDelta": 10,
+          "attributesDelta": {
+            "fama": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A transição gerou ruído temporário com a diretoria atual.",
+          "attributesDelta": {
+            "relacao_tecnico": -2,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Manter lealdade ao seu empresário de início de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu empresário redobrou a dedicação e fechou ação local. (Movimentação de bastidores)",
+          "balanceDelta": 7000,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_027",
+    "category": "mercado",
+    "title": "Troca de Empresário no Mercado — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, um mega-agente internacional convida você para integrar o escritório dele sem custo inicial.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Migrar para a agência internacional buscando grandes contratos",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O novo agente já renegociou suas luvas comerciais com sucesso! (Valorização de mercado)",
+          "balanceDelta": 14000,
+          "salaryPctDelta": 10,
+          "attributesDelta": {
+            "fama": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A transição gerou ruído temporário com a diretoria atual.",
+          "attributesDelta": {
+            "relacao_tecnico": -2,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Manter lealdade ao seu empresário de início de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu empresário redobrou a dedicação e fechou ação local. (Valorização de mercado)",
+          "balanceDelta": 7000,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_028",
+    "category": "mercado",
+    "title": "Troca de Empresário no Mercado — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, um mega-agente internacional convida você para integrar o escritório dele sem custo inicial.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Migrar para a agência internacional buscando grandes contratos",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O novo agente já renegociou suas luvas comerciais com sucesso! (Cotação em alta)",
+          "balanceDelta": 14000,
+          "salaryPctDelta": 10,
+          "attributesDelta": {
+            "fama": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A transição gerou ruído temporário com a diretoria atual.",
+          "attributesDelta": {
+            "relacao_tecnico": -2,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Manter lealdade ao seu empresário de início de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu empresário redobrou a dedicação e fechou ação local. (Cotação em alta)",
+          "balanceDelta": 7000,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_029",
+    "category": "mercado",
+    "title": "Troca de Empresário no Mercado — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, um mega-agente internacional convida você para integrar o escritório dele sem custo inicial.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Migrar para a agência internacional buscando grandes contratos",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O novo agente já renegociou suas luvas comerciais com sucesso! (Gestão contratual)",
+          "balanceDelta": 14000,
+          "salaryPctDelta": 10,
+          "attributesDelta": {
+            "fama": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A transição gerou ruído temporário com a diretoria atual.",
+          "attributesDelta": {
+            "relacao_tecnico": -2,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Manter lealdade ao seu empresário de início de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu empresário redobrou a dedicação e fechou ação local. (Gestão contratual)",
+          "balanceDelta": 7000,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_030",
+    "category": "mercado",
+    "title": "Troca de Empresário no Mercado — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, um mega-agente internacional convida você para integrar o escritório dele sem custo inicial.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Migrar para a agência internacional buscando grandes contratos",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O novo agente já renegociou suas luvas comerciais com sucesso! (Interesse de grandes ligas)",
+          "balanceDelta": 14000,
+          "salaryPctDelta": 10,
+          "attributesDelta": {
+            "fama": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A transição gerou ruído temporário com a diretoria atual.",
+          "attributesDelta": {
+            "relacao_tecnico": -2,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Manter lealdade ao seu empresário de início de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu empresário redobrou a dedicação e fechou ação local. (Interesse de grandes ligas)",
+          "balanceDelta": 7000,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_031",
+    "category": "mercado",
+    "title": "Convite para Embaixador do Clube — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, o marketing do {clube_atual} quer usar sua imagem nos outdoors da campanha de sócios.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar ser o rosto oficial da campanha (Bônus R$ {valor})",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Campanha histórica! O clube bateu meta de sócios e premiou você. (Movimentação de bastidores)",
+          "balanceDelta": 10500,
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5
+          },
+          "followersDelta": 6200
+        }
+      },
+      {
+        "label": "Sugerir dividir a campanha com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto elogiado por todo o vestiário. (Movimentação de bastidores)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_032",
+    "category": "mercado",
+    "title": "Convite para Embaixador do Clube — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, o marketing do {clube_atual} quer usar sua imagem nos outdoors da campanha de sócios.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar ser o rosto oficial da campanha (Bônus R$ {valor})",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Campanha histórica! O clube bateu meta de sócios e premiou você. (Valorização de mercado)",
+          "balanceDelta": 10500,
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5
+          },
+          "followersDelta": 6200
+        }
+      },
+      {
+        "label": "Sugerir dividir a campanha com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto elogiado por todo o vestiário. (Valorização de mercado)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_033",
+    "category": "mercado",
+    "title": "Convite para Embaixador do Clube — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, o marketing do {clube_atual} quer usar sua imagem nos outdoors da campanha de sócios.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar ser o rosto oficial da campanha (Bônus R$ {valor})",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Campanha histórica! O clube bateu meta de sócios e premiou você. (Cotação em alta)",
+          "balanceDelta": 10500,
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5
+          },
+          "followersDelta": 6200
+        }
+      },
+      {
+        "label": "Sugerir dividir a campanha com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto elogiado por todo o vestiário. (Cotação em alta)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_034",
+    "category": "mercado",
+    "title": "Convite para Embaixador do Clube — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, o marketing do {clube_atual} quer usar sua imagem nos outdoors da campanha de sócios.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar ser o rosto oficial da campanha (Bônus R$ {valor})",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Campanha histórica! O clube bateu meta de sócios e premiou você. (Gestão contratual)",
+          "balanceDelta": 10500,
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5
+          },
+          "followersDelta": 6200
+        }
+      },
+      {
+        "label": "Sugerir dividir a campanha com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto elogiado por todo o vestiário. (Gestão contratual)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_035",
+    "category": "mercado",
+    "title": "Convite para Embaixador do Clube — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, o marketing do {clube_atual} quer usar sua imagem nos outdoors da campanha de sócios.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar ser o rosto oficial da campanha (Bônus R$ {valor})",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Campanha histórica! O clube bateu meta de sócios e premiou você. (Interesse de grandes ligas)",
+          "balanceDelta": 10500,
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5
+          },
+          "followersDelta": 6200
+        }
+      },
+      {
+        "label": "Sugerir dividir a campanha com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto elogiado por todo o vestiário. (Interesse de grandes ligas)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_036",
+    "category": "mercado",
+    "title": "Proposta do Futebol Árabe / Asiático — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, um fundo estrangeiro acena com luvas milionárias imediatas caso você force saída do {clube_atual}.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e reafirmar projeto esportivo na {liga}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida exaltaram sua ambição competitiva! (Movimentação de bastidores)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 7,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Ouvir a proposta e negociar valorização no {clube_atual}",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "O {clube_atual} cobriu parte da oferta aumentando seu salário! (Movimentação de bastidores)",
+          "salaryPctDelta": 15,
+          "balanceDelta": 12000
+        },
+        "failOutcome": {
+          "text": "A diretoria não gostou da pressão no meio do campeonato.",
+          "attributesDelta": {
+            "relacao_tecnico": -3,
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_037",
+    "category": "mercado",
+    "title": "Proposta do Futebol Árabe / Asiático — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, um fundo estrangeiro acena com luvas milionárias imediatas caso você force saída do {clube_atual}.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e reafirmar projeto esportivo na {liga}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida exaltaram sua ambição competitiva! (Valorização de mercado)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 7,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Ouvir a proposta e negociar valorização no {clube_atual}",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "O {clube_atual} cobriu parte da oferta aumentando seu salário! (Valorização de mercado)",
+          "salaryPctDelta": 15,
+          "balanceDelta": 12000
+        },
+        "failOutcome": {
+          "text": "A diretoria não gostou da pressão no meio do campeonato.",
+          "attributesDelta": {
+            "relacao_tecnico": -3,
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_038",
+    "category": "mercado",
+    "title": "Proposta do Futebol Árabe / Asiático — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, um fundo estrangeiro acena com luvas milionárias imediatas caso você force saída do {clube_atual}.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e reafirmar projeto esportivo na {liga}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida exaltaram sua ambição competitiva! (Cotação em alta)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 7,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Ouvir a proposta e negociar valorização no {clube_atual}",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "O {clube_atual} cobriu parte da oferta aumentando seu salário! (Cotação em alta)",
+          "salaryPctDelta": 15,
+          "balanceDelta": 12000
+        },
+        "failOutcome": {
+          "text": "A diretoria não gostou da pressão no meio do campeonato.",
+          "attributesDelta": {
+            "relacao_tecnico": -3,
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_039",
+    "category": "mercado",
+    "title": "Proposta do Futebol Árabe / Asiático — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, um fundo estrangeiro acena com luvas milionárias imediatas caso você force saída do {clube_atual}.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e reafirmar projeto esportivo na {liga}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida exaltaram sua ambição competitiva! (Gestão contratual)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 7,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Ouvir a proposta e negociar valorização no {clube_atual}",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "O {clube_atual} cobriu parte da oferta aumentando seu salário! (Gestão contratual)",
+          "salaryPctDelta": 15,
+          "balanceDelta": 12000
+        },
+        "failOutcome": {
+          "text": "A diretoria não gostou da pressão no meio do campeonato.",
+          "attributesDelta": {
+            "relacao_tecnico": -3,
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_040",
+    "category": "mercado",
+    "title": "Proposta do Futebol Árabe / Asiático — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, um fundo estrangeiro acena com luvas milionárias imediatas caso você force saída do {clube_atual}.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e reafirmar projeto esportivo na {liga}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida exaltaram sua ambição competitiva! (Interesse de grandes ligas)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 7,
+            "fama": 3
+          }
+        }
+      },
+      {
+        "label": "Ouvir a proposta e negociar valorização no {clube_atual}",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "O {clube_atual} cobriu parte da oferta aumentando seu salário! (Interesse de grandes ligas)",
+          "salaryPctDelta": 15,
+          "balanceDelta": 12000
+        },
+        "failOutcome": {
+          "text": "A diretoria não gostou da pressão no meio do campeonato.",
+          "attributesDelta": {
+            "relacao_tecnico": -3,
+            "aprovacao_torcida": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_041",
+    "category": "mercado",
+    "title": "Intercâmbio de Pré-Temporada — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, seu staff oferece um laboratório de biomecânica de elite durante a folga por R$ 6.000.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 6.000 no treinamento de alta performance",
+        "requiresMinBalance": 6000,
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seus índices físicos e técnicos deram um salto impressionante! (Movimentação de bastidores)",
+          "balanceDelta": -6000,
+          "overallDelta": 1,
+          "attributesDelta": {
+            "velocidade": 2,
+            "chute": 1,
+            "fisico": 6
+          }
+        }
+      },
+      {
+        "label": "Treinar apenas nas instalações do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Boa manutenção física sem custos extras. (Movimentação de bastidores)",
+          "attributesDelta": {
+            "fisico": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_042",
+    "category": "mercado",
+    "title": "Intercâmbio de Pré-Temporada — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, seu staff oferece um laboratório de biomecânica de elite durante a folga por R$ 6.000.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 6.000 no treinamento de alta performance",
+        "requiresMinBalance": 6000,
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seus índices físicos e técnicos deram um salto impressionante! (Valorização de mercado)",
+          "balanceDelta": -6000,
+          "overallDelta": 1,
+          "attributesDelta": {
+            "velocidade": 2,
+            "chute": 1,
+            "fisico": 6
+          }
+        }
+      },
+      {
+        "label": "Treinar apenas nas instalações do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Boa manutenção física sem custos extras. (Valorização de mercado)",
+          "attributesDelta": {
+            "fisico": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_043",
+    "category": "mercado",
+    "title": "Intercâmbio de Pré-Temporada — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, seu staff oferece um laboratório de biomecânica de elite durante a folga por R$ 6.000.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 6.000 no treinamento de alta performance",
+        "requiresMinBalance": 6000,
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seus índices físicos e técnicos deram um salto impressionante! (Cotação em alta)",
+          "balanceDelta": -6000,
+          "overallDelta": 1,
+          "attributesDelta": {
+            "velocidade": 2,
+            "chute": 1,
+            "fisico": 6
+          }
+        }
+      },
+      {
+        "label": "Treinar apenas nas instalações do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Boa manutenção física sem custos extras. (Cotação em alta)",
+          "attributesDelta": {
+            "fisico": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_044",
+    "category": "mercado",
+    "title": "Intercâmbio de Pré-Temporada — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, seu staff oferece um laboratório de biomecânica de elite durante a folga por R$ 6.000.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 6.000 no treinamento de alta performance",
+        "requiresMinBalance": 6000,
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seus índices físicos e técnicos deram um salto impressionante! (Gestão contratual)",
+          "balanceDelta": -6000,
+          "overallDelta": 1,
+          "attributesDelta": {
+            "velocidade": 2,
+            "chute": 1,
+            "fisico": 6
+          }
+        }
+      },
+      {
+        "label": "Treinar apenas nas instalações do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Boa manutenção física sem custos extras. (Gestão contratual)",
+          "attributesDelta": {
+            "fisico": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_045",
+    "category": "mercado",
+    "title": "Intercâmbio de Pré-Temporada — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, seu staff oferece um laboratório de biomecânica de elite durante a folga por R$ 6.000.",
+    "icon": "icon-speed",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 6.000 no treinamento de alta performance",
+        "requiresMinBalance": 6000,
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seus índices físicos e técnicos deram um salto impressionante! (Interesse de grandes ligas)",
+          "balanceDelta": -6000,
+          "overallDelta": 1,
+          "attributesDelta": {
+            "velocidade": 2,
+            "chute": 1,
+            "fisico": 6
+          }
+        }
+      },
+      {
+        "label": "Treinar apenas nas instalações do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Boa manutenção física sem custos extras. (Interesse de grandes ligas)",
+          "attributesDelta": {
+            "fisico": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_046",
+    "category": "mercado",
+    "title": "Renovação Antecipada de Contrato — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, a diretoria do {clube_atual} chama você para estender o vínculo com aumento e luvas.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar renovação com luvas e aumento salarial de 15%",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Contrato assinado! Torcida comemora sua permanência no {clube_atual}. (Movimentação de bastidores)",
+          "balanceDelta": 16000,
+          "salaryPctDelta": 15,
+          "attributesDelta": {
+            "aprovacao_torcida": 6,
+            "felicidade": 5,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Deixar em aberto para avaliar ofertas na janela",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você manteve flexibilidade total para a próxima janela de transferências. (Movimentação de bastidores)",
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_047",
+    "category": "mercado",
+    "title": "Renovação Antecipada de Contrato — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, a diretoria do {clube_atual} chama você para estender o vínculo com aumento e luvas.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar renovação com luvas e aumento salarial de 15%",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Contrato assinado! Torcida comemora sua permanência no {clube_atual}. (Valorização de mercado)",
+          "balanceDelta": 16000,
+          "salaryPctDelta": 15,
+          "attributesDelta": {
+            "aprovacao_torcida": 6,
+            "felicidade": 5,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Deixar em aberto para avaliar ofertas na janela",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você manteve flexibilidade total para a próxima janela de transferências. (Valorização de mercado)",
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_048",
+    "category": "mercado",
+    "title": "Renovação Antecipada de Contrato — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, a diretoria do {clube_atual} chama você para estender o vínculo com aumento e luvas.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar renovação com luvas e aumento salarial de 15%",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Contrato assinado! Torcida comemora sua permanência no {clube_atual}. (Cotação em alta)",
+          "balanceDelta": 16000,
+          "salaryPctDelta": 15,
+          "attributesDelta": {
+            "aprovacao_torcida": 6,
+            "felicidade": 5,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Deixar em aberto para avaliar ofertas na janela",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você manteve flexibilidade total para a próxima janela de transferências. (Cotação em alta)",
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_049",
+    "category": "mercado",
+    "title": "Renovação Antecipada de Contrato — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, a diretoria do {clube_atual} chama você para estender o vínculo com aumento e luvas.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar renovação com luvas e aumento salarial de 15%",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Contrato assinado! Torcida comemora sua permanência no {clube_atual}. (Gestão contratual)",
+          "balanceDelta": 16000,
+          "salaryPctDelta": 15,
+          "attributesDelta": {
+            "aprovacao_torcida": 6,
+            "felicidade": 5,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Deixar em aberto para avaliar ofertas na janela",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você manteve flexibilidade total para a próxima janela de transferências. (Gestão contratual)",
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_050",
+    "category": "mercado",
+    "title": "Renovação Antecipada de Contrato — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, a diretoria do {clube_atual} chama você para estender o vínculo com aumento e luvas.",
+    "icon": "icon-contract",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assinar renovação com luvas e aumento salarial de 15%",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Contrato assinado! Torcida comemora sua permanência no {clube_atual}. (Interesse de grandes ligas)",
+          "balanceDelta": 16000,
+          "salaryPctDelta": 15,
+          "attributesDelta": {
+            "aprovacao_torcida": 6,
+            "felicidade": 5,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Deixar em aberto para avaliar ofertas na janela",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você manteve flexibilidade total para a próxima janela de transferências. (Interesse de grandes ligas)",
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_051",
+    "category": "mercado",
+    "title": "Licenciamento de Produtos Oficiais — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, uma marca de artigos esportivos quer lançar uma linha assinada \"{sobrenome} Pro\".",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aprovar a linha e receber royalties adiantados",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "As vendas esgotaram no primeiro lote! (Movimentação de bastidores)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7100
+        }
+      },
+      {
+        "label": "Exigir participação maior nas vendas futuras",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A marca aceitou pagar um pacote recorde para ter sua assinatura! (Movimentação de bastidores)",
+          "balanceDelta": 24000,
+          "attributesDelta": {
+            "fama": 7
+          }
+        },
+        "failOutcome": {
+          "text": "A negociação travou e ficou apenas no acordo básico.",
+          "balanceDelta": 6500
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_052",
+    "category": "mercado",
+    "title": "Licenciamento de Produtos Oficiais — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, uma marca de artigos esportivos quer lançar uma linha assinada \"{sobrenome} Pro\".",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aprovar a linha e receber royalties adiantados",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "As vendas esgotaram no primeiro lote! (Valorização de mercado)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7100
+        }
+      },
+      {
+        "label": "Exigir participação maior nas vendas futuras",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A marca aceitou pagar um pacote recorde para ter sua assinatura! (Valorização de mercado)",
+          "balanceDelta": 24000,
+          "attributesDelta": {
+            "fama": 7
+          }
+        },
+        "failOutcome": {
+          "text": "A negociação travou e ficou apenas no acordo básico.",
+          "balanceDelta": 6500
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_053",
+    "category": "mercado",
+    "title": "Licenciamento de Produtos Oficiais — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, uma marca de artigos esportivos quer lançar uma linha assinada \"{sobrenome} Pro\".",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aprovar a linha e receber royalties adiantados",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "As vendas esgotaram no primeiro lote! (Cotação em alta)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7100
+        }
+      },
+      {
+        "label": "Exigir participação maior nas vendas futuras",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A marca aceitou pagar um pacote recorde para ter sua assinatura! (Cotação em alta)",
+          "balanceDelta": 24000,
+          "attributesDelta": {
+            "fama": 7
+          }
+        },
+        "failOutcome": {
+          "text": "A negociação travou e ficou apenas no acordo básico.",
+          "balanceDelta": 6500
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_054",
+    "category": "mercado",
+    "title": "Licenciamento de Produtos Oficiais — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, uma marca de artigos esportivos quer lançar uma linha assinada \"{sobrenome} Pro\".",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aprovar a linha e receber royalties adiantados",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "As vendas esgotaram no primeiro lote! (Gestão contratual)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7100
+        }
+      },
+      {
+        "label": "Exigir participação maior nas vendas futuras",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A marca aceitou pagar um pacote recorde para ter sua assinatura! (Gestão contratual)",
+          "balanceDelta": 24000,
+          "attributesDelta": {
+            "fama": 7
+          }
+        },
+        "failOutcome": {
+          "text": "A negociação travou e ficou apenas no acordo básico.",
+          "balanceDelta": 6500
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_055",
+    "category": "mercado",
+    "title": "Licenciamento de Produtos Oficiais — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, uma marca de artigos esportivos quer lançar uma linha assinada \"{sobrenome} Pro\".",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aprovar a linha e receber royalties adiantados",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "As vendas esgotaram no primeiro lote! (Interesse de grandes ligas)",
+          "balanceDelta": 15000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7100
+        }
+      },
+      {
+        "label": "Exigir participação maior nas vendas futuras",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A marca aceitou pagar um pacote recorde para ter sua assinatura! (Interesse de grandes ligas)",
+          "balanceDelta": 24000,
+          "attributesDelta": {
+            "fama": 7
+          }
+        },
+        "failOutcome": {
+          "text": "A negociação travou e ficou apenas no acordo básico.",
+          "balanceDelta": 6500
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_056",
+    "category": "mercado",
+    "title": "Convocação para Jogo Festivo de Estrelas — Janela de Transferências",
+    "text": "Com o mercado agitado na {liga}, organizadores convidam você para o Jogo das Estrelas com grandes craques da {liga}.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar e dar show de habilidade para as câmeras",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "Seus dribles e gols viraram destaque em todos os canais esportivos! (Movimentação de bastidores)",
+          "balanceDelta": 8000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5,
+            "passe": 1
+          },
+          "followersDelta": 8900
+        }
+      },
+      {
+        "label": "Jogar apenas 30 minutos para evitar desgaste",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Presença VIP cumprida com segurança física. (Movimentação de bastidores)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3,
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_057",
+    "category": "mercado",
+    "title": "Convocação para Jogo Festivo de Estrelas — Reunião com Empresário",
+    "text": "Em ligação confidencial do seu agente, organizadores convidam você para o Jogo das Estrelas com grandes craques da {liga}.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar e dar show de habilidade para as câmeras",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "Seus dribles e gols viraram destaque em todos os canais esportivos! (Valorização de mercado)",
+          "balanceDelta": 8000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5,
+            "passe": 1
+          },
+          "followersDelta": 8900
+        }
+      },
+      {
+        "label": "Jogar apenas 30 minutos para evitar desgaste",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Presença VIP cumprida com segurança física. (Valorização de mercado)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3,
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_058",
+    "category": "mercado",
+    "title": "Convocação para Jogo Festivo de Estrelas — Sondagem Internacional",
+    "text": "Após relatório de scouts sobre o {clube_atual}, organizadores convidam você para o Jogo das Estrelas com grandes craques da {liga}.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar e dar show de habilidade para as câmeras",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "Seus dribles e gols viraram destaque em todos os canais esportivos! (Cotação em alta)",
+          "balanceDelta": 8000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5,
+            "passe": 1
+          },
+          "followersDelta": 8900
+        }
+      },
+      {
+        "label": "Jogar apenas 30 minutos para evitar desgaste",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Presença VIP cumprida com segurança física. (Cotação em alta)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3,
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_059",
+    "category": "mercado",
+    "title": "Convocação para Jogo Festivo de Estrelas — Bastidores da Diretoria",
+    "text": "No departamento de futebol do {clube_atual}, organizadores convidam você para o Jogo das Estrelas com grandes craques da {liga}.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar e dar show de habilidade para as câmeras",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "Seus dribles e gols viraram destaque em todos os canais esportivos! (Gestão contratual)",
+          "balanceDelta": 8000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5,
+            "passe": 1
+          },
+          "followersDelta": 8900
+        }
+      },
+      {
+        "label": "Jogar apenas 30 minutos para evitar desgaste",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Presença VIP cumprida com segurança física. (Gestão contratual)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3,
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mercado_060",
+    "category": "mercado",
+    "title": "Convocação para Jogo Festivo de Estrelas — Radar de Clubes",
+    "text": "Com seu nome em destaque na temporada, organizadores convidam você para o Jogo das Estrelas com grandes craques da {liga}.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar e dar show de habilidade para as câmeras",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "Seus dribles e gols viraram destaque em todos os canais esportivos! (Interesse de grandes ligas)",
+          "balanceDelta": 8000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5,
+            "passe": 1
+          },
+          "followersDelta": 8900
+        }
+      },
+      {
+        "label": "Jogar apenas 30 minutos para evitar desgaste",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Presença VIP cumprida com segurança física. (Interesse de grandes ligas)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3,
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  }
+]

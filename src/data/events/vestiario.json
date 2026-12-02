@@ -1,0 +1,2252 @@
+[
+  {
+    "id": "vestiario_001",
+    "category": "vestiario",
+    "title": "Disputa Direta por Titularidade — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, {companheiro_real} comenta com o grupo que não pretende ceder vaga no 11 inicial de {tecnico}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Elogiar o colega e dizer que a disputa ajuda o {clube_atual}",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O elenco aplaudiu sua postura profissional e {tecnico} gostou da maturidade. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Garantir que seus números falarão mais alto em campo",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Sua confiança contagiou os titulares e elevou sua moral. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "Alguns veteranos acharam o tom provocativo.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_002",
+    "category": "vestiario",
+    "title": "Disputa Direta por Titularidade — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, {companheiro_real} comenta com o grupo que não pretende ceder vaga no 11 inicial de {tecnico}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Elogiar o colega e dizer que a disputa ajuda o {clube_atual}",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O elenco aplaudiu sua postura profissional e {tecnico} gostou da maturidade. (Coesão do grupo)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Garantir que seus números falarão mais alto em campo",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Sua confiança contagiou os titulares e elevou sua moral. (Coesão do grupo)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "Alguns veteranos acharam o tom provocativo.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_003",
+    "category": "vestiario",
+    "title": "Disputa Direta por Titularidade — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, {companheiro_real} comenta com o grupo que não pretende ceder vaga no 11 inicial de {tecnico}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Elogiar o colega e dizer que a disputa ajuda o {clube_atual}",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O elenco aplaudiu sua postura profissional e {tecnico} gostou da maturidade. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Garantir que seus números falarão mais alto em campo",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Sua confiança contagiou os titulares e elevou sua moral. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "Alguns veteranos acharam o tom provocativo.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_004",
+    "category": "vestiario",
+    "title": "Disputa Direta por Titularidade — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, {companheiro_real} comenta com o grupo que não pretende ceder vaga no 11 inicial de {tecnico}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Elogiar o colega e dizer que a disputa ajuda o {clube_atual}",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O elenco aplaudiu sua postura profissional e {tecnico} gostou da maturidade. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Garantir que seus números falarão mais alto em campo",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Sua confiança contagiou os titulares e elevou sua moral. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "Alguns veteranos acharam o tom provocativo.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_005",
+    "category": "vestiario",
+    "title": "Disputa Direta por Titularidade — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, {companheiro_real} comenta com o grupo que não pretende ceder vaga no 11 inicial de {tecnico}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Elogiar o colega e dizer que a disputa ajuda o {clube_atual}",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O elenco aplaudiu sua postura profissional e {tecnico} gostou da maturidade. (Liderança sob pressão)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Garantir que seus números falarão mais alto em campo",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Sua confiança contagiou os titulares e elevou sua moral. (Liderança sob pressão)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "Alguns veteranos acharam o tom provocativo.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_006",
+    "category": "vestiario",
+    "title": "Resenha e Música no Vestiário — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, {companheiro_real} entrega a caixa de som para você escolher a playlist antes de entrar em campo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Colocar o som favorito da maioria do elenco",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "O vestiário entrou em campo leve e entrosado! (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter fone individual e foco silencioso",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "{tecnico} elogiou sua concentração absoluta antes do jogo. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "relacao_tecnico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_007",
+    "category": "vestiario",
+    "title": "Resenha e Música no Vestiário — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, {companheiro_real} entrega a caixa de som para você escolher a playlist antes de entrar em campo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Colocar o som favorito da maioria do elenco",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "O vestiário entrou em campo leve e entrosado! (Coesão do grupo)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter fone individual e foco silencioso",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "{tecnico} elogiou sua concentração absoluta antes do jogo. (Coesão do grupo)",
+          "attributesDelta": {
+            "relacao_tecnico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_008",
+    "category": "vestiario",
+    "title": "Resenha e Música no Vestiário — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, {companheiro_real} entrega a caixa de som para você escolher a playlist antes de entrar em campo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Colocar o som favorito da maioria do elenco",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "O vestiário entrou em campo leve e entrosado! (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter fone individual e foco silencioso",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "{tecnico} elogiou sua concentração absoluta antes do jogo. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "relacao_tecnico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_009",
+    "category": "vestiario",
+    "title": "Resenha e Música no Vestiário — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, {companheiro_real} entrega a caixa de som para você escolher a playlist antes de entrar em campo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Colocar o som favorito da maioria do elenco",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "O vestiário entrou em campo leve e entrosado! (Relacionamento com colegas)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter fone individual e foco silencioso",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "{tecnico} elogiou sua concentração absoluta antes do jogo. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "relacao_tecnico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_010",
+    "category": "vestiario",
+    "title": "Resenha e Música no Vestiário — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, {companheiro_real} entrega a caixa de som para você escolher a playlist antes de entrar em campo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Colocar o som favorito da maioria do elenco",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "O vestiário entrou em campo leve e entrosado! (Liderança sob pressão)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter fone individual e foco silencioso",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "{tecnico} elogiou sua concentração absoluta antes do jogo. (Liderança sob pressão)",
+          "attributesDelta": {
+            "relacao_tecnico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_011",
+    "category": "vestiario",
+    "title": "Churrasco de Integração do Elenco — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, os líderes do {clube_atual} organizam um jantar para unir o time e pedem contribuição de R$ {valor}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contribuir e patrocinar a sobremesa da equipe",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você virou referência de companheirismo dentro do {clube_atual}. (Ambiente interno do elenco)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "felicidade": 6,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 2
+          }
+        }
+      },
+      {
+        "label": "Comparecer sem gastar além do básico",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Presença marcada e boa conversa com a comissão técnica. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_012",
+    "category": "vestiario",
+    "title": "Churrasco de Integração do Elenco — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, os líderes do {clube_atual} organizam um jantar para unir o time e pedem contribuição de R$ {valor}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contribuir e patrocinar a sobremesa da equipe",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você virou referência de companheirismo dentro do {clube_atual}. (Coesão do grupo)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "felicidade": 6,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 2
+          }
+        }
+      },
+      {
+        "label": "Comparecer sem gastar além do básico",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Presença marcada e boa conversa com a comissão técnica. (Coesão do grupo)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_013",
+    "category": "vestiario",
+    "title": "Churrasco de Integração do Elenco — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, os líderes do {clube_atual} organizam um jantar para unir o time e pedem contribuição de R$ {valor}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contribuir e patrocinar a sobremesa da equipe",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você virou referência de companheirismo dentro do {clube_atual}. (Hierarquia de vestiário)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "felicidade": 6,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 2
+          }
+        }
+      },
+      {
+        "label": "Comparecer sem gastar além do básico",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Presença marcada e boa conversa com a comissão técnica. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_014",
+    "category": "vestiario",
+    "title": "Churrasco de Integração do Elenco — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, os líderes do {clube_atual} organizam um jantar para unir o time e pedem contribuição de R$ {valor}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contribuir e patrocinar a sobremesa da equipe",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você virou referência de companheirismo dentro do {clube_atual}. (Relacionamento com colegas)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "felicidade": 6,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 2
+          }
+        }
+      },
+      {
+        "label": "Comparecer sem gastar além do básico",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Presença marcada e boa conversa com a comissão técnica. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_015",
+    "category": "vestiario",
+    "title": "Churrasco de Integração do Elenco — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, os líderes do {clube_atual} organizam um jantar para unir o time e pedem contribuição de R$ {valor}.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contribuir e patrocinar a sobremesa da equipe",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você virou referência de companheirismo dentro do {clube_atual}. (Liderança sob pressão)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "felicidade": 6,
+            "relacao_tecnico": 4,
+            "aprovacao_torcida": 2
+          }
+        }
+      },
+      {
+        "label": "Comparecer sem gastar além do básico",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Presença marcada e boa conversa com a comissão técnica. (Liderança sob pressão)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_016",
+    "category": "vestiario",
+    "title": "Conversa Individual com o Treinador — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, {tecnico} chama você na sala da comissão para avaliar seu comprometimento tático na temporada.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir mais minutos e responsabilidade nas bolas paradas",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "{tecnico} gostou da ambição e prometeu mais protagonismo. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} pediu paciência e mais entrega nos treinos defensivos.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Perguntar onde pode evoluir para ajudar o esquema",
+        "successChance": 96,
+        "successOutcome": {
+          "text": "{tecnico} passou dicas valiosas de posicionamento que elevaram seu jogo. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "relacao_tecnico": 7,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_017",
+    "category": "vestiario",
+    "title": "Conversa Individual com o Treinador — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, {tecnico} chama você na sala da comissão para avaliar seu comprometimento tático na temporada.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir mais minutos e responsabilidade nas bolas paradas",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "{tecnico} gostou da ambição e prometeu mais protagonismo. (Coesão do grupo)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} pediu paciência e mais entrega nos treinos defensivos.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Perguntar onde pode evoluir para ajudar o esquema",
+        "successChance": 96,
+        "successOutcome": {
+          "text": "{tecnico} passou dicas valiosas de posicionamento que elevaram seu jogo. (Coesão do grupo)",
+          "attributesDelta": {
+            "relacao_tecnico": 7,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_018",
+    "category": "vestiario",
+    "title": "Conversa Individual com o Treinador — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, {tecnico} chama você na sala da comissão para avaliar seu comprometimento tático na temporada.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir mais minutos e responsabilidade nas bolas paradas",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "{tecnico} gostou da ambição e prometeu mais protagonismo. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} pediu paciência e mais entrega nos treinos defensivos.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Perguntar onde pode evoluir para ajudar o esquema",
+        "successChance": 96,
+        "successOutcome": {
+          "text": "{tecnico} passou dicas valiosas de posicionamento que elevaram seu jogo. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "relacao_tecnico": 7,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_019",
+    "category": "vestiario",
+    "title": "Conversa Individual com o Treinador — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, {tecnico} chama você na sala da comissão para avaliar seu comprometimento tático na temporada.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir mais minutos e responsabilidade nas bolas paradas",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "{tecnico} gostou da ambição e prometeu mais protagonismo. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} pediu paciência e mais entrega nos treinos defensivos.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Perguntar onde pode evoluir para ajudar o esquema",
+        "successChance": 96,
+        "successOutcome": {
+          "text": "{tecnico} passou dicas valiosas de posicionamento que elevaram seu jogo. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "relacao_tecnico": 7,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_020",
+    "category": "vestiario",
+    "title": "Conversa Individual com o Treinador — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, {tecnico} chama você na sala da comissão para avaliar seu comprometimento tático na temporada.",
+    "icon": "icon-coach",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir mais minutos e responsabilidade nas bolas paradas",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "{tecnico} gostou da ambição e prometeu mais protagonismo. (Liderança sob pressão)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} pediu paciência e mais entrega nos treinos defensivos.",
+          "attributesDelta": {
+            "relacao_tecnico": -2
+          }
+        }
+      },
+      {
+        "label": "Perguntar onde pode evoluir para ajudar o esquema",
+        "successChance": 96,
+        "successOutcome": {
+          "text": "{tecnico} passou dicas valiosas de posicionamento que elevaram seu jogo. (Liderança sob pressão)",
+          "attributesDelta": {
+            "relacao_tecnico": 7,
+            "passe": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_021",
+    "category": "vestiario",
+    "title": "Jovem da Base Pedindo Conselho — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, um garoto recém-promovido ao profissional do {clube_atual} pede dicas para lidar com a pressão.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ficar após o treino orientando o jovem atleta",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu perfil de liderança no vestiário. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Recomendar que ele foque apenas no preparador físico",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Conselho direto sem comprometer seu tempo de descanso. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_022",
+    "category": "vestiario",
+    "title": "Jovem da Base Pedindo Conselho — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, um garoto recém-promovido ao profissional do {clube_atual} pede dicas para lidar com a pressão.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ficar após o treino orientando o jovem atleta",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu perfil de liderança no vestiário. (Coesão do grupo)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Recomendar que ele foque apenas no preparador físico",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Conselho direto sem comprometer seu tempo de descanso. (Coesão do grupo)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_023",
+    "category": "vestiario",
+    "title": "Jovem da Base Pedindo Conselho — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, um garoto recém-promovido ao profissional do {clube_atual} pede dicas para lidar com a pressão.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ficar após o treino orientando o jovem atleta",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu perfil de liderança no vestiário. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Recomendar que ele foque apenas no preparador físico",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Conselho direto sem comprometer seu tempo de descanso. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_024",
+    "category": "vestiario",
+    "title": "Jovem da Base Pedindo Conselho — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, um garoto recém-promovido ao profissional do {clube_atual} pede dicas para lidar com a pressão.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ficar após o treino orientando o jovem atleta",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu perfil de liderança no vestiário. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Recomendar que ele foque apenas no preparador físico",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Conselho direto sem comprometer seu tempo de descanso. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_025",
+    "category": "vestiario",
+    "title": "Jovem da Base Pedindo Conselho — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, um garoto recém-promovido ao profissional do {clube_atual} pede dicas para lidar com a pressão.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ficar após o treino orientando o jovem atleta",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A diretoria elogiou seu perfil de liderança no vestiário. (Liderança sob pressão)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "felicidade": 4,
+            "fama": 2
+          }
+        }
+      },
+      {
+        "label": "Recomendar que ele foque apenas no preparador físico",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Conselho direto sem comprometer seu tempo de descanso. (Liderança sob pressão)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_026",
+    "category": "vestiario",
+    "title": "Discussão Tática no Intervalo — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, o {clube_atual} sofre gols de contra-ataque e {companheiro_real} reclama da cobertura pelo seu setor.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assumir o ajuste e combinar dobra de marcação",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O setor fechou no segundo tempo e {tecnico} destacou sua leitura. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "defesa": 1
+          }
+        }
+      },
+      {
+        "label": "Rebater mostrando que você estava livre para receber na frente",
+        "successChance": 60,
+        "successOutcome": {
+          "text": "{tecnico} concordou e pediu bolas rápidas em você. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} encerrou a discussão exigindo solidariedade defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_027",
+    "category": "vestiario",
+    "title": "Discussão Tática no Intervalo — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, o {clube_atual} sofre gols de contra-ataque e {companheiro_real} reclama da cobertura pelo seu setor.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assumir o ajuste e combinar dobra de marcação",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O setor fechou no segundo tempo e {tecnico} destacou sua leitura. (Coesão do grupo)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "defesa": 1
+          }
+        }
+      },
+      {
+        "label": "Rebater mostrando que você estava livre para receber na frente",
+        "successChance": 60,
+        "successOutcome": {
+          "text": "{tecnico} concordou e pediu bolas rápidas em você. (Coesão do grupo)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} encerrou a discussão exigindo solidariedade defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_028",
+    "category": "vestiario",
+    "title": "Discussão Tática no Intervalo — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, o {clube_atual} sofre gols de contra-ataque e {companheiro_real} reclama da cobertura pelo seu setor.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assumir o ajuste e combinar dobra de marcação",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O setor fechou no segundo tempo e {tecnico} destacou sua leitura. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "defesa": 1
+          }
+        }
+      },
+      {
+        "label": "Rebater mostrando que você estava livre para receber na frente",
+        "successChance": 60,
+        "successOutcome": {
+          "text": "{tecnico} concordou e pediu bolas rápidas em você. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} encerrou a discussão exigindo solidariedade defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_029",
+    "category": "vestiario",
+    "title": "Discussão Tática no Intervalo — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, o {clube_atual} sofre gols de contra-ataque e {companheiro_real} reclama da cobertura pelo seu setor.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assumir o ajuste e combinar dobra de marcação",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O setor fechou no segundo tempo e {tecnico} destacou sua leitura. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "defesa": 1
+          }
+        }
+      },
+      {
+        "label": "Rebater mostrando que você estava livre para receber na frente",
+        "successChance": 60,
+        "successOutcome": {
+          "text": "{tecnico} concordou e pediu bolas rápidas em você. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} encerrou a discussão exigindo solidariedade defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_030",
+    "category": "vestiario",
+    "title": "Discussão Tática no Intervalo — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, o {clube_atual} sofre gols de contra-ataque e {companheiro_real} reclama da cobertura pelo seu setor.",
+    "icon": "icon-whistle",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Assumir o ajuste e combinar dobra de marcação",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "O setor fechou no segundo tempo e {tecnico} destacou sua leitura. (Liderança sob pressão)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "defesa": 1
+          }
+        }
+      },
+      {
+        "label": "Rebater mostrando que você estava livre para receber na frente",
+        "successChance": 60,
+        "successOutcome": {
+          "text": "{tecnico} concordou e pediu bolas rápidas em você. (Liderança sob pressão)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} encerrou a discussão exigindo solidariedade defensiva.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_031",
+    "category": "vestiario",
+    "title": "Bicho Extra da Diretoria — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, o presidente do {clube_atual} entra no vestiário prometendo bônus de R$ {valor} por vitória na sequência.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Discursar motivando o grupo a buscar a vitória",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O time venceu e o bônus caiu direto na sua conta bancária! (Ambiente interno do elenco)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O jogo terminou empatado, mas sua liderança foi notada.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter foco silencioso na sua preparação individual",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você fez partida segura e recebeu bônus parcial de desempenho. (Ambiente interno do elenco)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_032",
+    "category": "vestiario",
+    "title": "Bicho Extra da Diretoria — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, o presidente do {clube_atual} entra no vestiário prometendo bônus de R$ {valor} por vitória na sequência.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Discursar motivando o grupo a buscar a vitória",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O time venceu e o bônus caiu direto na sua conta bancária! (Coesão do grupo)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O jogo terminou empatado, mas sua liderança foi notada.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter foco silencioso na sua preparação individual",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você fez partida segura e recebeu bônus parcial de desempenho. (Coesão do grupo)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_033",
+    "category": "vestiario",
+    "title": "Bicho Extra da Diretoria — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, o presidente do {clube_atual} entra no vestiário prometendo bônus de R$ {valor} por vitória na sequência.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Discursar motivando o grupo a buscar a vitória",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O time venceu e o bônus caiu direto na sua conta bancária! (Hierarquia de vestiário)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O jogo terminou empatado, mas sua liderança foi notada.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter foco silencioso na sua preparação individual",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você fez partida segura e recebeu bônus parcial de desempenho. (Hierarquia de vestiário)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_034",
+    "category": "vestiario",
+    "title": "Bicho Extra da Diretoria — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, o presidente do {clube_atual} entra no vestiário prometendo bônus de R$ {valor} por vitória na sequência.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Discursar motivando o grupo a buscar a vitória",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O time venceu e o bônus caiu direto na sua conta bancária! (Relacionamento com colegas)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O jogo terminou empatado, mas sua liderança foi notada.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter foco silencioso na sua preparação individual",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você fez partida segura e recebeu bônus parcial de desempenho. (Relacionamento com colegas)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_035",
+    "category": "vestiario",
+    "title": "Bicho Extra da Diretoria — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, o presidente do {clube_atual} entra no vestiário prometendo bônus de R$ {valor} por vitória na sequência.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Discursar motivando o grupo a buscar a vitória",
+        "successChance": 82,
+        "successOutcome": {
+          "text": "O time venceu e o bônus caiu direto na sua conta bancária! (Liderança sob pressão)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "relacao_tecnico": 3
+          }
+        },
+        "failOutcome": {
+          "text": "O jogo terminou empatado, mas sua liderança foi notada.",
+          "attributesDelta": {
+            "relacao_tecnico": 2
+          }
+        }
+      },
+      {
+        "label": "Manter foco silencioso na sua preparação individual",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você fez partida segura e recebeu bônus parcial de desempenho. (Liderança sob pressão)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_036",
+    "category": "vestiario",
+    "title": "Fisioterapia e Prevenção — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, o fisioterapeuta do {clube_atual} sugere um protocolo novo de fortalecimento de tornozelo.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Adotar o protocolo completo todas as manhãs",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seu vigor físico atingiu excelente nível para a temporada. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "fisico": 10,
+            "velocidade": 1
+          }
+        }
+      },
+      {
+        "label": "Fazer apenas a sessão padrão obrigatória",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rotina mantida sem desgaste extra. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_037",
+    "category": "vestiario",
+    "title": "Fisioterapia e Prevenção — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, o fisioterapeuta do {clube_atual} sugere um protocolo novo de fortalecimento de tornozelo.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Adotar o protocolo completo todas as manhãs",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seu vigor físico atingiu excelente nível para a temporada. (Coesão do grupo)",
+          "attributesDelta": {
+            "fisico": 10,
+            "velocidade": 1
+          }
+        }
+      },
+      {
+        "label": "Fazer apenas a sessão padrão obrigatória",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rotina mantida sem desgaste extra. (Coesão do grupo)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_038",
+    "category": "vestiario",
+    "title": "Fisioterapia e Prevenção — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, o fisioterapeuta do {clube_atual} sugere um protocolo novo de fortalecimento de tornozelo.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Adotar o protocolo completo todas as manhãs",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seu vigor físico atingiu excelente nível para a temporada. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "fisico": 10,
+            "velocidade": 1
+          }
+        }
+      },
+      {
+        "label": "Fazer apenas a sessão padrão obrigatória",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rotina mantida sem desgaste extra. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_039",
+    "category": "vestiario",
+    "title": "Fisioterapia e Prevenção — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, o fisioterapeuta do {clube_atual} sugere um protocolo novo de fortalecimento de tornozelo.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Adotar o protocolo completo todas as manhãs",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seu vigor físico atingiu excelente nível para a temporada. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "fisico": 10,
+            "velocidade": 1
+          }
+        }
+      },
+      {
+        "label": "Fazer apenas a sessão padrão obrigatória",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rotina mantida sem desgaste extra. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_040",
+    "category": "vestiario",
+    "title": "Fisioterapia e Prevenção — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, o fisioterapeuta do {clube_atual} sugere um protocolo novo de fortalecimento de tornozelo.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Adotar o protocolo completo todas as manhãs",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Seu vigor físico atingiu excelente nível para a temporada. (Liderança sob pressão)",
+          "attributesDelta": {
+            "fisico": 10,
+            "velocidade": 1
+          }
+        }
+      },
+      {
+        "label": "Fazer apenas a sessão padrão obrigatória",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rotina mantida sem desgaste extra. (Liderança sob pressão)",
+          "attributesDelta": {
+            "fisico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_041",
+    "category": "vestiario",
+    "title": "Escolha do Número de Camisa — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, a rouparia do {clube_atual} pergunta se você quer participar da campanha de camisas autografadas.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autografar 200 camisas para sócios-torcedores",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa {sobrenome} disparou entre as mais vendidas da loja oficial! (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "fama": 4,
+            "felicidade": 3
+          },
+          "followersDelta": 4200
+        }
+      },
+      {
+        "label": "Assinar apenas o lote protocolar da diretoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Compromisso cumprido rapidamente. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_042",
+    "category": "vestiario",
+    "title": "Escolha do Número de Camisa — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, a rouparia do {clube_atual} pergunta se você quer participar da campanha de camisas autografadas.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autografar 200 camisas para sócios-torcedores",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa {sobrenome} disparou entre as mais vendidas da loja oficial! (Coesão do grupo)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "fama": 4,
+            "felicidade": 3
+          },
+          "followersDelta": 4200
+        }
+      },
+      {
+        "label": "Assinar apenas o lote protocolar da diretoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Compromisso cumprido rapidamente. (Coesão do grupo)",
+          "attributesDelta": {
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_043",
+    "category": "vestiario",
+    "title": "Escolha do Número de Camisa — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, a rouparia do {clube_atual} pergunta se você quer participar da campanha de camisas autografadas.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autografar 200 camisas para sócios-torcedores",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa {sobrenome} disparou entre as mais vendidas da loja oficial! (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "fama": 4,
+            "felicidade": 3
+          },
+          "followersDelta": 4200
+        }
+      },
+      {
+        "label": "Assinar apenas o lote protocolar da diretoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Compromisso cumprido rapidamente. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_044",
+    "category": "vestiario",
+    "title": "Escolha do Número de Camisa — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, a rouparia do {clube_atual} pergunta se você quer participar da campanha de camisas autografadas.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autografar 200 camisas para sócios-torcedores",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa {sobrenome} disparou entre as mais vendidas da loja oficial! (Relacionamento com colegas)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "fama": 4,
+            "felicidade": 3
+          },
+          "followersDelta": 4200
+        }
+      },
+      {
+        "label": "Assinar apenas o lote protocolar da diretoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Compromisso cumprido rapidamente. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_045",
+    "category": "vestiario",
+    "title": "Escolha do Número de Camisa — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, a rouparia do {clube_atual} pergunta se você quer participar da campanha de camisas autografadas.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autografar 200 camisas para sócios-torcedores",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa {sobrenome} disparou entre as mais vendidas da loja oficial! (Liderança sob pressão)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "fama": 4,
+            "felicidade": 3
+          },
+          "followersDelta": 4200
+        }
+      },
+      {
+        "label": "Assinar apenas o lote protocolar da diretoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Compromisso cumprido rapidamente. (Liderança sob pressão)",
+          "attributesDelta": {
+            "aprovacao_torcida": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_046",
+    "category": "vestiario",
+    "title": "Análise de Vídeo Individual — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, o analista de desempenho do {clube_atual} mostra mapas de calor das suas últimas partidas.",
+    "icon": "icon-pass",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Estudar infiltração e finalização de primeira",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você identificou atalhos preciosos dentro da grande área. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Estudar linhas de passe e visão periférica",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Sua distribuição de jogo ficou muito mais limpa. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_047",
+    "category": "vestiario",
+    "title": "Análise de Vídeo Individual — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, o analista de desempenho do {clube_atual} mostra mapas de calor das suas últimas partidas.",
+    "icon": "icon-pass",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Estudar infiltração e finalização de primeira",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você identificou atalhos preciosos dentro da grande área. (Coesão do grupo)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Estudar linhas de passe e visão periférica",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Sua distribuição de jogo ficou muito mais limpa. (Coesão do grupo)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_048",
+    "category": "vestiario",
+    "title": "Análise de Vídeo Individual — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, o analista de desempenho do {clube_atual} mostra mapas de calor das suas últimas partidas.",
+    "icon": "icon-pass",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Estudar infiltração e finalização de primeira",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você identificou atalhos preciosos dentro da grande área. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Estudar linhas de passe e visão periférica",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Sua distribuição de jogo ficou muito mais limpa. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_049",
+    "category": "vestiario",
+    "title": "Análise de Vídeo Individual — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, o analista de desempenho do {clube_atual} mostra mapas de calor das suas últimas partidas.",
+    "icon": "icon-pass",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Estudar infiltração e finalização de primeira",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você identificou atalhos preciosos dentro da grande área. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Estudar linhas de passe e visão periférica",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Sua distribuição de jogo ficou muito mais limpa. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_050",
+    "category": "vestiario",
+    "title": "Análise de Vídeo Individual — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, o analista de desempenho do {clube_atual} mostra mapas de calor das suas últimas partidas.",
+    "icon": "icon-pass",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Estudar infiltração e finalização de primeira",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você identificou atalhos preciosos dentro da grande área. (Liderança sob pressão)",
+          "attributesDelta": {
+            "chute": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Estudar linhas de passe e visão periférica",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Sua distribuição de jogo ficou muito mais limpa. (Liderança sob pressão)",
+          "attributesDelta": {
+            "passe": 1,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_051",
+    "category": "vestiario",
+    "title": "Apoio a Colega em Má Fase — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, {companheiro_real} perdeu um gol feito na última rodada e está abatido no vestiário.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Defender {companheiro_real} perante o grupo",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{companheiro_real} recuperou a confiança e retribuiu com grande parceria em campo. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Aproveitar o momento para pedir a vaga a {tecnico}",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} testou você entre os titulares no treino seguinte. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} preferiu preservar a união do grupo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_052",
+    "category": "vestiario",
+    "title": "Apoio a Colega em Má Fase — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, {companheiro_real} perdeu um gol feito na última rodada e está abatido no vestiário.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Defender {companheiro_real} perante o grupo",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{companheiro_real} recuperou a confiança e retribuiu com grande parceria em campo. (Coesão do grupo)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Aproveitar o momento para pedir a vaga a {tecnico}",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} testou você entre os titulares no treino seguinte. (Coesão do grupo)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} preferiu preservar a união do grupo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_053",
+    "category": "vestiario",
+    "title": "Apoio a Colega em Má Fase — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, {companheiro_real} perdeu um gol feito na última rodada e está abatido no vestiário.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Defender {companheiro_real} perante o grupo",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{companheiro_real} recuperou a confiança e retribuiu com grande parceria em campo. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Aproveitar o momento para pedir a vaga a {tecnico}",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} testou você entre os titulares no treino seguinte. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} preferiu preservar a união do grupo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_054",
+    "category": "vestiario",
+    "title": "Apoio a Colega em Má Fase — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, {companheiro_real} perdeu um gol feito na última rodada e está abatido no vestiário.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Defender {companheiro_real} perante o grupo",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{companheiro_real} recuperou a confiança e retribuiu com grande parceria em campo. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Aproveitar o momento para pedir a vaga a {tecnico}",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} testou você entre os titulares no treino seguinte. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} preferiu preservar a união do grupo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_055",
+    "category": "vestiario",
+    "title": "Apoio a Colega em Má Fase — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, {companheiro_real} perdeu um gol feito na última rodada e está abatido no vestiário.",
+    "icon": "icon-squad",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Defender {companheiro_real} perante o grupo",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{companheiro_real} recuperou a confiança e retribuiu com grande parceria em campo. (Liderança sob pressão)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 4
+          }
+        }
+      },
+      {
+        "label": "Aproveitar o momento para pedir a vaga a {tecnico}",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "{tecnico} testou você entre os titulares no treino seguinte. (Liderança sob pressão)",
+          "attributesDelta": {
+            "relacao_tecnico": 3,
+            "fama": 2
+          }
+        },
+        "failOutcome": {
+          "text": "{tecnico} preferiu preservar a união do grupo.",
+          "attributesDelta": {
+            "relacao_tecnico": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_056",
+    "category": "vestiario",
+    "title": "Desafio de Futevôlei no CT — Pós-Treino no CT",
+    "text": "No vestiário do {clube_atual}, {companheiro_real} convida você para uma dupla de futevôlei contra os veteranos do {clube_atual}.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar para ganhar com shark attack",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Vitória moral no CT! O vídeo do ponto viralizou no perfil do clube. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "fama": 2
+          },
+          "followersDelta": 1900
+        },
+        "failOutcome": {
+          "text": "Os veteranos venceram no detalhe e garantiram a resenha.",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "label": "Assistir da beira da quadra tomando isotônico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso ativo e boas risadas com o elenco. (Ambiente interno do elenco)",
+          "attributesDelta": {
+            "fisico": 4,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_057",
+    "category": "vestiario",
+    "title": "Desafio de Futevôlei no CT — Concentração no Hotel",
+    "text": "Na véspera da viagem pela {liga}, {companheiro_real} convida você para uma dupla de futevôlei contra os veteranos do {clube_atual}.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar para ganhar com shark attack",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Vitória moral no CT! O vídeo do ponto viralizou no perfil do clube. (Coesão do grupo)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "fama": 2
+          },
+          "followersDelta": 1900
+        },
+        "failOutcome": {
+          "text": "Os veteranos venceram no detalhe e garantiram a resenha.",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "label": "Assistir da beira da quadra tomando isotônico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso ativo e boas risadas com o elenco. (Coesão do grupo)",
+          "attributesDelta": {
+            "fisico": 4,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_058",
+    "category": "vestiario",
+    "title": "Desafio de Futevôlei no CT — Reunião Fechada",
+    "text": "Antes da preleção de {tecnico}, {companheiro_real} convida você para uma dupla de futevôlei contra os veteranos do {clube_atual}.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar para ganhar com shark attack",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Vitória moral no CT! O vídeo do ponto viralizou no perfil do clube. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "fama": 2
+          },
+          "followersDelta": 1900
+        },
+        "failOutcome": {
+          "text": "Os veteranos venceram no detalhe e garantiram a resenha.",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "label": "Assistir da beira da quadra tomando isotônico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso ativo e boas risadas com o elenco. (Hierarquia de vestiário)",
+          "attributesDelta": {
+            "fisico": 4,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_059",
+    "category": "vestiario",
+    "title": "Desafio de Futevôlei no CT — Almoço do Elenco",
+    "text": "No refeitório principal do {clube_atual}, {companheiro_real} convida você para uma dupla de futevôlei contra os veteranos do {clube_atual}.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar para ganhar com shark attack",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Vitória moral no CT! O vídeo do ponto viralizou no perfil do clube. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "fama": 2
+          },
+          "followersDelta": 1900
+        },
+        "failOutcome": {
+          "text": "Os veteranos venceram no detalhe e garantiram a resenha.",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "label": "Assistir da beira da quadra tomando isotônico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso ativo e boas risadas com o elenco. (Relacionamento com colegas)",
+          "attributesDelta": {
+            "fisico": 4,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vestiario_060",
+    "category": "vestiario",
+    "title": "Desafio de Futevôlei no CT — Intervalo de Jogo",
+    "text": "Com o vestiário fervendo no intervalo, {companheiro_real} convida você para uma dupla de futevôlei contra os veteranos do {clube_atual}.",
+    "icon": "icon-ball",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar para ganhar com shark attack",
+        "successChance": 80,
+        "successOutcome": {
+          "text": "Vitória moral no CT! O vídeo do ponto viralizou no perfil do clube. (Liderança sob pressão)",
+          "attributesDelta": {
+            "felicidade": 5,
+            "fama": 2
+          },
+          "followersDelta": 1900
+        },
+        "failOutcome": {
+          "text": "Os veteranos venceram no detalhe e garantiram a resenha.",
+          "attributesDelta": {
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "label": "Assistir da beira da quadra tomando isotônico",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso ativo e boas risadas com o elenco. (Liderança sob pressão)",
+          "attributesDelta": {
+            "fisico": 4,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  }
+]

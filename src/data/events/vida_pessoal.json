@@ -1,0 +1,2227 @@
+[
+  {
+    "id": "vida_pessoal_001",
+    "category": "vida_pessoal",
+    "title": "Convite para Festa VIP Antes de Rodada — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, celebridades de {cidade} convidam você para um camarote exclusivo a dois dias do jogo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e manter rotina de atleta de elite em casa",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você chegou voando fisicamente no treino e ganhou moral com {tecnico}. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "fisico": 6,
+            "relacao_tecnico": 5
+          }
+        }
+      },
+      {
+        "label": "Passar rapidamente por 1 hora para fazer networking",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Você conheceu empresários influentes e voltou cedo sem prejuízo. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 4500
+        },
+        "failOutcome": {
+          "text": "Uma foto vazou nas redes e {tecnico} cobrou foco.",
+          "attributesDelta": {
+            "relacao_tecnico": -5,
+            "aprovacao_torcida": -3,
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_002",
+    "category": "vida_pessoal",
+    "title": "Convite para Festa VIP Antes de Rodada — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, celebridades de {cidade} convidam você para um camarote exclusivo a dois dias do jogo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e manter rotina de atleta de elite em casa",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você chegou voando fisicamente no treino e ganhou moral com {tecnico}. (Base emocional)",
+          "attributesDelta": {
+            "fisico": 6,
+            "relacao_tecnico": 5
+          }
+        }
+      },
+      {
+        "label": "Passar rapidamente por 1 hora para fazer networking",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Você conheceu empresários influentes e voltou cedo sem prejuízo. (Base emocional)",
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 4500
+        },
+        "failOutcome": {
+          "text": "Uma foto vazou nas redes e {tecnico} cobrou foco.",
+          "attributesDelta": {
+            "relacao_tecnico": -5,
+            "aprovacao_torcida": -3,
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_003",
+    "category": "vida_pessoal",
+    "title": "Convite para Festa VIP Antes de Rodada — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, celebridades de {cidade} convidam você para um camarote exclusivo a dois dias do jogo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e manter rotina de atleta de elite em casa",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você chegou voando fisicamente no treino e ganhou moral com {tecnico}. (Círculo social)",
+          "attributesDelta": {
+            "fisico": 6,
+            "relacao_tecnico": 5
+          }
+        }
+      },
+      {
+        "label": "Passar rapidamente por 1 hora para fazer networking",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Você conheceu empresários influentes e voltou cedo sem prejuízo. (Círculo social)",
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 4500
+        },
+        "failOutcome": {
+          "text": "Uma foto vazou nas redes e {tecnico} cobrou foco.",
+          "attributesDelta": {
+            "relacao_tecnico": -5,
+            "aprovacao_torcida": -3,
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_004",
+    "category": "vida_pessoal",
+    "title": "Convite para Festa VIP Antes de Rodada — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, celebridades de {cidade} convidam você para um camarote exclusivo a dois dias do jogo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e manter rotina de atleta de elite em casa",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você chegou voando fisicamente no treino e ganhou moral com {tecnico}. (Qualidade de vida)",
+          "attributesDelta": {
+            "fisico": 6,
+            "relacao_tecnico": 5
+          }
+        }
+      },
+      {
+        "label": "Passar rapidamente por 1 hora para fazer networking",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Você conheceu empresários influentes e voltou cedo sem prejuízo. (Qualidade de vida)",
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 4500
+        },
+        "failOutcome": {
+          "text": "Uma foto vazou nas redes e {tecnico} cobrou foco.",
+          "attributesDelta": {
+            "relacao_tecnico": -5,
+            "aprovacao_torcida": -3,
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_005",
+    "category": "vida_pessoal",
+    "title": "Convite para Festa VIP Antes de Rodada — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, celebridades de {cidade} convidam você para um camarote exclusivo a dois dias do jogo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar e manter rotina de atleta de elite em casa",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você chegou voando fisicamente no treino e ganhou moral com {tecnico}. (Bem-estar mental)",
+          "attributesDelta": {
+            "fisico": 6,
+            "relacao_tecnico": 5
+          }
+        }
+      },
+      {
+        "label": "Passar rapidamente por 1 hora para fazer networking",
+        "successChance": 72,
+        "successOutcome": {
+          "text": "Você conheceu empresários influentes e voltou cedo sem prejuízo. (Bem-estar mental)",
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 4
+          },
+          "followersDelta": 4500
+        },
+        "failOutcome": {
+          "text": "Uma foto vazou nas redes e {tecnico} cobrou foco.",
+          "attributesDelta": {
+            "relacao_tecnico": -5,
+            "aprovacao_torcida": -3,
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_006",
+    "category": "vida_pessoal",
+    "title": "Instituto Social na Sua Cidade Natal — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, sua família sugere apoiar um projeto de escolinha gratuita para jovens carentes com R$ 5.000.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar R$ 5.000 e enviar kits esportivos completos",
+        "requiresMinBalance": 5000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Centenas de crianças agradeceram! Sua imagem e realização pessoal dispararam. (Equilíbrio pessoal)",
+          "balanceDelta": -5000,
+          "attributesDelta": {
+            "felicidade": 10,
+            "fama": 6,
+            "aprovacao_torcida": 7
+          },
+          "followersDelta": 9200
+        }
+      },
+      {
+        "label": "Gravar vídeo de incentivo e visitar nas férias",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "As crianças ficaram felizes com sua mensagem de apoio. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "fama": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_007",
+    "category": "vida_pessoal",
+    "title": "Instituto Social na Sua Cidade Natal — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, sua família sugere apoiar um projeto de escolinha gratuita para jovens carentes com R$ 5.000.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar R$ 5.000 e enviar kits esportivos completos",
+        "requiresMinBalance": 5000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Centenas de crianças agradeceram! Sua imagem e realização pessoal dispararam. (Base emocional)",
+          "balanceDelta": -5000,
+          "attributesDelta": {
+            "felicidade": 10,
+            "fama": 6,
+            "aprovacao_torcida": 7
+          },
+          "followersDelta": 9200
+        }
+      },
+      {
+        "label": "Gravar vídeo de incentivo e visitar nas férias",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "As crianças ficaram felizes com sua mensagem de apoio. (Base emocional)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "fama": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_008",
+    "category": "vida_pessoal",
+    "title": "Instituto Social na Sua Cidade Natal — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, sua família sugere apoiar um projeto de escolinha gratuita para jovens carentes com R$ 5.000.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar R$ 5.000 e enviar kits esportivos completos",
+        "requiresMinBalance": 5000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Centenas de crianças agradeceram! Sua imagem e realização pessoal dispararam. (Círculo social)",
+          "balanceDelta": -5000,
+          "attributesDelta": {
+            "felicidade": 10,
+            "fama": 6,
+            "aprovacao_torcida": 7
+          },
+          "followersDelta": 9200
+        }
+      },
+      {
+        "label": "Gravar vídeo de incentivo e visitar nas férias",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "As crianças ficaram felizes com sua mensagem de apoio. (Círculo social)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "fama": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_009",
+    "category": "vida_pessoal",
+    "title": "Instituto Social na Sua Cidade Natal — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, sua família sugere apoiar um projeto de escolinha gratuita para jovens carentes com R$ 5.000.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar R$ 5.000 e enviar kits esportivos completos",
+        "requiresMinBalance": 5000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Centenas de crianças agradeceram! Sua imagem e realização pessoal dispararam. (Qualidade de vida)",
+          "balanceDelta": -5000,
+          "attributesDelta": {
+            "felicidade": 10,
+            "fama": 6,
+            "aprovacao_torcida": 7
+          },
+          "followersDelta": 9200
+        }
+      },
+      {
+        "label": "Gravar vídeo de incentivo e visitar nas férias",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "As crianças ficaram felizes com sua mensagem de apoio. (Qualidade de vida)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "fama": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_010",
+    "category": "vida_pessoal",
+    "title": "Instituto Social na Sua Cidade Natal — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, sua família sugere apoiar um projeto de escolinha gratuita para jovens carentes com R$ 5.000.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar R$ 5.000 e enviar kits esportivos completos",
+        "requiresMinBalance": 5000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Centenas de crianças agradeceram! Sua imagem e realização pessoal dispararam. (Bem-estar mental)",
+          "balanceDelta": -5000,
+          "attributesDelta": {
+            "felicidade": 10,
+            "fama": 6,
+            "aprovacao_torcida": 7
+          },
+          "followersDelta": 9200
+        }
+      },
+      {
+        "label": "Gravar vídeo de incentivo e visitar nas férias",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "As crianças ficaram felizes com sua mensagem de apoio. (Bem-estar mental)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "fama": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_011",
+    "category": "vida_pessoal",
+    "title": "Chef Particular e Nutricionista Esportivo — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, um especialista em nutrição de atletas de alto rendimento oferece acompanhamento mensal por R$ 3.500.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar o chef para otimizar sua recuperação física",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua taxa de gordura caiu e sua explosão muscular subiu de patamar! (Equilíbrio pessoal)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "fisico": 12,
+            "velocidade": 1,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Seguir o cardápio padrão do refeitório do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Alimentação equilibrada sem custos adicionais. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_012",
+    "category": "vida_pessoal",
+    "title": "Chef Particular e Nutricionista Esportivo — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, um especialista em nutrição de atletas de alto rendimento oferece acompanhamento mensal por R$ 3.500.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar o chef para otimizar sua recuperação física",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua taxa de gordura caiu e sua explosão muscular subiu de patamar! (Base emocional)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "fisico": 12,
+            "velocidade": 1,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Seguir o cardápio padrão do refeitório do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Alimentação equilibrada sem custos adicionais. (Base emocional)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_013",
+    "category": "vida_pessoal",
+    "title": "Chef Particular e Nutricionista Esportivo — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, um especialista em nutrição de atletas de alto rendimento oferece acompanhamento mensal por R$ 3.500.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar o chef para otimizar sua recuperação física",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua taxa de gordura caiu e sua explosão muscular subiu de patamar! (Círculo social)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "fisico": 12,
+            "velocidade": 1,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Seguir o cardápio padrão do refeitório do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Alimentação equilibrada sem custos adicionais. (Círculo social)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_014",
+    "category": "vida_pessoal",
+    "title": "Chef Particular e Nutricionista Esportivo — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, um especialista em nutrição de atletas de alto rendimento oferece acompanhamento mensal por R$ 3.500.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar o chef para otimizar sua recuperação física",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua taxa de gordura caiu e sua explosão muscular subiu de patamar! (Qualidade de vida)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "fisico": 12,
+            "velocidade": 1,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Seguir o cardápio padrão do refeitório do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Alimentação equilibrada sem custos adicionais. (Qualidade de vida)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_015",
+    "category": "vida_pessoal",
+    "title": "Chef Particular e Nutricionista Esportivo — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, um especialista em nutrição de atletas de alto rendimento oferece acompanhamento mensal por R$ 3.500.",
+    "icon": "icon-health",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar o chef para otimizar sua recuperação física",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua taxa de gordura caiu e sua explosão muscular subiu de patamar! (Bem-estar mental)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "fisico": 12,
+            "velocidade": 1,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Seguir o cardápio padrão do refeitório do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Alimentação equilibrada sem custos adicionais. (Bem-estar mental)",
+          "attributesDelta": {
+            "fisico": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_016",
+    "category": "vida_pessoal",
+    "title": "Novo Relacionamento em Destaque — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, você conhece uma pessoa incrível em {cidade}, mas a imprensa começa a acompanhar o casal.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Manter o relacionamento discreto e longe dos holofotes",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua vida pessoal ganhou estabilidade e paz para brilhar em campo. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "felicidade": 8,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Assumir publicamente em evento de gala",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "O casal virou sensação nas redes e atraiu convites de grandes marcas! (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 7
+          },
+          "followersDelta": 11500
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_017",
+    "category": "vida_pessoal",
+    "title": "Novo Relacionamento em Destaque — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, você conhece uma pessoa incrível em {cidade}, mas a imprensa começa a acompanhar o casal.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Manter o relacionamento discreto e longe dos holofotes",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua vida pessoal ganhou estabilidade e paz para brilhar em campo. (Base emocional)",
+          "attributesDelta": {
+            "felicidade": 8,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Assumir publicamente em evento de gala",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "O casal virou sensação nas redes e atraiu convites de grandes marcas! (Base emocional)",
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 7
+          },
+          "followersDelta": 11500
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_018",
+    "category": "vida_pessoal",
+    "title": "Novo Relacionamento em Destaque — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, você conhece uma pessoa incrível em {cidade}, mas a imprensa começa a acompanhar o casal.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Manter o relacionamento discreto e longe dos holofotes",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua vida pessoal ganhou estabilidade e paz para brilhar em campo. (Círculo social)",
+          "attributesDelta": {
+            "felicidade": 8,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Assumir publicamente em evento de gala",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "O casal virou sensação nas redes e atraiu convites de grandes marcas! (Círculo social)",
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 7
+          },
+          "followersDelta": 11500
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_019",
+    "category": "vida_pessoal",
+    "title": "Novo Relacionamento em Destaque — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, você conhece uma pessoa incrível em {cidade}, mas a imprensa começa a acompanhar o casal.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Manter o relacionamento discreto e longe dos holofotes",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua vida pessoal ganhou estabilidade e paz para brilhar em campo. (Qualidade de vida)",
+          "attributesDelta": {
+            "felicidade": 8,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Assumir publicamente em evento de gala",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "O casal virou sensação nas redes e atraiu convites de grandes marcas! (Qualidade de vida)",
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 7
+          },
+          "followersDelta": 11500
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_020",
+    "category": "vida_pessoal",
+    "title": "Novo Relacionamento em Destaque — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, você conhece uma pessoa incrível em {cidade}, mas a imprensa começa a acompanhar o casal.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Manter o relacionamento discreto e longe dos holofotes",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua vida pessoal ganhou estabilidade e paz para brilhar em campo. (Bem-estar mental)",
+          "attributesDelta": {
+            "felicidade": 8,
+            "relacao_tecnico": 3
+          }
+        }
+      },
+      {
+        "label": "Assumir publicamente em evento de gala",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "O casal virou sensação nas redes e atraiu convites de grandes marcas! (Bem-estar mental)",
+          "attributesDelta": {
+            "felicidade": 6,
+            "fama": 7
+          },
+          "followersDelta": 11500
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_021",
+    "category": "vida_pessoal",
+    "title": "Presente Especial para os Pais — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, seus pais visitam você em {cidade} para assistir ao jogo do {clube_atual} no camarote.",
+    "icon": "icon-house",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Preparar recepção VIP e reforma na casa deles (R$ 8.000)",
+        "requiresMinBalance": 8000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Emoção indescritível da família! Você jogou inspirado na rodada. (Equilíbrio pessoal)",
+          "balanceDelta": -8000,
+          "attributesDelta": {
+            "felicidade": 12,
+            "chute": 1,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Levá-los para conhecer o vestiário e jantar após o jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Noite memorável ao lado da família. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_022",
+    "category": "vida_pessoal",
+    "title": "Presente Especial para os Pais — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, seus pais visitam você em {cidade} para assistir ao jogo do {clube_atual} no camarote.",
+    "icon": "icon-house",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Preparar recepção VIP e reforma na casa deles (R$ 8.000)",
+        "requiresMinBalance": 8000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Emoção indescritível da família! Você jogou inspirado na rodada. (Base emocional)",
+          "balanceDelta": -8000,
+          "attributesDelta": {
+            "felicidade": 12,
+            "chute": 1,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Levá-los para conhecer o vestiário e jantar após o jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Noite memorável ao lado da família. (Base emocional)",
+          "attributesDelta": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_023",
+    "category": "vida_pessoal",
+    "title": "Presente Especial para os Pais — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, seus pais visitam você em {cidade} para assistir ao jogo do {clube_atual} no camarote.",
+    "icon": "icon-house",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Preparar recepção VIP e reforma na casa deles (R$ 8.000)",
+        "requiresMinBalance": 8000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Emoção indescritível da família! Você jogou inspirado na rodada. (Círculo social)",
+          "balanceDelta": -8000,
+          "attributesDelta": {
+            "felicidade": 12,
+            "chute": 1,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Levá-los para conhecer o vestiário e jantar após o jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Noite memorável ao lado da família. (Círculo social)",
+          "attributesDelta": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_024",
+    "category": "vida_pessoal",
+    "title": "Presente Especial para os Pais — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, seus pais visitam você em {cidade} para assistir ao jogo do {clube_atual} no camarote.",
+    "icon": "icon-house",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Preparar recepção VIP e reforma na casa deles (R$ 8.000)",
+        "requiresMinBalance": 8000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Emoção indescritível da família! Você jogou inspirado na rodada. (Qualidade de vida)",
+          "balanceDelta": -8000,
+          "attributesDelta": {
+            "felicidade": 12,
+            "chute": 1,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Levá-los para conhecer o vestiário e jantar após o jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Noite memorável ao lado da família. (Qualidade de vida)",
+          "attributesDelta": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_025",
+    "category": "vida_pessoal",
+    "title": "Presente Especial para os Pais — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, seus pais visitam você em {cidade} para assistir ao jogo do {clube_atual} no camarote.",
+    "icon": "icon-house",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Preparar recepção VIP e reforma na casa deles (R$ 8.000)",
+        "requiresMinBalance": 8000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Emoção indescritível da família! Você jogou inspirado na rodada. (Bem-estar mental)",
+          "balanceDelta": -8000,
+          "attributesDelta": {
+            "felicidade": 12,
+            "chute": 1,
+            "aprovacao_torcida": 3
+          }
+        }
+      },
+      {
+        "label": "Levá-los para conhecer o vestiário e jantar após o jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Noite memorável ao lado da família. (Bem-estar mental)",
+          "attributesDelta": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_026",
+    "category": "vida_pessoal",
+    "title": "Curso de Idiomas para Carreira Internacional — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, um professor particular oferece aulas intensivas de inglês e espanhol focadas em entrevistas.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Matricular-se no curso VIP (R$ 2.500)",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você deu entrevista fluente para a TV internacional e impressionou clubes! (Equilíbrio pessoal)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5400
+        }
+      },
+      {
+        "label": "Estudar por aplicativo gratuito nas viagens do time",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Evolução gradual aproveitando o tempo nos voos. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_027",
+    "category": "vida_pessoal",
+    "title": "Curso de Idiomas para Carreira Internacional — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, um professor particular oferece aulas intensivas de inglês e espanhol focadas em entrevistas.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Matricular-se no curso VIP (R$ 2.500)",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você deu entrevista fluente para a TV internacional e impressionou clubes! (Base emocional)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5400
+        }
+      },
+      {
+        "label": "Estudar por aplicativo gratuito nas viagens do time",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Evolução gradual aproveitando o tempo nos voos. (Base emocional)",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_028",
+    "category": "vida_pessoal",
+    "title": "Curso de Idiomas para Carreira Internacional — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, um professor particular oferece aulas intensivas de inglês e espanhol focadas em entrevistas.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Matricular-se no curso VIP (R$ 2.500)",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você deu entrevista fluente para a TV internacional e impressionou clubes! (Círculo social)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5400
+        }
+      },
+      {
+        "label": "Estudar por aplicativo gratuito nas viagens do time",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Evolução gradual aproveitando o tempo nos voos. (Círculo social)",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_029",
+    "category": "vida_pessoal",
+    "title": "Curso de Idiomas para Carreira Internacional — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, um professor particular oferece aulas intensivas de inglês e espanhol focadas em entrevistas.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Matricular-se no curso VIP (R$ 2.500)",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você deu entrevista fluente para a TV internacional e impressionou clubes! (Qualidade de vida)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5400
+        }
+      },
+      {
+        "label": "Estudar por aplicativo gratuito nas viagens do time",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Evolução gradual aproveitando o tempo nos voos. (Qualidade de vida)",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_030",
+    "category": "vida_pessoal",
+    "title": "Curso de Idiomas para Carreira Internacional — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, um professor particular oferece aulas intensivas de inglês e espanhol focadas em entrevistas.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Matricular-se no curso VIP (R$ 2.500)",
+        "requiresMinBalance": 2500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você deu entrevista fluente para a TV internacional e impressionou clubes! (Bem-estar mental)",
+          "balanceDelta": -2500,
+          "attributesDelta": {
+            "fama": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5400
+        }
+      },
+      {
+        "label": "Estudar por aplicativo gratuito nas viagens do time",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Evolução gradual aproveitando o tempo nos voos. (Bem-estar mental)",
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_031",
+    "category": "vida_pessoal",
+    "title": "Leilão Beneficente de Gala — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, atletas da {liga} se reúnem em jantar beneficente transmitido na TV.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar chuteira autografada e arrematar lote beneficente (R$ 4.500)",
+        "requiresMinBalance": 4500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua generosidade foi aplaudida de pé por dirigentes e patrocinadores! (Equilíbrio pessoal)",
+          "balanceDelta": -4500,
+          "attributesDelta": {
+            "fama": 6,
+            "aprovacao_torcida": 5,
+            "felicidade": 6
+          },
+          "followersDelta": 6100
+        }
+      },
+      {
+        "label": "Doar camisa oficial de jogo do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa arrecadou ótimo valor para a instituição. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "fama": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_032",
+    "category": "vida_pessoal",
+    "title": "Leilão Beneficente de Gala — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, atletas da {liga} se reúnem em jantar beneficente transmitido na TV.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar chuteira autografada e arrematar lote beneficente (R$ 4.500)",
+        "requiresMinBalance": 4500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua generosidade foi aplaudida de pé por dirigentes e patrocinadores! (Base emocional)",
+          "balanceDelta": -4500,
+          "attributesDelta": {
+            "fama": 6,
+            "aprovacao_torcida": 5,
+            "felicidade": 6
+          },
+          "followersDelta": 6100
+        }
+      },
+      {
+        "label": "Doar camisa oficial de jogo do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa arrecadou ótimo valor para a instituição. (Base emocional)",
+          "attributesDelta": {
+            "fama": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_033",
+    "category": "vida_pessoal",
+    "title": "Leilão Beneficente de Gala — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, atletas da {liga} se reúnem em jantar beneficente transmitido na TV.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar chuteira autografada e arrematar lote beneficente (R$ 4.500)",
+        "requiresMinBalance": 4500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua generosidade foi aplaudida de pé por dirigentes e patrocinadores! (Círculo social)",
+          "balanceDelta": -4500,
+          "attributesDelta": {
+            "fama": 6,
+            "aprovacao_torcida": 5,
+            "felicidade": 6
+          },
+          "followersDelta": 6100
+        }
+      },
+      {
+        "label": "Doar camisa oficial de jogo do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa arrecadou ótimo valor para a instituição. (Círculo social)",
+          "attributesDelta": {
+            "fama": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_034",
+    "category": "vida_pessoal",
+    "title": "Leilão Beneficente de Gala — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, atletas da {liga} se reúnem em jantar beneficente transmitido na TV.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar chuteira autografada e arrematar lote beneficente (R$ 4.500)",
+        "requiresMinBalance": 4500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua generosidade foi aplaudida de pé por dirigentes e patrocinadores! (Qualidade de vida)",
+          "balanceDelta": -4500,
+          "attributesDelta": {
+            "fama": 6,
+            "aprovacao_torcida": 5,
+            "felicidade": 6
+          },
+          "followersDelta": 6100
+        }
+      },
+      {
+        "label": "Doar camisa oficial de jogo do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa arrecadou ótimo valor para a instituição. (Qualidade de vida)",
+          "attributesDelta": {
+            "fama": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_035",
+    "category": "vida_pessoal",
+    "title": "Leilão Beneficente de Gala — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, atletas da {liga} se reúnem em jantar beneficente transmitido na TV.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Doar chuteira autografada e arrematar lote beneficente (R$ 4.500)",
+        "requiresMinBalance": 4500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua generosidade foi aplaudida de pé por dirigentes e patrocinadores! (Bem-estar mental)",
+          "balanceDelta": -4500,
+          "attributesDelta": {
+            "fama": 6,
+            "aprovacao_torcida": 5,
+            "felicidade": 6
+          },
+          "followersDelta": 6100
+        }
+      },
+      {
+        "label": "Doar camisa oficial de jogo do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua camisa arrecadou ótimo valor para a instituição. (Bem-estar mental)",
+          "attributesDelta": {
+            "fama": 3,
+            "aprovacao_torcida": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_036",
+    "category": "vida_pessoal",
+    "title": "Psicólogo do Esporte e Foco Mental — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, um especialista em preparação mental de campeões olímpicos oferece mentoria individual.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Iniciar mentoria de controle emocional (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua frieza nas decisões sob pressão subiu visivelmente! (Equilíbrio pessoal)",
+          "balanceDelta": -3000,
+          "attributesDelta": {
+            "chute": 1,
+            "passe": 1,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "label": "Conversar com o psicólogo interno do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Ótima sessão de alinhamento mental no CT. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_037",
+    "category": "vida_pessoal",
+    "title": "Psicólogo do Esporte e Foco Mental — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, um especialista em preparação mental de campeões olímpicos oferece mentoria individual.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Iniciar mentoria de controle emocional (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua frieza nas decisões sob pressão subiu visivelmente! (Base emocional)",
+          "balanceDelta": -3000,
+          "attributesDelta": {
+            "chute": 1,
+            "passe": 1,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "label": "Conversar com o psicólogo interno do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Ótima sessão de alinhamento mental no CT. (Base emocional)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_038",
+    "category": "vida_pessoal",
+    "title": "Psicólogo do Esporte e Foco Mental — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, um especialista em preparação mental de campeões olímpicos oferece mentoria individual.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Iniciar mentoria de controle emocional (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua frieza nas decisões sob pressão subiu visivelmente! (Círculo social)",
+          "balanceDelta": -3000,
+          "attributesDelta": {
+            "chute": 1,
+            "passe": 1,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "label": "Conversar com o psicólogo interno do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Ótima sessão de alinhamento mental no CT. (Círculo social)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_039",
+    "category": "vida_pessoal",
+    "title": "Psicólogo do Esporte e Foco Mental — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, um especialista em preparação mental de campeões olímpicos oferece mentoria individual.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Iniciar mentoria de controle emocional (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua frieza nas decisões sob pressão subiu visivelmente! (Qualidade de vida)",
+          "balanceDelta": -3000,
+          "attributesDelta": {
+            "chute": 1,
+            "passe": 1,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "label": "Conversar com o psicólogo interno do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Ótima sessão de alinhamento mental no CT. (Qualidade de vida)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_040",
+    "category": "vida_pessoal",
+    "title": "Psicólogo do Esporte e Foco Mental — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, um especialista em preparação mental de campeões olímpicos oferece mentoria individual.",
+    "icon": "icon-overall",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Iniciar mentoria de controle emocional (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sua frieza nas decisões sob pressão subiu visivelmente! (Bem-estar mental)",
+          "balanceDelta": -3000,
+          "attributesDelta": {
+            "chute": 1,
+            "passe": 1,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "label": "Conversar com o psicólogo interno do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Ótima sessão de alinhamento mental no CT. (Bem-estar mental)",
+          "attributesDelta": {
+            "felicidade": 4,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_041",
+    "category": "vida_pessoal",
+    "title": "Encontro com Ídolo Histórico do Clube — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, o maior artilheiro da história do {clube_atual} visita o treino e chama você para conversar.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir segredos de posicionamento na grande área",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "O ídolo ensinou um movimento de desmarque letal e posou para foto com você! (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 6,
+            "fama": 4
+          },
+          "followersDelta": 5900
+        }
+      },
+      {
+        "label": "Gravar um vídeo juntos para a TV oficial do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida adorou ver o encontro de gerações! (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 4700
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_042",
+    "category": "vida_pessoal",
+    "title": "Encontro com Ídolo Histórico do Clube — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, o maior artilheiro da história do {clube_atual} visita o treino e chama você para conversar.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir segredos de posicionamento na grande área",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "O ídolo ensinou um movimento de desmarque letal e posou para foto com você! (Base emocional)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 6,
+            "fama": 4
+          },
+          "followersDelta": 5900
+        }
+      },
+      {
+        "label": "Gravar um vídeo juntos para a TV oficial do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida adorou ver o encontro de gerações! (Base emocional)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 4700
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_043",
+    "category": "vida_pessoal",
+    "title": "Encontro com Ídolo Histórico do Clube — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, o maior artilheiro da história do {clube_atual} visita o treino e chama você para conversar.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir segredos de posicionamento na grande área",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "O ídolo ensinou um movimento de desmarque letal e posou para foto com você! (Círculo social)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 6,
+            "fama": 4
+          },
+          "followersDelta": 5900
+        }
+      },
+      {
+        "label": "Gravar um vídeo juntos para a TV oficial do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida adorou ver o encontro de gerações! (Círculo social)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 4700
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_044",
+    "category": "vida_pessoal",
+    "title": "Encontro com Ídolo Histórico do Clube — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, o maior artilheiro da história do {clube_atual} visita o treino e chama você para conversar.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir segredos de posicionamento na grande área",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "O ídolo ensinou um movimento de desmarque letal e posou para foto com você! (Qualidade de vida)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 6,
+            "fama": 4
+          },
+          "followersDelta": 5900
+        }
+      },
+      {
+        "label": "Gravar um vídeo juntos para a TV oficial do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida adorou ver o encontro de gerações! (Qualidade de vida)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 4700
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_045",
+    "category": "vida_pessoal",
+    "title": "Encontro com Ídolo Histórico do Clube — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, o maior artilheiro da história do {clube_atual} visita o treino e chama você para conversar.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Pedir segredos de posicionamento na grande área",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "O ídolo ensinou um movimento de desmarque letal e posou para foto com você! (Bem-estar mental)",
+          "attributesDelta": {
+            "chute": 1,
+            "aprovacao_torcida": 6,
+            "fama": 4
+          },
+          "followersDelta": 5900
+        }
+      },
+      {
+        "label": "Gravar um vídeo juntos para a TV oficial do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A torcida adorou ver o encontro de gerações! (Bem-estar mental)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "felicidade": 5
+          },
+          "followersDelta": 4700
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_046",
+    "category": "vida_pessoal",
+    "title": "Desfile de Moda Esportiva — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, uma grife convida você para a primeira fila de um desfile em {cidade}.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Comparecer com visual elegante e conceder entrevistas",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você entrou na lista dos atletas mais elegantes da temporada! (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7400
+        }
+      },
+      {
+        "label": "Agradecer o convite e priorizar noite de sono",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Foco absoluto na preparação física. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_047",
+    "category": "vida_pessoal",
+    "title": "Desfile de Moda Esportiva — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, uma grife convida você para a primeira fila de um desfile em {cidade}.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Comparecer com visual elegante e conceder entrevistas",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você entrou na lista dos atletas mais elegantes da temporada! (Base emocional)",
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7400
+        }
+      },
+      {
+        "label": "Agradecer o convite e priorizar noite de sono",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Foco absoluto na preparação física. (Base emocional)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_048",
+    "category": "vida_pessoal",
+    "title": "Desfile de Moda Esportiva — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, uma grife convida você para a primeira fila de um desfile em {cidade}.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Comparecer com visual elegante e conceder entrevistas",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você entrou na lista dos atletas mais elegantes da temporada! (Círculo social)",
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7400
+        }
+      },
+      {
+        "label": "Agradecer o convite e priorizar noite de sono",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Foco absoluto na preparação física. (Círculo social)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_049",
+    "category": "vida_pessoal",
+    "title": "Desfile de Moda Esportiva — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, uma grife convida você para a primeira fila de um desfile em {cidade}.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Comparecer com visual elegante e conceder entrevistas",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você entrou na lista dos atletas mais elegantes da temporada! (Qualidade de vida)",
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7400
+        }
+      },
+      {
+        "label": "Agradecer o convite e priorizar noite de sono",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Foco absoluto na preparação física. (Qualidade de vida)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_050",
+    "category": "vida_pessoal",
+    "title": "Desfile de Moda Esportiva — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, uma grife convida você para a primeira fila de um desfile em {cidade}.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Comparecer com visual elegante e conceder entrevistas",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Você entrou na lista dos atletas mais elegantes da temporada! (Bem-estar mental)",
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 4
+          },
+          "followersDelta": 7400
+        }
+      },
+      {
+        "label": "Agradecer o convite e priorizar noite de sono",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Foco absoluto na preparação física. (Bem-estar mental)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_051",
+    "category": "vida_pessoal",
+    "title": "Viagem Rápida na Folga da Data FIFA — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, com três dias sem jogos, surge oportunidade de descansar em resort litorâneo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Alugar bangalô reservado para recarregar energias (R$ 4.000)",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você retornou revigorado física e mentalmente! (Equilíbrio pessoal)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fisico": 10,
+            "felicidade": 9
+          }
+        }
+      },
+      {
+        "label": "Descansar em casa e fazer treino funcional leve",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso produtivo e economia mantida. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "fisico": 6,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_052",
+    "category": "vida_pessoal",
+    "title": "Viagem Rápida na Folga da Data FIFA — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, com três dias sem jogos, surge oportunidade de descansar em resort litorâneo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Alugar bangalô reservado para recarregar energias (R$ 4.000)",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você retornou revigorado física e mentalmente! (Base emocional)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fisico": 10,
+            "felicidade": 9
+          }
+        }
+      },
+      {
+        "label": "Descansar em casa e fazer treino funcional leve",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso produtivo e economia mantida. (Base emocional)",
+          "attributesDelta": {
+            "fisico": 6,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_053",
+    "category": "vida_pessoal",
+    "title": "Viagem Rápida na Folga da Data FIFA — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, com três dias sem jogos, surge oportunidade de descansar em resort litorâneo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Alugar bangalô reservado para recarregar energias (R$ 4.000)",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você retornou revigorado física e mentalmente! (Círculo social)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fisico": 10,
+            "felicidade": 9
+          }
+        }
+      },
+      {
+        "label": "Descansar em casa e fazer treino funcional leve",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso produtivo e economia mantida. (Círculo social)",
+          "attributesDelta": {
+            "fisico": 6,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_054",
+    "category": "vida_pessoal",
+    "title": "Viagem Rápida na Folga da Data FIFA — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, com três dias sem jogos, surge oportunidade de descansar em resort litorâneo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Alugar bangalô reservado para recarregar energias (R$ 4.000)",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você retornou revigorado física e mentalmente! (Qualidade de vida)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fisico": 10,
+            "felicidade": 9
+          }
+        }
+      },
+      {
+        "label": "Descansar em casa e fazer treino funcional leve",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso produtivo e economia mantida. (Qualidade de vida)",
+          "attributesDelta": {
+            "fisico": 6,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_055",
+    "category": "vida_pessoal",
+    "title": "Viagem Rápida na Folga da Data FIFA — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, com três dias sem jogos, surge oportunidade de descansar em resort litorâneo.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Alugar bangalô reservado para recarregar energias (R$ 4.000)",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Você retornou revigorado física e mentalmente! (Bem-estar mental)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fisico": 10,
+            "felicidade": 9
+          }
+        }
+      },
+      {
+        "label": "Descansar em casa e fazer treino funcional leve",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso produtivo e economia mantida. (Bem-estar mental)",
+          "attributesDelta": {
+            "fisico": 6,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_056",
+    "category": "vida_pessoal",
+    "title": "Torneio Beneficente de Videogame — Dia de Folga",
+    "text": "Aproveitando o domingo livre em {cidade}, jogadores da {liga} disputam uma copa online transmitida para arrecadar fundos.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar no torneio jogando com o {clube_atual}",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você chegou à final online e a torcida comemorou cada gol virtual! (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "felicidade": 5,
+            "fama": 3
+          },
+          "followersDelta": 4900
+        }
+      },
+      {
+        "label": "Apenas comentar a transmissão com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação divertida e leve com os fãs. (Equilíbrio pessoal)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_057",
+    "category": "vida_pessoal",
+    "title": "Torneio Beneficente de Videogame — Vida Familiar",
+    "text": "Em conversa com sua família após rodada da {liga}, jogadores da {liga} disputam uma copa online transmitida para arrecadar fundos.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar no torneio jogando com o {clube_atual}",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você chegou à final online e a torcida comemorou cada gol virtual! (Base emocional)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "felicidade": 5,
+            "fama": 3
+          },
+          "followersDelta": 4900
+        }
+      },
+      {
+        "label": "Apenas comentar a transmissão com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação divertida e leve com os fãs. (Base emocional)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_058",
+    "category": "vida_pessoal",
+    "title": "Torneio Beneficente de Videogame — Evento Social VIP",
+    "text": "Convidado para noite de gala em {cidade}, jogadores da {liga} disputam uma copa online transmitida para arrecadar fundos.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar no torneio jogando com o {clube_atual}",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você chegou à final online e a torcida comemorou cada gol virtual! (Círculo social)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "felicidade": 5,
+            "fama": 3
+          },
+          "followersDelta": 4900
+        }
+      },
+      {
+        "label": "Apenas comentar a transmissão com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação divertida e leve com os fãs. (Círculo social)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_059",
+    "category": "vida_pessoal",
+    "title": "Torneio Beneficente de Videogame — Rotina Fora de Campo",
+    "text": "Longe dos gramados do {clube_atual}, jogadores da {liga} disputam uma copa online transmitida para arrecadar fundos.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar no torneio jogando com o {clube_atual}",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você chegou à final online e a torcida comemorou cada gol virtual! (Qualidade de vida)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "felicidade": 5,
+            "fama": 3
+          },
+          "followersDelta": 4900
+        }
+      },
+      {
+        "label": "Apenas comentar a transmissão com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação divertida e leve com os fãs. (Qualidade de vida)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "vida_pessoal_060",
+    "category": "vida_pessoal",
+    "title": "Torneio Beneficente de Videogame — Bastidores da Carreira",
+    "text": "Durante semana tranquila em {cidade}, jogadores da {liga} disputam uma copa online transmitida para arrecadar fundos.",
+    "icon": "icon-happiness",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar no torneio jogando com o {clube_atual}",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Você chegou à final online e a torcida comemorou cada gol virtual! (Bem-estar mental)",
+          "attributesDelta": {
+            "aprovacao_torcida": 5,
+            "felicidade": 5,
+            "fama": 3
+          },
+          "followersDelta": 4900
+        }
+      },
+      {
+        "label": "Apenas comentar a transmissão com {companheiro_real}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação divertida e leve com os fãs. (Bem-estar mental)",
+          "attributesDelta": {
+            "felicidade": 3,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  }
+]

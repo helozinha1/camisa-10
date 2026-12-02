@@ -1,0 +1,2222 @@
+[
+  {
+    "id": "financas_001",
+    "category": "financas",
+    "title": "Proposta de Sociedade em Arena de Futebol Society — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, investidores locais oferecem cota de inauguração de uma quadra society com seu nome por R$ 15.000.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 15.000 e inaugurar a Arena {sobrenome}",
+        "requiresMinBalance": 15000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sucesso absoluto de locações! Você já recebeu o primeiro dividendo distribuído. (Gestão financeira)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "As obras atrasaram e o retorno inicial veio abaixo do esperado.",
+          "balanceDelta": -4500
+        }
+      },
+      {
+        "label": "Apenas cobrar cachê de R$ 6.000 para cortar a fita na inauguração",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Lucro garantido sem risco operacional! (Gestão financeira)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_002",
+    "category": "financas",
+    "title": "Proposta de Sociedade em Arena de Futebol Society — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, investidores locais oferecem cota de inauguração de uma quadra society com seu nome por R$ 15.000.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 15.000 e inaugurar a Arena {sobrenome}",
+        "requiresMinBalance": 15000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sucesso absoluto de locações! Você já recebeu o primeiro dividendo distribuído. (Diversificação de ativos)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "As obras atrasaram e o retorno inicial veio abaixo do esperado.",
+          "balanceDelta": -4500
+        }
+      },
+      {
+        "label": "Apenas cobrar cachê de R$ 6.000 para cortar a fita na inauguração",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Lucro garantido sem risco operacional! (Diversificação de ativos)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_003",
+    "category": "financas",
+    "title": "Proposta de Sociedade em Arena de Futebol Society — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, investidores locais oferecem cota de inauguração de uma quadra society com seu nome por R$ 15.000.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 15.000 e inaugurar a Arena {sobrenome}",
+        "requiresMinBalance": 15000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sucesso absoluto de locações! Você já recebeu o primeiro dividendo distribuído. (Fluxo de caixa)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "As obras atrasaram e o retorno inicial veio abaixo do esperado.",
+          "balanceDelta": -4500
+        }
+      },
+      {
+        "label": "Apenas cobrar cachê de R$ 6.000 para cortar a fita na inauguração",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Lucro garantido sem risco operacional! (Fluxo de caixa)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_004",
+    "category": "financas",
+    "title": "Proposta de Sociedade em Arena de Futebol Society — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, investidores locais oferecem cota de inauguração de uma quadra society com seu nome por R$ 15.000.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 15.000 e inaugurar a Arena {sobrenome}",
+        "requiresMinBalance": 15000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sucesso absoluto de locações! Você já recebeu o primeiro dividendo distribuído. (Decisão de capital)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "As obras atrasaram e o retorno inicial veio abaixo do esperado.",
+          "balanceDelta": -4500
+        }
+      },
+      {
+        "label": "Apenas cobrar cachê de R$ 6.000 para cortar a fita na inauguração",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Lucro garantido sem risco operacional! (Decisão de capital)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_005",
+    "category": "financas",
+    "title": "Proposta de Sociedade em Arena de Futebol Society — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: investidores locais oferecem cota de inauguração de uma quadra society com seu nome por R$ 15.000.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Investir R$ 15.000 e inaugurar a Arena {sobrenome}",
+        "requiresMinBalance": 15000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "Sucesso absoluto de locações! Você já recebeu o primeiro dividendo distribuído. (Proteção de patrimônio)",
+          "balanceDelta": 9500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "As obras atrasaram e o retorno inicial veio abaixo do esperado.",
+          "balanceDelta": -4500
+        }
+      },
+      {
+        "label": "Apenas cobrar cachê de R$ 6.000 para cortar a fita na inauguração",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Lucro garantido sem risco operacional! (Proteção de patrimônio)",
+          "balanceDelta": 6000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_006",
+    "category": "financas",
+    "title": "Alerta de Golpe de Criptomoeda Duvidosa — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, um conhecido oferece uma \"moeda secreta\" prometendo dobrar R$ 12.000 em uma semana.",
+    "icon": "icon-crypto",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar imediatamente e aplicar em Renda Fixa segura",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Decisão sábia! Dias depois o esquema quebrou e seu dinheiro rendeu com segurança. (Gestão financeira)",
+          "balanceDelta": 3500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Arriscar R$ 12.000 tentando sair antes da queda",
+        "requiresMinBalance": 12000,
+        "successChance": 28,
+        "successOutcome": {
+          "text": "Você deu sorte rara e realizou lucro rápido antes do colapso! (Gestão financeira)",
+          "balanceDelta": 14000
+        },
+        "failOutcome": {
+          "text": "O token derreteu 90% em 48 horas. Lição dura de mercado.",
+          "balanceDelta": -12000,
+          "attributesDelta": {
+            "felicidade": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_007",
+    "category": "financas",
+    "title": "Alerta de Golpe de Criptomoeda Duvidosa — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, um conhecido oferece uma \"moeda secreta\" prometendo dobrar R$ 12.000 em uma semana.",
+    "icon": "icon-crypto",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar imediatamente e aplicar em Renda Fixa segura",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Decisão sábia! Dias depois o esquema quebrou e seu dinheiro rendeu com segurança. (Diversificação de ativos)",
+          "balanceDelta": 3500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Arriscar R$ 12.000 tentando sair antes da queda",
+        "requiresMinBalance": 12000,
+        "successChance": 28,
+        "successOutcome": {
+          "text": "Você deu sorte rara e realizou lucro rápido antes do colapso! (Diversificação de ativos)",
+          "balanceDelta": 14000
+        },
+        "failOutcome": {
+          "text": "O token derreteu 90% em 48 horas. Lição dura de mercado.",
+          "balanceDelta": -12000,
+          "attributesDelta": {
+            "felicidade": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_008",
+    "category": "financas",
+    "title": "Alerta de Golpe de Criptomoeda Duvidosa — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, um conhecido oferece uma \"moeda secreta\" prometendo dobrar R$ 12.000 em uma semana.",
+    "icon": "icon-crypto",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar imediatamente e aplicar em Renda Fixa segura",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Decisão sábia! Dias depois o esquema quebrou e seu dinheiro rendeu com segurança. (Fluxo de caixa)",
+          "balanceDelta": 3500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Arriscar R$ 12.000 tentando sair antes da queda",
+        "requiresMinBalance": 12000,
+        "successChance": 28,
+        "successOutcome": {
+          "text": "Você deu sorte rara e realizou lucro rápido antes do colapso! (Fluxo de caixa)",
+          "balanceDelta": 14000
+        },
+        "failOutcome": {
+          "text": "O token derreteu 90% em 48 horas. Lição dura de mercado.",
+          "balanceDelta": -12000,
+          "attributesDelta": {
+            "felicidade": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_009",
+    "category": "financas",
+    "title": "Alerta de Golpe de Criptomoeda Duvidosa — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, um conhecido oferece uma \"moeda secreta\" prometendo dobrar R$ 12.000 em uma semana.",
+    "icon": "icon-crypto",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar imediatamente e aplicar em Renda Fixa segura",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Decisão sábia! Dias depois o esquema quebrou e seu dinheiro rendeu com segurança. (Decisão de capital)",
+          "balanceDelta": 3500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Arriscar R$ 12.000 tentando sair antes da queda",
+        "requiresMinBalance": 12000,
+        "successChance": 28,
+        "successOutcome": {
+          "text": "Você deu sorte rara e realizou lucro rápido antes do colapso! (Decisão de capital)",
+          "balanceDelta": 14000
+        },
+        "failOutcome": {
+          "text": "O token derreteu 90% em 48 horas. Lição dura de mercado.",
+          "balanceDelta": -12000,
+          "attributesDelta": {
+            "felicidade": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_010",
+    "category": "financas",
+    "title": "Alerta de Golpe de Criptomoeda Duvidosa — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: um conhecido oferece uma \"moeda secreta\" prometendo dobrar R$ 12.000 em uma semana.",
+    "icon": "icon-crypto",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Recusar imediatamente e aplicar em Renda Fixa segura",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Decisão sábia! Dias depois o esquema quebrou e seu dinheiro rendeu com segurança. (Proteção de patrimônio)",
+          "balanceDelta": 3500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Arriscar R$ 12.000 tentando sair antes da queda",
+        "requiresMinBalance": 12000,
+        "successChance": 28,
+        "successOutcome": {
+          "text": "Você deu sorte rara e realizou lucro rápido antes do colapso! (Proteção de patrimônio)",
+          "balanceDelta": 14000
+        },
+        "failOutcome": {
+          "text": "O token derreteu 90% em 48 horas. Lição dura de mercado.",
+          "balanceDelta": -12000,
+          "attributesDelta": {
+            "felicidade": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_011",
+    "category": "financas",
+    "title": "Auditoria Tributária e Planejamento Fiscal — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, seu contador recomenda estruturar empresa de direitos de imagem por R$ 5.000 para economizar impostos.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Regularizar e estruturar a holding patrimonial (R$ 5.000)",
+        "requiresMinBalance": 5000,
+        "successOutcome": {
+          "text": "A restituição e economia tributária geraram saldo positivo imediato! (Gestão financeira)",
+          "balanceDelta": 6500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "successChance": 100
+      },
+      {
+        "label": "Pagar apenas o imposto pessoa física tradicional",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Impostos quitados em dia sem pendências. (Gestão financeira)",
+          "balanceDelta": -2500
+        },
+        "failOutcome": {
+          "text": "Multa por atraso de guia complementar.",
+          "balanceDelta": -5500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_012",
+    "category": "financas",
+    "title": "Auditoria Tributária e Planejamento Fiscal — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, seu contador recomenda estruturar empresa de direitos de imagem por R$ 5.000 para economizar impostos.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Regularizar e estruturar a holding patrimonial (R$ 5.000)",
+        "requiresMinBalance": 5000,
+        "successOutcome": {
+          "text": "A restituição e economia tributária geraram saldo positivo imediato! (Diversificação de ativos)",
+          "balanceDelta": 6500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "successChance": 100
+      },
+      {
+        "label": "Pagar apenas o imposto pessoa física tradicional",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Impostos quitados em dia sem pendências. (Diversificação de ativos)",
+          "balanceDelta": -2500
+        },
+        "failOutcome": {
+          "text": "Multa por atraso de guia complementar.",
+          "balanceDelta": -5500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_013",
+    "category": "financas",
+    "title": "Auditoria Tributária e Planejamento Fiscal — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, seu contador recomenda estruturar empresa de direitos de imagem por R$ 5.000 para economizar impostos.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Regularizar e estruturar a holding patrimonial (R$ 5.000)",
+        "requiresMinBalance": 5000,
+        "successOutcome": {
+          "text": "A restituição e economia tributária geraram saldo positivo imediato! (Fluxo de caixa)",
+          "balanceDelta": 6500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "successChance": 100
+      },
+      {
+        "label": "Pagar apenas o imposto pessoa física tradicional",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Impostos quitados em dia sem pendências. (Fluxo de caixa)",
+          "balanceDelta": -2500
+        },
+        "failOutcome": {
+          "text": "Multa por atraso de guia complementar.",
+          "balanceDelta": -5500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_014",
+    "category": "financas",
+    "title": "Auditoria Tributária e Planejamento Fiscal — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, seu contador recomenda estruturar empresa de direitos de imagem por R$ 5.000 para economizar impostos.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Regularizar e estruturar a holding patrimonial (R$ 5.000)",
+        "requiresMinBalance": 5000,
+        "successOutcome": {
+          "text": "A restituição e economia tributária geraram saldo positivo imediato! (Decisão de capital)",
+          "balanceDelta": 6500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "successChance": 100
+      },
+      {
+        "label": "Pagar apenas o imposto pessoa física tradicional",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Impostos quitados em dia sem pendências. (Decisão de capital)",
+          "balanceDelta": -2500
+        },
+        "failOutcome": {
+          "text": "Multa por atraso de guia complementar.",
+          "balanceDelta": -5500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_015",
+    "category": "financas",
+    "title": "Auditoria Tributária e Planejamento Fiscal — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: seu contador recomenda estruturar empresa de direitos de imagem por R$ 5.000 para economizar impostos.",
+    "icon": "icon-money",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Regularizar e estruturar a holding patrimonial (R$ 5.000)",
+        "requiresMinBalance": 5000,
+        "successOutcome": {
+          "text": "A restituição e economia tributária geraram saldo positivo imediato! (Proteção de patrimônio)",
+          "balanceDelta": 6500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "successChance": 100
+      },
+      {
+        "label": "Pagar apenas o imposto pessoa física tradicional",
+        "successChance": 85,
+        "successOutcome": {
+          "text": "Impostos quitados em dia sem pendências. (Proteção de patrimônio)",
+          "balanceDelta": -2500
+        },
+        "failOutcome": {
+          "text": "Multa por atraso de guia complementar.",
+          "balanceDelta": -5500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_016",
+    "category": "financas",
+    "title": "Lote Comercial Próximo ao Novo Estádio — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, um corretor oferece opção rápida de compra e revenda de lote valorizado em {cidade}.",
+    "icon": "icon-land",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar na operação imobiliária com R$ 18.000",
+        "requiresMinBalance": 18000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Uma construtora comprou a área e pagou ágio excelente! (Gestão financeira)",
+          "balanceDelta": 13500,
+          "attributesDelta": {
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A venda demorou mais e empatou taxas de cartório.",
+          "balanceDelta": -2500
+        }
+      },
+      {
+        "label": "Manter liquidez em caixa no banco",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Caixa preservado com rendimento automático. (Gestão financeira)",
+          "balanceDelta": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_017",
+    "category": "financas",
+    "title": "Lote Comercial Próximo ao Novo Estádio — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, um corretor oferece opção rápida de compra e revenda de lote valorizado em {cidade}.",
+    "icon": "icon-land",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar na operação imobiliária com R$ 18.000",
+        "requiresMinBalance": 18000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Uma construtora comprou a área e pagou ágio excelente! (Diversificação de ativos)",
+          "balanceDelta": 13500,
+          "attributesDelta": {
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A venda demorou mais e empatou taxas de cartório.",
+          "balanceDelta": -2500
+        }
+      },
+      {
+        "label": "Manter liquidez em caixa no banco",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Caixa preservado com rendimento automático. (Diversificação de ativos)",
+          "balanceDelta": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_018",
+    "category": "financas",
+    "title": "Lote Comercial Próximo ao Novo Estádio — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, um corretor oferece opção rápida de compra e revenda de lote valorizado em {cidade}.",
+    "icon": "icon-land",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar na operação imobiliária com R$ 18.000",
+        "requiresMinBalance": 18000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Uma construtora comprou a área e pagou ágio excelente! (Fluxo de caixa)",
+          "balanceDelta": 13500,
+          "attributesDelta": {
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A venda demorou mais e empatou taxas de cartório.",
+          "balanceDelta": -2500
+        }
+      },
+      {
+        "label": "Manter liquidez em caixa no banco",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Caixa preservado com rendimento automático. (Fluxo de caixa)",
+          "balanceDelta": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_019",
+    "category": "financas",
+    "title": "Lote Comercial Próximo ao Novo Estádio — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, um corretor oferece opção rápida de compra e revenda de lote valorizado em {cidade}.",
+    "icon": "icon-land",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar na operação imobiliária com R$ 18.000",
+        "requiresMinBalance": 18000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Uma construtora comprou a área e pagou ágio excelente! (Decisão de capital)",
+          "balanceDelta": 13500,
+          "attributesDelta": {
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A venda demorou mais e empatou taxas de cartório.",
+          "balanceDelta": -2500
+        }
+      },
+      {
+        "label": "Manter liquidez em caixa no banco",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Caixa preservado com rendimento automático. (Decisão de capital)",
+          "balanceDelta": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_020",
+    "category": "financas",
+    "title": "Lote Comercial Próximo ao Novo Estádio — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: um corretor oferece opção rápida de compra e revenda de lote valorizado em {cidade}.",
+    "icon": "icon-land",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar na operação imobiliária com R$ 18.000",
+        "requiresMinBalance": 18000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Uma construtora comprou a área e pagou ágio excelente! (Proteção de patrimônio)",
+          "balanceDelta": 13500,
+          "attributesDelta": {
+            "felicidade": 5
+          }
+        },
+        "failOutcome": {
+          "text": "A venda demorou mais e empatou taxas de cartório.",
+          "balanceDelta": -2500
+        }
+      },
+      {
+        "label": "Manter liquidez em caixa no banco",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Caixa preservado com rendimento automático. (Proteção de patrimônio)",
+          "balanceDelta": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_021",
+    "category": "financas",
+    "title": "Colecionador Interessado em Item Seu — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, um empresário fã do {clube_atual} oferece comprar um item autografado do seu acervo pessoal.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Vender kit histórico autografado por R$ 9.000",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Venda concluída à vista e valor depositado na sua conta! (Gestão financeira)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Guardar o item para seu museu pessoal de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu acervo histórico valorizou sua reputação. (Gestão financeira)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_022",
+    "category": "financas",
+    "title": "Colecionador Interessado em Item Seu — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, um empresário fã do {clube_atual} oferece comprar um item autografado do seu acervo pessoal.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Vender kit histórico autografado por R$ 9.000",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Venda concluída à vista e valor depositado na sua conta! (Diversificação de ativos)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Guardar o item para seu museu pessoal de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu acervo histórico valorizou sua reputação. (Diversificação de ativos)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_023",
+    "category": "financas",
+    "title": "Colecionador Interessado em Item Seu — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, um empresário fã do {clube_atual} oferece comprar um item autografado do seu acervo pessoal.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Vender kit histórico autografado por R$ 9.000",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Venda concluída à vista e valor depositado na sua conta! (Fluxo de caixa)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Guardar o item para seu museu pessoal de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu acervo histórico valorizou sua reputação. (Fluxo de caixa)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_024",
+    "category": "financas",
+    "title": "Colecionador Interessado em Item Seu — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, um empresário fã do {clube_atual} oferece comprar um item autografado do seu acervo pessoal.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Vender kit histórico autografado por R$ 9.000",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Venda concluída à vista e valor depositado na sua conta! (Decisão de capital)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Guardar o item para seu museu pessoal de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu acervo histórico valorizou sua reputação. (Decisão de capital)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_025",
+    "category": "financas",
+    "title": "Colecionador Interessado em Item Seu — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: um empresário fã do {clube_atual} oferece comprar um item autografado do seu acervo pessoal.",
+    "icon": "icon-jewelry",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Vender kit histórico autografado por R$ 9.000",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Venda concluída à vista e valor depositado na sua conta! (Proteção de patrimônio)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Guardar o item para seu museu pessoal de carreira",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seu acervo histórico valorizou sua reputação. (Proteção de patrimônio)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_026",
+    "category": "financas",
+    "title": "Dividendos Extraordinários na Bolsa — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, empresas de energia e bancos listados anunciam distribuição especial para acionistas.",
+    "icon": "icon-stocks",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aportar R$ 10.000 no pacote de ações pagadoras de dividendos",
+        "requiresMinBalance": 10000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "As ações subiram e pagaram dividendos gordos no fechamento do mês! (Gestão financeira)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Oscilação leve da bolsa reduziu o ganho de curto prazo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Receber apenas o rendimento conservador da conta",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rendimento tranquilo e sem sustos. (Gestão financeira)",
+          "balanceDelta": 2500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_027",
+    "category": "financas",
+    "title": "Dividendos Extraordinários na Bolsa — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, empresas de energia e bancos listados anunciam distribuição especial para acionistas.",
+    "icon": "icon-stocks",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aportar R$ 10.000 no pacote de ações pagadoras de dividendos",
+        "requiresMinBalance": 10000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "As ações subiram e pagaram dividendos gordos no fechamento do mês! (Diversificação de ativos)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Oscilação leve da bolsa reduziu o ganho de curto prazo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Receber apenas o rendimento conservador da conta",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rendimento tranquilo e sem sustos. (Diversificação de ativos)",
+          "balanceDelta": 2500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_028",
+    "category": "financas",
+    "title": "Dividendos Extraordinários na Bolsa — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, empresas de energia e bancos listados anunciam distribuição especial para acionistas.",
+    "icon": "icon-stocks",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aportar R$ 10.000 no pacote de ações pagadoras de dividendos",
+        "requiresMinBalance": 10000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "As ações subiram e pagaram dividendos gordos no fechamento do mês! (Fluxo de caixa)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Oscilação leve da bolsa reduziu o ganho de curto prazo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Receber apenas o rendimento conservador da conta",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rendimento tranquilo e sem sustos. (Fluxo de caixa)",
+          "balanceDelta": 2500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_029",
+    "category": "financas",
+    "title": "Dividendos Extraordinários na Bolsa — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, empresas de energia e bancos listados anunciam distribuição especial para acionistas.",
+    "icon": "icon-stocks",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aportar R$ 10.000 no pacote de ações pagadoras de dividendos",
+        "requiresMinBalance": 10000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "As ações subiram e pagaram dividendos gordos no fechamento do mês! (Decisão de capital)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Oscilação leve da bolsa reduziu o ganho de curto prazo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Receber apenas o rendimento conservador da conta",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rendimento tranquilo e sem sustos. (Decisão de capital)",
+          "balanceDelta": 2500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_030",
+    "category": "financas",
+    "title": "Dividendos Extraordinários na Bolsa — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: empresas de energia e bancos listados anunciam distribuição especial para acionistas.",
+    "icon": "icon-stocks",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aportar R$ 10.000 no pacote de ações pagadoras de dividendos",
+        "requiresMinBalance": 10000,
+        "successChance": 82,
+        "successOutcome": {
+          "text": "As ações subiram e pagaram dividendos gordos no fechamento do mês! (Proteção de patrimônio)",
+          "balanceDelta": 8500,
+          "attributesDelta": {
+            "felicidade": 4
+          }
+        },
+        "failOutcome": {
+          "text": "Oscilação leve da bolsa reduziu o ganho de curto prazo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Receber apenas o rendimento conservador da conta",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Rendimento tranquilo e sem sustos. (Proteção de patrimônio)",
+          "balanceDelta": 2500
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_031",
+    "category": "financas",
+    "title": "Convite para Franquia de Barbearia Esportiva — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, empreendedores querem abrir a unidade VIP da barbearia frequentada pelo elenco do {clube_atual}.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar como sócio-embaixador (R$ 10.000)",
+        "requiresMinBalance": 10000,
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A barbearia lotou de fãs e gerou ótimo retorno mensal! (Gestão financeira)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 3400
+        },
+        "failOutcome": {
+          "text": "Custos de reforma consumiram a margem do primeiro mês.",
+          "balanceDelta": -3000
+        }
+      },
+      {
+        "label": "Permutar apenas divulgação por cortes gratuitos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Visual sempre em dia para os jogos da TV. (Gestão financeira)",
+          "attributesDelta": {
+            "fama": 2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_032",
+    "category": "financas",
+    "title": "Convite para Franquia de Barbearia Esportiva — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, empreendedores querem abrir a unidade VIP da barbearia frequentada pelo elenco do {clube_atual}.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar como sócio-embaixador (R$ 10.000)",
+        "requiresMinBalance": 10000,
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A barbearia lotou de fãs e gerou ótimo retorno mensal! (Diversificação de ativos)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 3400
+        },
+        "failOutcome": {
+          "text": "Custos de reforma consumiram a margem do primeiro mês.",
+          "balanceDelta": -3000
+        }
+      },
+      {
+        "label": "Permutar apenas divulgação por cortes gratuitos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Visual sempre em dia para os jogos da TV. (Diversificação de ativos)",
+          "attributesDelta": {
+            "fama": 2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_033",
+    "category": "financas",
+    "title": "Convite para Franquia de Barbearia Esportiva — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, empreendedores querem abrir a unidade VIP da barbearia frequentada pelo elenco do {clube_atual}.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar como sócio-embaixador (R$ 10.000)",
+        "requiresMinBalance": 10000,
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A barbearia lotou de fãs e gerou ótimo retorno mensal! (Fluxo de caixa)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 3400
+        },
+        "failOutcome": {
+          "text": "Custos de reforma consumiram a margem do primeiro mês.",
+          "balanceDelta": -3000
+        }
+      },
+      {
+        "label": "Permutar apenas divulgação por cortes gratuitos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Visual sempre em dia para os jogos da TV. (Fluxo de caixa)",
+          "attributesDelta": {
+            "fama": 2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_034",
+    "category": "financas",
+    "title": "Convite para Franquia de Barbearia Esportiva — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, empreendedores querem abrir a unidade VIP da barbearia frequentada pelo elenco do {clube_atual}.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar como sócio-embaixador (R$ 10.000)",
+        "requiresMinBalance": 10000,
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A barbearia lotou de fãs e gerou ótimo retorno mensal! (Decisão de capital)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 3400
+        },
+        "failOutcome": {
+          "text": "Custos de reforma consumiram a margem do primeiro mês.",
+          "balanceDelta": -3000
+        }
+      },
+      {
+        "label": "Permutar apenas divulgação por cortes gratuitos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Visual sempre em dia para os jogos da TV. (Decisão de capital)",
+          "attributesDelta": {
+            "fama": 2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_035",
+    "category": "financas",
+    "title": "Convite para Franquia de Barbearia Esportiva — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: empreendedores querem abrir a unidade VIP da barbearia frequentada pelo elenco do {clube_atual}.",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Entrar como sócio-embaixador (R$ 10.000)",
+        "requiresMinBalance": 10000,
+        "successChance": 86,
+        "successOutcome": {
+          "text": "A barbearia lotou de fãs e gerou ótimo retorno mensal! (Proteção de patrimônio)",
+          "balanceDelta": 7500,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          },
+          "followersDelta": 3400
+        },
+        "failOutcome": {
+          "text": "Custos de reforma consumiram a margem do primeiro mês.",
+          "balanceDelta": -3000
+        }
+      },
+      {
+        "label": "Permutar apenas divulgação por cortes gratuitos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Visual sempre em dia para os jogos da TV. (Proteção de patrimônio)",
+          "attributesDelta": {
+            "fama": 2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_036",
+    "category": "financas",
+    "title": "Seguro de Carreira Contra Lesões — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, uma seguradora internacional oferece apólice especial de proteção de renda para atletas da {liga}.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar cobertura premium (R$ 3.500)",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Tranquilidade total para dividir todas as bolas sem receio! (Gestão financeira)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "defesa": 1,
+            "fisico": 4
+          }
+        }
+      },
+      {
+        "label": "Confiar no seguro coletivo padrão do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sem despesas extras neste mês. (Gestão financeira)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_037",
+    "category": "financas",
+    "title": "Seguro de Carreira Contra Lesões — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, uma seguradora internacional oferece apólice especial de proteção de renda para atletas da {liga}.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar cobertura premium (R$ 3.500)",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Tranquilidade total para dividir todas as bolas sem receio! (Diversificação de ativos)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "defesa": 1,
+            "fisico": 4
+          }
+        }
+      },
+      {
+        "label": "Confiar no seguro coletivo padrão do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sem despesas extras neste mês. (Diversificação de ativos)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_038",
+    "category": "financas",
+    "title": "Seguro de Carreira Contra Lesões — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, uma seguradora internacional oferece apólice especial de proteção de renda para atletas da {liga}.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar cobertura premium (R$ 3.500)",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Tranquilidade total para dividir todas as bolas sem receio! (Fluxo de caixa)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "defesa": 1,
+            "fisico": 4
+          }
+        }
+      },
+      {
+        "label": "Confiar no seguro coletivo padrão do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sem despesas extras neste mês. (Fluxo de caixa)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_039",
+    "category": "financas",
+    "title": "Seguro de Carreira Contra Lesões — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, uma seguradora internacional oferece apólice especial de proteção de renda para atletas da {liga}.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar cobertura premium (R$ 3.500)",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Tranquilidade total para dividir todas as bolas sem receio! (Decisão de capital)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "defesa": 1,
+            "fisico": 4
+          }
+        }
+      },
+      {
+        "label": "Confiar no seguro coletivo padrão do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sem despesas extras neste mês. (Decisão de capital)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_040",
+    "category": "financas",
+    "title": "Seguro de Carreira Contra Lesões — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: uma seguradora internacional oferece apólice especial de proteção de renda para atletas da {liga}.",
+    "icon": "icon-shield",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar cobertura premium (R$ 3.500)",
+        "requiresMinBalance": 3500,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Tranquilidade total para dividir todas as bolas sem receio! (Proteção de patrimônio)",
+          "balanceDelta": -3500,
+          "attributesDelta": {
+            "felicidade": 5,
+            "defesa": 1,
+            "fisico": 4
+          }
+        }
+      },
+      {
+        "label": "Confiar no seguro coletivo padrão do {clube_atual}",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Sem despesas extras neste mês. (Proteção de patrimônio)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_041",
+    "category": "financas",
+    "title": "Manutenção Preventiva da Garagem e Imóveis — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, seu administrador patrimonial sugere revisão preventiva para reduzir custos fixos mensais.",
+    "icon": "icon-car",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar revisão completa e renegociar contratos (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Economia gerada nos contratos devolveu o investimento com sobra! (Gestão financeira)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Adiar revisão para o fim da temporada",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Nenhum imprevisto ocorreu neste mês. (Gestão financeira)"
+        },
+        "failOutcome": {
+          "text": "Um reparo emergencial custou mais caro depois.",
+          "balanceDelta": -4000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_042",
+    "category": "financas",
+    "title": "Manutenção Preventiva da Garagem e Imóveis — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, seu administrador patrimonial sugere revisão preventiva para reduzir custos fixos mensais.",
+    "icon": "icon-car",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar revisão completa e renegociar contratos (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Economia gerada nos contratos devolveu o investimento com sobra! (Diversificação de ativos)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Adiar revisão para o fim da temporada",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Nenhum imprevisto ocorreu neste mês. (Diversificação de ativos)"
+        },
+        "failOutcome": {
+          "text": "Um reparo emergencial custou mais caro depois.",
+          "balanceDelta": -4000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_043",
+    "category": "financas",
+    "title": "Manutenção Preventiva da Garagem e Imóveis — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, seu administrador patrimonial sugere revisão preventiva para reduzir custos fixos mensais.",
+    "icon": "icon-car",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar revisão completa e renegociar contratos (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Economia gerada nos contratos devolveu o investimento com sobra! (Fluxo de caixa)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Adiar revisão para o fim da temporada",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Nenhum imprevisto ocorreu neste mês. (Fluxo de caixa)"
+        },
+        "failOutcome": {
+          "text": "Um reparo emergencial custou mais caro depois.",
+          "balanceDelta": -4000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_044",
+    "category": "financas",
+    "title": "Manutenção Preventiva da Garagem e Imóveis — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, seu administrador patrimonial sugere revisão preventiva para reduzir custos fixos mensais.",
+    "icon": "icon-car",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar revisão completa e renegociar contratos (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Economia gerada nos contratos devolveu o investimento com sobra! (Decisão de capital)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Adiar revisão para o fim da temporada",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Nenhum imprevisto ocorreu neste mês. (Decisão de capital)"
+        },
+        "failOutcome": {
+          "text": "Um reparo emergencial custou mais caro depois.",
+          "balanceDelta": -4000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_045",
+    "category": "financas",
+    "title": "Manutenção Preventiva da Garagem e Imóveis — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: seu administrador patrimonial sugere revisão preventiva para reduzir custos fixos mensais.",
+    "icon": "icon-car",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Autorizar revisão completa e renegociar contratos (R$ 3.000)",
+        "requiresMinBalance": 3000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Economia gerada nos contratos devolveu o investimento com sobra! (Proteção de patrimônio)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "label": "Adiar revisão para o fim da temporada",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "Nenhum imprevisto ocorreu neste mês. (Proteção de patrimônio)"
+        },
+        "failOutcome": {
+          "text": "Um reparo emergencial custou mais caro depois.",
+          "balanceDelta": -4000
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_046",
+    "category": "financas",
+    "title": "Palestra Corporativa para Patrocinador — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, diretores da {patrocinador} convidam você para falar por 30 minutos sobre disciplina e alta performance.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o convite e receber honorários de R$ 11.000",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua fala inspirou os executivos e rendeu excelente cachê! (Gestão financeira)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Participar por videoconferência rápida do CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação prática com cachê reduzido. (Gestão financeira)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_047",
+    "category": "financas",
+    "title": "Palestra Corporativa para Patrocinador — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, diretores da {patrocinador} convidam você para falar por 30 minutos sobre disciplina e alta performance.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o convite e receber honorários de R$ 11.000",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua fala inspirou os executivos e rendeu excelente cachê! (Diversificação de ativos)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Participar por videoconferência rápida do CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação prática com cachê reduzido. (Diversificação de ativos)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_048",
+    "category": "financas",
+    "title": "Palestra Corporativa para Patrocinador — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, diretores da {patrocinador} convidam você para falar por 30 minutos sobre disciplina e alta performance.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o convite e receber honorários de R$ 11.000",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua fala inspirou os executivos e rendeu excelente cachê! (Fluxo de caixa)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Participar por videoconferência rápida do CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação prática com cachê reduzido. (Fluxo de caixa)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_049",
+    "category": "financas",
+    "title": "Palestra Corporativa para Patrocinador — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, diretores da {patrocinador} convidam você para falar por 30 minutos sobre disciplina e alta performance.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o convite e receber honorários de R$ 11.000",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua fala inspirou os executivos e rendeu excelente cachê! (Decisão de capital)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Participar por videoconferência rápida do CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação prática com cachê reduzido. (Decisão de capital)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_050",
+    "category": "financas",
+    "title": "Palestra Corporativa para Patrocinador — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: diretores da {patrocinador} convidam você para falar por 30 minutos sobre disciplina e alta performance.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aceitar o convite e receber honorários de R$ 11.000",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua fala inspirou os executivos e rendeu excelente cachê! (Proteção de patrimônio)",
+          "balanceDelta": 11000,
+          "attributesDelta": {
+            "fama": 4,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "label": "Participar por videoconferência rápida do CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação prática com cachê reduzido. (Proteção de patrimônio)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_051",
+    "category": "financas",
+    "title": "Marca Própria de Roupas Streetwear — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, um estilista apresenta coleção cápsula com seu número e assinatura \"{sobrenome}\".",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Financiar o lote limitado de lançamento (R$ 12.000)",
+        "requiresMinBalance": 12000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "As peças esgotaram em 24 horas no e-commerce! (Gestão financeira)",
+          "balanceDelta": 11500,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6700
+        },
+        "failOutcome": {
+          "text": "As vendas foram moderadas e empataram o custo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Licenciar apenas o nome recebendo royalties fixos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Renda líquida garantida sem risco de estoque. (Gestão financeira)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_052",
+    "category": "financas",
+    "title": "Marca Própria de Roupas Streetwear — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, um estilista apresenta coleção cápsula com seu número e assinatura \"{sobrenome}\".",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Financiar o lote limitado de lançamento (R$ 12.000)",
+        "requiresMinBalance": 12000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "As peças esgotaram em 24 horas no e-commerce! (Diversificação de ativos)",
+          "balanceDelta": 11500,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6700
+        },
+        "failOutcome": {
+          "text": "As vendas foram moderadas e empataram o custo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Licenciar apenas o nome recebendo royalties fixos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Renda líquida garantida sem risco de estoque. (Diversificação de ativos)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_053",
+    "category": "financas",
+    "title": "Marca Própria de Roupas Streetwear — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, um estilista apresenta coleção cápsula com seu número e assinatura \"{sobrenome}\".",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Financiar o lote limitado de lançamento (R$ 12.000)",
+        "requiresMinBalance": 12000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "As peças esgotaram em 24 horas no e-commerce! (Fluxo de caixa)",
+          "balanceDelta": 11500,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6700
+        },
+        "failOutcome": {
+          "text": "As vendas foram moderadas e empataram o custo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Licenciar apenas o nome recebendo royalties fixos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Renda líquida garantida sem risco de estoque. (Fluxo de caixa)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_054",
+    "category": "financas",
+    "title": "Marca Própria de Roupas Streetwear — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, um estilista apresenta coleção cápsula com seu número e assinatura \"{sobrenome}\".",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Financiar o lote limitado de lançamento (R$ 12.000)",
+        "requiresMinBalance": 12000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "As peças esgotaram em 24 horas no e-commerce! (Decisão de capital)",
+          "balanceDelta": 11500,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6700
+        },
+        "failOutcome": {
+          "text": "As vendas foram moderadas e empataram o custo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Licenciar apenas o nome recebendo royalties fixos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Renda líquida garantida sem risco de estoque. (Decisão de capital)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_055",
+    "category": "financas",
+    "title": "Marca Própria de Roupas Streetwear — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: um estilista apresenta coleção cápsula com seu número e assinatura \"{sobrenome}\".",
+    "icon": "icon-business",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Financiar o lote limitado de lançamento (R$ 12.000)",
+        "requiresMinBalance": 12000,
+        "successChance": 84,
+        "successOutcome": {
+          "text": "As peças esgotaram em 24 horas no e-commerce! (Proteção de patrimônio)",
+          "balanceDelta": 11500,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6700
+        },
+        "failOutcome": {
+          "text": "As vendas foram moderadas e empataram o custo.",
+          "balanceDelta": -2000
+        }
+      },
+      {
+        "label": "Licenciar apenas o nome recebendo royalties fixos",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Renda líquida garantida sem risco de estoque. (Proteção de patrimônio)",
+          "balanceDelta": 5500,
+          "attributesDelta": {
+            "fama": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_056",
+    "category": "financas",
+    "title": "Fundo Imobiliário de Shopping Centers — Relatório do Consultor",
+    "text": "Em reunião mensal sobre seu patrimônio, seu gerente private sugere alocar parte do caixa em cotas de shoppings com aluguel mensal isento.",
+    "icon": "icon-apartment",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aplicar e receber distribuição imediata de rendimentos",
+        "requiresMinBalance": 8000,
+        "successChance": 94,
+        "successOutcome": {
+          "text": "Rendimento creditado e valorização das cotas no mês! (Gestão financeira)",
+          "balanceDelta": 5800,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Rendimento veio neutro neste mês.",
+          "balanceDelta": 500
+        }
+      },
+      {
+        "label": "Manter saldo disponível para compras na loja de patrimônio",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Liquidez imediata preservada. (Gestão financeira)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_057",
+    "category": "financas",
+    "title": "Fundo Imobiliário de Shopping Centers — Oportunidade em {cidade}",
+    "text": "Analisando o mercado comercial de {cidade}, seu gerente private sugere alocar parte do caixa em cotas de shoppings com aluguel mensal isento.",
+    "icon": "icon-apartment",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aplicar e receber distribuição imediata de rendimentos",
+        "requiresMinBalance": 8000,
+        "successChance": 94,
+        "successOutcome": {
+          "text": "Rendimento creditado e valorização das cotas no mês! (Diversificação de ativos)",
+          "balanceDelta": 5800,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Rendimento veio neutro neste mês.",
+          "balanceDelta": 500
+        }
+      },
+      {
+        "label": "Manter saldo disponível para compras na loja de patrimônio",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Liquidez imediata preservada. (Diversificação de ativos)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_058",
+    "category": "financas",
+    "title": "Fundo Imobiliário de Shopping Centers — Balanço da Carreira",
+    "text": "Revisando seus rendimentos no {clube_atual}, seu gerente private sugere alocar parte do caixa em cotas de shoppings com aluguel mensal isento.",
+    "icon": "icon-apartment",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aplicar e receber distribuição imediata de rendimentos",
+        "requiresMinBalance": 8000,
+        "successChance": 94,
+        "successOutcome": {
+          "text": "Rendimento creditado e valorização das cotas no mês! (Fluxo de caixa)",
+          "balanceDelta": 5800,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Rendimento veio neutro neste mês.",
+          "balanceDelta": 500
+        }
+      },
+      {
+        "label": "Manter saldo disponível para compras na loja de patrimônio",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Liquidez imediata preservada. (Fluxo de caixa)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_059",
+    "category": "financas",
+    "title": "Fundo Imobiliário de Shopping Centers — Alerta de Mercado",
+    "text": "Com movimentação forte no setor financeiro, seu gerente private sugere alocar parte do caixa em cotas de shoppings com aluguel mensal isento.",
+    "icon": "icon-apartment",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aplicar e receber distribuição imediata de rendimentos",
+        "requiresMinBalance": 8000,
+        "successChance": 94,
+        "successOutcome": {
+          "text": "Rendimento creditado e valorização das cotas no mês! (Decisão de capital)",
+          "balanceDelta": 5800,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Rendimento veio neutro neste mês.",
+          "balanceDelta": 500
+        }
+      },
+      {
+        "label": "Manter saldo disponível para compras na loja de patrimônio",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Liquidez imediata preservada. (Decisão de capital)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "financas_060",
+    "category": "financas",
+    "title": "Fundo Imobiliário de Shopping Centers — Gestão Patrimonial",
+    "text": "Seu escritório contábil apresenta um parecer: seu gerente private sugere alocar parte do caixa em cotas de shoppings com aluguel mensal isento.",
+    "icon": "icon-apartment",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Aplicar e receber distribuição imediata de rendimentos",
+        "requiresMinBalance": 8000,
+        "successChance": 94,
+        "successOutcome": {
+          "text": "Rendimento creditado e valorização das cotas no mês! (Proteção de patrimônio)",
+          "balanceDelta": 5800,
+          "attributesDelta": {
+            "felicidade": 3
+          }
+        },
+        "failOutcome": {
+          "text": "Rendimento veio neutro neste mês.",
+          "balanceDelta": 500
+        }
+      },
+      {
+        "label": "Manter saldo disponível para compras na loja de patrimônio",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Liquidez imediata preservada. (Proteção de patrimônio)"
+        }
+      }
+    ]
+  }
+]

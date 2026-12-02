@@ -1,0 +1,2362 @@
+[
+  {
+    "id": "midia_001",
+    "category": "midia",
+    "title": "Pergunta Provocativa sobre o Rival — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, um repórter pergunta se o {clube_atual} tem elenco superior ao do {rival} nesta temporada.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Cravar que o {clube_atual} vai atropelar no próximo confronto",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} foi ao delírio com sua personalidade forte! (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5,
+            "relacao_tecnico": -1
+          },
+          "followersDelta": 6500
+        },
+        "failOutcome": {
+          "text": "A frase virou combustível no vestiário do {rival} e {tecnico} pediu cautela.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "fama": 3
+          },
+          "followersDelta": 2200
+        }
+      },
+      {
+        "label": "Responder com respeito e foco no trabalho diário",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Elogiado pela imprensa e por {tecnico} pelo equilíbrio. (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "fama": 2,
+            "aprovacao_torcida": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_002",
+    "category": "midia",
+    "title": "Pergunta Provocativa sobre o Rival — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, um repórter pergunta se o {clube_atual} tem elenco superior ao do {rival} nesta temporada.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Cravar que o {clube_atual} vai atropelar no próximo confronto",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} foi ao delírio com sua personalidade forte! (Manchete nos portais)",
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5,
+            "relacao_tecnico": -1
+          },
+          "followersDelta": 6500
+        },
+        "failOutcome": {
+          "text": "A frase virou combustível no vestiário do {rival} e {tecnico} pediu cautela.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "fama": 3
+          },
+          "followersDelta": 2200
+        }
+      },
+      {
+        "label": "Responder com respeito e foco no trabalho diário",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Elogiado pela imprensa e por {tecnico} pelo equilíbrio. (Manchete nos portais)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "fama": 2,
+            "aprovacao_torcida": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_003",
+    "category": "midia",
+    "title": "Pergunta Provocativa sobre o Rival — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, um repórter pergunta se o {clube_atual} tem elenco superior ao do {rival} nesta temporada.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Cravar que o {clube_atual} vai atropelar no próximo confronto",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} foi ao delírio com sua personalidade forte! (Cortes virais nas redes)",
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5,
+            "relacao_tecnico": -1
+          },
+          "followersDelta": 6500
+        },
+        "failOutcome": {
+          "text": "A frase virou combustível no vestiário do {rival} e {tecnico} pediu cautela.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "fama": 3
+          },
+          "followersDelta": 2200
+        }
+      },
+      {
+        "label": "Responder com respeito e foco no trabalho diário",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Elogiado pela imprensa e por {tecnico} pelo equilíbrio. (Cortes virais nas redes)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "fama": 2,
+            "aprovacao_torcida": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_004",
+    "category": "midia",
+    "title": "Pergunta Provocativa sobre o Rival — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, um repórter pergunta se o {clube_atual} tem elenco superior ao do {rival} nesta temporada.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Cravar que o {clube_atual} vai atropelar no próximo confronto",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} foi ao delírio com sua personalidade forte! (Engajamento de seguidores)",
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5,
+            "relacao_tecnico": -1
+          },
+          "followersDelta": 6500
+        },
+        "failOutcome": {
+          "text": "A frase virou combustível no vestiário do {rival} e {tecnico} pediu cautela.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "fama": 3
+          },
+          "followersDelta": 2200
+        }
+      },
+      {
+        "label": "Responder com respeito e foco no trabalho diário",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Elogiado pela imprensa e por {tecnico} pelo equilíbrio. (Engajamento de seguidores)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "fama": 2,
+            "aprovacao_torcida": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_005",
+    "category": "midia",
+    "title": "Pergunta Provocativa sobre o Rival — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, um repórter pergunta se o {clube_atual} tem elenco superior ao do {rival} nesta temporada.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Cravar que o {clube_atual} vai atropelar no próximo confronto",
+        "successChance": 70,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} foi ao delírio com sua personalidade forte! (Visibilidade nacional)",
+          "attributesDelta": {
+            "aprovacao_torcida": 8,
+            "fama": 5,
+            "relacao_tecnico": -1
+          },
+          "followersDelta": 6500
+        },
+        "failOutcome": {
+          "text": "A frase virou combustível no vestiário do {rival} e {tecnico} pediu cautela.",
+          "attributesDelta": {
+            "relacao_tecnico": -4,
+            "fama": 3
+          },
+          "followersDelta": 2200
+        }
+      },
+      {
+        "label": "Responder com respeito e foco no trabalho diário",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Elogiado pela imprensa e por {tecnico} pelo equilíbrio. (Visibilidade nacional)",
+          "attributesDelta": {
+            "relacao_tecnico": 4,
+            "fama": 2,
+            "aprovacao_torcida": 2
+          },
+          "followersDelta": 1800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_006",
+    "category": "midia",
+    "title": "Crítica de Comentarista na TV — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, um ex-jogador afirma ao vivo que {sobrenome} ainda precisa provar regularidade em jogos grandes.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder com vídeo de lances e estatísticas da temporada",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Os torcedores apoiaram sua resposta em peso nas redes sociais! (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5200
+        },
+        "failOutcome": {
+          "text": "A polêmica rendeu debate a semana inteira nos programas.",
+          "attributesDelta": {
+            "fama": 3,
+            "relacao_tecnico": -2
+          },
+          "followersDelta": 2500
+        }
+      },
+      {
+        "label": "Ignorar a crítica e responder dentro das quatro linhas",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{tecnico} citou você como exemplo de foco profissional. (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "chute": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_007",
+    "category": "midia",
+    "title": "Crítica de Comentarista na TV — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, um ex-jogador afirma ao vivo que {sobrenome} ainda precisa provar regularidade em jogos grandes.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder com vídeo de lances e estatísticas da temporada",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Os torcedores apoiaram sua resposta em peso nas redes sociais! (Manchete nos portais)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5200
+        },
+        "failOutcome": {
+          "text": "A polêmica rendeu debate a semana inteira nos programas.",
+          "attributesDelta": {
+            "fama": 3,
+            "relacao_tecnico": -2
+          },
+          "followersDelta": 2500
+        }
+      },
+      {
+        "label": "Ignorar a crítica e responder dentro das quatro linhas",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{tecnico} citou você como exemplo de foco profissional. (Manchete nos portais)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "chute": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_008",
+    "category": "midia",
+    "title": "Crítica de Comentarista na TV — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, um ex-jogador afirma ao vivo que {sobrenome} ainda precisa provar regularidade em jogos grandes.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder com vídeo de lances e estatísticas da temporada",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Os torcedores apoiaram sua resposta em peso nas redes sociais! (Cortes virais nas redes)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5200
+        },
+        "failOutcome": {
+          "text": "A polêmica rendeu debate a semana inteira nos programas.",
+          "attributesDelta": {
+            "fama": 3,
+            "relacao_tecnico": -2
+          },
+          "followersDelta": 2500
+        }
+      },
+      {
+        "label": "Ignorar a crítica e responder dentro das quatro linhas",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{tecnico} citou você como exemplo de foco profissional. (Cortes virais nas redes)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "chute": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_009",
+    "category": "midia",
+    "title": "Crítica de Comentarista na TV — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, um ex-jogador afirma ao vivo que {sobrenome} ainda precisa provar regularidade em jogos grandes.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder com vídeo de lances e estatísticas da temporada",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Os torcedores apoiaram sua resposta em peso nas redes sociais! (Engajamento de seguidores)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5200
+        },
+        "failOutcome": {
+          "text": "A polêmica rendeu debate a semana inteira nos programas.",
+          "attributesDelta": {
+            "fama": 3,
+            "relacao_tecnico": -2
+          },
+          "followersDelta": 2500
+        }
+      },
+      {
+        "label": "Ignorar a crítica e responder dentro das quatro linhas",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{tecnico} citou você como exemplo de foco profissional. (Engajamento de seguidores)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "chute": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_010",
+    "category": "midia",
+    "title": "Crítica de Comentarista na TV — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, um ex-jogador afirma ao vivo que {sobrenome} ainda precisa provar regularidade em jogos grandes.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Responder com vídeo de lances e estatísticas da temporada",
+        "successChance": 78,
+        "successOutcome": {
+          "text": "Os torcedores apoiaram sua resposta em peso nas redes sociais! (Visibilidade nacional)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 5200
+        },
+        "failOutcome": {
+          "text": "A polêmica rendeu debate a semana inteira nos programas.",
+          "attributesDelta": {
+            "fama": 3,
+            "relacao_tecnico": -2
+          },
+          "followersDelta": 2500
+        }
+      },
+      {
+        "label": "Ignorar a crítica e responder dentro das quatro linhas",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "{tecnico} citou você como exemplo de foco profissional. (Visibilidade nacional)",
+          "attributesDelta": {
+            "relacao_tecnico": 5,
+            "chute": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_011",
+    "category": "midia",
+    "title": "Convite para Live com Streamer Famoso — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, o maior criador de conteúdo de futebol do país chama você para jogar e conversar ao vivo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da live por 1 hora com carisma",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "A live bateu recorde simultâneo e seu perfil disparou em seguidores! (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 12000
+        }
+      },
+      {
+        "label": "Recusar para respeitar o horário de sono do clube",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso completo para o treino matinal. (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_012",
+    "category": "midia",
+    "title": "Convite para Live com Streamer Famoso — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, o maior criador de conteúdo de futebol do país chama você para jogar e conversar ao vivo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da live por 1 hora com carisma",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "A live bateu recorde simultâneo e seu perfil disparou em seguidores! (Manchete nos portais)",
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 12000
+        }
+      },
+      {
+        "label": "Recusar para respeitar o horário de sono do clube",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso completo para o treino matinal. (Manchete nos portais)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_013",
+    "category": "midia",
+    "title": "Convite para Live com Streamer Famoso — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, o maior criador de conteúdo de futebol do país chama você para jogar e conversar ao vivo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da live por 1 hora com carisma",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "A live bateu recorde simultâneo e seu perfil disparou em seguidores! (Cortes virais nas redes)",
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 12000
+        }
+      },
+      {
+        "label": "Recusar para respeitar o horário de sono do clube",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso completo para o treino matinal. (Cortes virais nas redes)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_014",
+    "category": "midia",
+    "title": "Convite para Live com Streamer Famoso — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, o maior criador de conteúdo de futebol do país chama você para jogar e conversar ao vivo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da live por 1 hora com carisma",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "A live bateu recorde simultâneo e seu perfil disparou em seguidores! (Engajamento de seguidores)",
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 12000
+        }
+      },
+      {
+        "label": "Recusar para respeitar o horário de sono do clube",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso completo para o treino matinal. (Engajamento de seguidores)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_015",
+    "category": "midia",
+    "title": "Convite para Live com Streamer Famoso — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, o maior criador de conteúdo de futebol do país chama você para jogar e conversar ao vivo.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da live por 1 hora com carisma",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "A live bateu recorde simultâneo e seu perfil disparou em seguidores! (Visibilidade nacional)",
+          "attributesDelta": {
+            "fama": 7,
+            "felicidade": 4,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 12000
+        }
+      },
+      {
+        "label": "Recusar para respeitar o horário de sono do clube",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Descanso completo para o treino matinal. (Visibilidade nacional)",
+          "attributesDelta": {
+            "fisico": 5,
+            "relacao_tecnico": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_016",
+    "category": "midia",
+    "title": "Campanha Publicitária da {patrocinador} — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, a equipe de marketing da {patrocinador} convida você para estrelar um comercial em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Gravar o comercial no seu dia de folga (Cachê R$ {valor})",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O comercial ficou impecável e você recebeu cachê imediato! (Repercussão nos programas esportivos)",
+          "balanceDelta": 12000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 3
+          },
+          "followersDelta": 7500
+        }
+      },
+      {
+        "label": "Fazer apenas sessão rápida de fotos no CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Divulgação concluída sem cansaço físico. (Repercussão nos programas esportivos)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_017",
+    "category": "midia",
+    "title": "Campanha Publicitária da {patrocinador} — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, a equipe de marketing da {patrocinador} convida você para estrelar um comercial em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Gravar o comercial no seu dia de folga (Cachê R$ {valor})",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O comercial ficou impecável e você recebeu cachê imediato! (Manchete nos portais)",
+          "balanceDelta": 12000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 3
+          },
+          "followersDelta": 7500
+        }
+      },
+      {
+        "label": "Fazer apenas sessão rápida de fotos no CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Divulgação concluída sem cansaço físico. (Manchete nos portais)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_018",
+    "category": "midia",
+    "title": "Campanha Publicitária da {patrocinador} — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, a equipe de marketing da {patrocinador} convida você para estrelar um comercial em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Gravar o comercial no seu dia de folga (Cachê R$ {valor})",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O comercial ficou impecável e você recebeu cachê imediato! (Cortes virais nas redes)",
+          "balanceDelta": 12000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 3
+          },
+          "followersDelta": 7500
+        }
+      },
+      {
+        "label": "Fazer apenas sessão rápida de fotos no CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Divulgação concluída sem cansaço físico. (Cortes virais nas redes)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_019",
+    "category": "midia",
+    "title": "Campanha Publicitária da {patrocinador} — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, a equipe de marketing da {patrocinador} convida você para estrelar um comercial em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Gravar o comercial no seu dia de folga (Cachê R$ {valor})",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O comercial ficou impecável e você recebeu cachê imediato! (Engajamento de seguidores)",
+          "balanceDelta": 12000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 3
+          },
+          "followersDelta": 7500
+        }
+      },
+      {
+        "label": "Fazer apenas sessão rápida de fotos no CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Divulgação concluída sem cansaço físico. (Engajamento de seguidores)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_020",
+    "category": "midia",
+    "title": "Campanha Publicitária da {patrocinador} — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, a equipe de marketing da {patrocinador} convida você para estrelar um comercial em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Gravar o comercial no seu dia de folga (Cachê R$ {valor})",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "O comercial ficou impecável e você recebeu cachê imediato! (Visibilidade nacional)",
+          "balanceDelta": 12000,
+          "attributesDelta": {
+            "fama": 6,
+            "felicidade": 3
+          },
+          "followersDelta": 7500
+        }
+      },
+      {
+        "label": "Fazer apenas sessão rápida de fotos no CT",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Divulgação concluída sem cansaço físico. (Visibilidade nacional)",
+          "balanceDelta": 5000,
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2800
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_021",
+    "category": "midia",
+    "title": "Torcedor Mirim com Cartaz na Arquibancada — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, câmeras de TV focam uma criança com cartaz pedindo a camisa de {sobrenome}.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ir até a arquibancada entregar a camisa e tirar foto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A cena emocionante rodou o mundo e conquistou fãs de todos os clubes! (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "aprovacao_torcida": 9,
+            "fama": 6,
+            "felicidade": 6
+          },
+          "followersDelta": 9800
+        }
+      },
+      {
+        "label": "Acenar de longe e enviar camisa pela assessoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto simpático registrado pela imprensa local. (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_022",
+    "category": "midia",
+    "title": "Torcedor Mirim com Cartaz na Arquibancada — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, câmeras de TV focam uma criança com cartaz pedindo a camisa de {sobrenome}.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ir até a arquibancada entregar a camisa e tirar foto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A cena emocionante rodou o mundo e conquistou fãs de todos os clubes! (Manchete nos portais)",
+          "attributesDelta": {
+            "aprovacao_torcida": 9,
+            "fama": 6,
+            "felicidade": 6
+          },
+          "followersDelta": 9800
+        }
+      },
+      {
+        "label": "Acenar de longe e enviar camisa pela assessoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto simpático registrado pela imprensa local. (Manchete nos portais)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_023",
+    "category": "midia",
+    "title": "Torcedor Mirim com Cartaz na Arquibancada — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, câmeras de TV focam uma criança com cartaz pedindo a camisa de {sobrenome}.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ir até a arquibancada entregar a camisa e tirar foto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A cena emocionante rodou o mundo e conquistou fãs de todos os clubes! (Cortes virais nas redes)",
+          "attributesDelta": {
+            "aprovacao_torcida": 9,
+            "fama": 6,
+            "felicidade": 6
+          },
+          "followersDelta": 9800
+        }
+      },
+      {
+        "label": "Acenar de longe e enviar camisa pela assessoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto simpático registrado pela imprensa local. (Cortes virais nas redes)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_024",
+    "category": "midia",
+    "title": "Torcedor Mirim com Cartaz na Arquibancada — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, câmeras de TV focam uma criança com cartaz pedindo a camisa de {sobrenome}.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ir até a arquibancada entregar a camisa e tirar foto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A cena emocionante rodou o mundo e conquistou fãs de todos os clubes! (Engajamento de seguidores)",
+          "attributesDelta": {
+            "aprovacao_torcida": 9,
+            "fama": 6,
+            "felicidade": 6
+          },
+          "followersDelta": 9800
+        }
+      },
+      {
+        "label": "Acenar de longe e enviar camisa pela assessoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto simpático registrado pela imprensa local. (Engajamento de seguidores)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_025",
+    "category": "midia",
+    "title": "Torcedor Mirim com Cartaz na Arquibancada — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, câmeras de TV focam uma criança com cartaz pedindo a camisa de {sobrenome}.",
+    "icon": "icon-fans",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Ir até a arquibancada entregar a camisa e tirar foto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "A cena emocionante rodou o mundo e conquistou fãs de todos os clubes! (Visibilidade nacional)",
+          "attributesDelta": {
+            "aprovacao_torcida": 9,
+            "fama": 6,
+            "felicidade": 6
+          },
+          "followersDelta": 9800
+        }
+      },
+      {
+        "label": "Acenar de longe e enviar camisa pela assessoria",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Gesto simpático registrado pela imprensa local. (Visibilidade nacional)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_026",
+    "category": "midia",
+    "title": "Paparazzi na Saída de Restaurante — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, fotógrafos cercam seu carro após jantar em {cidade} tentando criar manchete sensacionalista.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Atender com educação e mostrar que estava com a família",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "A imprensa elogiou sua postura tranquila fora de campo. (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 2,
+            "relacao_tecnico": 2
+          },
+          "followersDelta": 2400
+        }
+      },
+      {
+        "label": "Sair acelerando sem dar declarações",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "Você evitou exposição desnecessária. (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Sites de fofoca publicaram notas dizendo que você estava irritado.",
+          "attributesDelta": {
+            "aprovacao_torcida": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_027",
+    "category": "midia",
+    "title": "Paparazzi na Saída de Restaurante — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, fotógrafos cercam seu carro após jantar em {cidade} tentando criar manchete sensacionalista.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Atender com educação e mostrar que estava com a família",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "A imprensa elogiou sua postura tranquila fora de campo. (Manchete nos portais)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 2,
+            "relacao_tecnico": 2
+          },
+          "followersDelta": 2400
+        }
+      },
+      {
+        "label": "Sair acelerando sem dar declarações",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "Você evitou exposição desnecessária. (Manchete nos portais)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Sites de fofoca publicaram notas dizendo que você estava irritado.",
+          "attributesDelta": {
+            "aprovacao_torcida": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_028",
+    "category": "midia",
+    "title": "Paparazzi na Saída de Restaurante — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, fotógrafos cercam seu carro após jantar em {cidade} tentando criar manchete sensacionalista.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Atender com educação e mostrar que estava com a família",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "A imprensa elogiou sua postura tranquila fora de campo. (Cortes virais nas redes)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 2,
+            "relacao_tecnico": 2
+          },
+          "followersDelta": 2400
+        }
+      },
+      {
+        "label": "Sair acelerando sem dar declarações",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "Você evitou exposição desnecessária. (Cortes virais nas redes)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Sites de fofoca publicaram notas dizendo que você estava irritado.",
+          "attributesDelta": {
+            "aprovacao_torcida": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_029",
+    "category": "midia",
+    "title": "Paparazzi na Saída de Restaurante — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, fotógrafos cercam seu carro após jantar em {cidade} tentando criar manchete sensacionalista.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Atender com educação e mostrar que estava com a família",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "A imprensa elogiou sua postura tranquila fora de campo. (Engajamento de seguidores)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 2,
+            "relacao_tecnico": 2
+          },
+          "followersDelta": 2400
+        }
+      },
+      {
+        "label": "Sair acelerando sem dar declarações",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "Você evitou exposição desnecessária. (Engajamento de seguidores)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Sites de fofoca publicaram notas dizendo que você estava irritado.",
+          "attributesDelta": {
+            "aprovacao_torcida": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_030",
+    "category": "midia",
+    "title": "Paparazzi na Saída de Restaurante — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, fotógrafos cercam seu carro após jantar em {cidade} tentando criar manchete sensacionalista.",
+    "icon": "icon-news",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Atender com educação e mostrar que estava com a família",
+        "successChance": 92,
+        "successOutcome": {
+          "text": "A imprensa elogiou sua postura tranquila fora de campo. (Visibilidade nacional)",
+          "attributesDelta": {
+            "fama": 3,
+            "felicidade": 2,
+            "relacao_tecnico": 2
+          },
+          "followersDelta": 2400
+        }
+      },
+      {
+        "label": "Sair acelerando sem dar declarações",
+        "successChance": 65,
+        "successOutcome": {
+          "text": "Você evitou exposição desnecessária. (Visibilidade nacional)",
+          "attributesDelta": {
+            "felicidade": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Sites de fofoca publicaram notas dizendo que você estava irritado.",
+          "attributesDelta": {
+            "aprovacao_torcida": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_031",
+    "category": "midia",
+    "title": "Documentário dos Bastidores da {liga} — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, uma plataforma de streaming pede autorização para acompanhar sua rotina por uma semana.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abrir sua rotina de treinos e preparação física",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Seu episódio foi o mais elogiado da série pela dedicação profissional! (Repercussão nos programas esportivos)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "fama": 7,
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 3
+          },
+          "followersDelta": 11000
+        }
+      },
+      {
+        "label": "Autorizar apenas imagens oficiais de jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação discreta mantendo privacidade total. (Repercussão nos programas esportivos)",
+          "balanceDelta": 3000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_032",
+    "category": "midia",
+    "title": "Documentário dos Bastidores da {liga} — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, uma plataforma de streaming pede autorização para acompanhar sua rotina por uma semana.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abrir sua rotina de treinos e preparação física",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Seu episódio foi o mais elogiado da série pela dedicação profissional! (Manchete nos portais)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "fama": 7,
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 3
+          },
+          "followersDelta": 11000
+        }
+      },
+      {
+        "label": "Autorizar apenas imagens oficiais de jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação discreta mantendo privacidade total. (Manchete nos portais)",
+          "balanceDelta": 3000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_033",
+    "category": "midia",
+    "title": "Documentário dos Bastidores da {liga} — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, uma plataforma de streaming pede autorização para acompanhar sua rotina por uma semana.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abrir sua rotina de treinos e preparação física",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Seu episódio foi o mais elogiado da série pela dedicação profissional! (Cortes virais nas redes)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "fama": 7,
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 3
+          },
+          "followersDelta": 11000
+        }
+      },
+      {
+        "label": "Autorizar apenas imagens oficiais de jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação discreta mantendo privacidade total. (Cortes virais nas redes)",
+          "balanceDelta": 3000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_034",
+    "category": "midia",
+    "title": "Documentário dos Bastidores da {liga} — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, uma plataforma de streaming pede autorização para acompanhar sua rotina por uma semana.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abrir sua rotina de treinos e preparação física",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Seu episódio foi o mais elogiado da série pela dedicação profissional! (Engajamento de seguidores)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "fama": 7,
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 3
+          },
+          "followersDelta": 11000
+        }
+      },
+      {
+        "label": "Autorizar apenas imagens oficiais de jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação discreta mantendo privacidade total. (Engajamento de seguidores)",
+          "balanceDelta": 3000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_035",
+    "category": "midia",
+    "title": "Documentário dos Bastidores da {liga} — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, uma plataforma de streaming pede autorização para acompanhar sua rotina por uma semana.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Abrir sua rotina de treinos e preparação física",
+        "successChance": 90,
+        "successOutcome": {
+          "text": "Seu episódio foi o mais elogiado da série pela dedicação profissional! (Visibilidade nacional)",
+          "balanceDelta": 9000,
+          "attributesDelta": {
+            "fama": 7,
+            "aprovacao_torcida": 5,
+            "relacao_tecnico": 3
+          },
+          "followersDelta": 11000
+        }
+      },
+      {
+        "label": "Autorizar apenas imagens oficiais de jogo",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Participação discreta mantendo privacidade total. (Visibilidade nacional)",
+          "balanceDelta": 3000,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_036",
+    "category": "midia",
+    "title": "Enquete de Craque do Mês — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, o perfil oficial da {liga} coloca {sobrenome} na votação aberta de destaque do mês.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Mobilizar seus seguidores e compartilhar a votação",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Você venceu a votação popular com recorde de votos! (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "fama": 5,
+            "aprovacao_torcida": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6800
+        },
+        "failOutcome": {
+          "text": "Você terminou em segundo lugar por poucos votos, mas ganhou visibilidade.",
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2900
+        }
+      },
+      {
+        "label": "Deixar a torcida votar espontaneamente",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} abraçou a campanha por conta própria! (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_037",
+    "category": "midia",
+    "title": "Enquete de Craque do Mês — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, o perfil oficial da {liga} coloca {sobrenome} na votação aberta de destaque do mês.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Mobilizar seus seguidores e compartilhar a votação",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Você venceu a votação popular com recorde de votos! (Manchete nos portais)",
+          "attributesDelta": {
+            "fama": 5,
+            "aprovacao_torcida": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6800
+        },
+        "failOutcome": {
+          "text": "Você terminou em segundo lugar por poucos votos, mas ganhou visibilidade.",
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2900
+        }
+      },
+      {
+        "label": "Deixar a torcida votar espontaneamente",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} abraçou a campanha por conta própria! (Manchete nos portais)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_038",
+    "category": "midia",
+    "title": "Enquete de Craque do Mês — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, o perfil oficial da {liga} coloca {sobrenome} na votação aberta de destaque do mês.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Mobilizar seus seguidores e compartilhar a votação",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Você venceu a votação popular com recorde de votos! (Cortes virais nas redes)",
+          "attributesDelta": {
+            "fama": 5,
+            "aprovacao_torcida": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6800
+        },
+        "failOutcome": {
+          "text": "Você terminou em segundo lugar por poucos votos, mas ganhou visibilidade.",
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2900
+        }
+      },
+      {
+        "label": "Deixar a torcida votar espontaneamente",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} abraçou a campanha por conta própria! (Cortes virais nas redes)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_039",
+    "category": "midia",
+    "title": "Enquete de Craque do Mês — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, o perfil oficial da {liga} coloca {sobrenome} na votação aberta de destaque do mês.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Mobilizar seus seguidores e compartilhar a votação",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Você venceu a votação popular com recorde de votos! (Engajamento de seguidores)",
+          "attributesDelta": {
+            "fama": 5,
+            "aprovacao_torcida": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6800
+        },
+        "failOutcome": {
+          "text": "Você terminou em segundo lugar por poucos votos, mas ganhou visibilidade.",
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2900
+        }
+      },
+      {
+        "label": "Deixar a torcida votar espontaneamente",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} abraçou a campanha por conta própria! (Engajamento de seguidores)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_040",
+    "category": "midia",
+    "title": "Enquete de Craque do Mês — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, o perfil oficial da {liga} coloca {sobrenome} na votação aberta de destaque do mês.",
+    "icon": "icon-trophy",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Mobilizar seus seguidores e compartilhar a votação",
+        "successChance": 84,
+        "successOutcome": {
+          "text": "Você venceu a votação popular com recorde de votos! (Visibilidade nacional)",
+          "attributesDelta": {
+            "fama": 5,
+            "aprovacao_torcida": 6,
+            "felicidade": 5
+          },
+          "followersDelta": 6800
+        },
+        "failOutcome": {
+          "text": "Você terminou em segundo lugar por poucos votos, mas ganhou visibilidade.",
+          "attributesDelta": {
+            "fama": 3
+          },
+          "followersDelta": 2900
+        }
+      },
+      {
+        "label": "Deixar a torcida votar espontaneamente",
+        "successChance": 75,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} abraçou a campanha por conta própria! (Visibilidade nacional)",
+          "attributesDelta": {
+            "aprovacao_torcida": 4,
+            "fama": 2
+          },
+          "followersDelta": 2200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_041",
+    "category": "midia",
+    "title": "Assessoria de Imprensa Profissional — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, uma agência de comunicação esportiva oferece gestão completa da sua imagem por R$ 4.000.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar a agência para impulsionar sua marca pessoal",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Suas redes sociais ganharam identidade visual profissional e alcance global! (Repercussão nos programas esportivos)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fama": 8,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 14500
+        }
+      },
+      {
+        "label": "Continuar gerenciando o próprio perfil por enquanto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seus fãs valorizam seu estilo autêntico nas publicações. (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "felicidade": 2,
+            "fama": 1
+          },
+          "followersDelta": 1200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_042",
+    "category": "midia",
+    "title": "Assessoria de Imprensa Profissional — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, uma agência de comunicação esportiva oferece gestão completa da sua imagem por R$ 4.000.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar a agência para impulsionar sua marca pessoal",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Suas redes sociais ganharam identidade visual profissional e alcance global! (Manchete nos portais)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fama": 8,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 14500
+        }
+      },
+      {
+        "label": "Continuar gerenciando o próprio perfil por enquanto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seus fãs valorizam seu estilo autêntico nas publicações. (Manchete nos portais)",
+          "attributesDelta": {
+            "felicidade": 2,
+            "fama": 1
+          },
+          "followersDelta": 1200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_043",
+    "category": "midia",
+    "title": "Assessoria de Imprensa Profissional — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, uma agência de comunicação esportiva oferece gestão completa da sua imagem por R$ 4.000.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar a agência para impulsionar sua marca pessoal",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Suas redes sociais ganharam identidade visual profissional e alcance global! (Cortes virais nas redes)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fama": 8,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 14500
+        }
+      },
+      {
+        "label": "Continuar gerenciando o próprio perfil por enquanto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seus fãs valorizam seu estilo autêntico nas publicações. (Cortes virais nas redes)",
+          "attributesDelta": {
+            "felicidade": 2,
+            "fama": 1
+          },
+          "followersDelta": 1200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_044",
+    "category": "midia",
+    "title": "Assessoria de Imprensa Profissional — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, uma agência de comunicação esportiva oferece gestão completa da sua imagem por R$ 4.000.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar a agência para impulsionar sua marca pessoal",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Suas redes sociais ganharam identidade visual profissional e alcance global! (Engajamento de seguidores)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fama": 8,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 14500
+        }
+      },
+      {
+        "label": "Continuar gerenciando o próprio perfil por enquanto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seus fãs valorizam seu estilo autêntico nas publicações. (Engajamento de seguidores)",
+          "attributesDelta": {
+            "felicidade": 2,
+            "fama": 1
+          },
+          "followersDelta": 1200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_045",
+    "category": "midia",
+    "title": "Assessoria de Imprensa Profissional — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, uma agência de comunicação esportiva oferece gestão completa da sua imagem por R$ 4.000.",
+    "icon": "icon-fame",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Contratar a agência para impulsionar sua marca pessoal",
+        "requiresMinBalance": 4000,
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Suas redes sociais ganharam identidade visual profissional e alcance global! (Visibilidade nacional)",
+          "balanceDelta": -4000,
+          "attributesDelta": {
+            "fama": 8,
+            "aprovacao_torcida": 4
+          },
+          "followersDelta": 14500
+        }
+      },
+      {
+        "label": "Continuar gerenciando o próprio perfil por enquanto",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Seus fãs valorizam seu estilo autêntico nas publicações. (Visibilidade nacional)",
+          "attributesDelta": {
+            "felicidade": 2,
+            "fama": 1
+          },
+          "followersDelta": 1200
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_046",
+    "category": "midia",
+    "title": "Debate sobre Seleção Nacional — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, jornalistas perguntam se você já se sente pronto para vestir a camisa da Seleção principal.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Afirmar que é seu maior sonho e que trabalha todo dia por isso",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Declaração patriótica muito bem recebida pelos torcedores e pela confederação. (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 4800
+        }
+      },
+      {
+        "label": "Dizer que primeiro quer conquistar títulos pelo {clube_atual}",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} aplaudiu sua lealdade ao clube! (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 3100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_047",
+    "category": "midia",
+    "title": "Debate sobre Seleção Nacional — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, jornalistas perguntam se você já se sente pronto para vestir a camisa da Seleção principal.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Afirmar que é seu maior sonho e que trabalha todo dia por isso",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Declaração patriótica muito bem recebida pelos torcedores e pela confederação. (Manchete nos portais)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 4800
+        }
+      },
+      {
+        "label": "Dizer que primeiro quer conquistar títulos pelo {clube_atual}",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} aplaudiu sua lealdade ao clube! (Manchete nos portais)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 3100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_048",
+    "category": "midia",
+    "title": "Debate sobre Seleção Nacional — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, jornalistas perguntam se você já se sente pronto para vestir a camisa da Seleção principal.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Afirmar que é seu maior sonho e que trabalha todo dia por isso",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Declaração patriótica muito bem recebida pelos torcedores e pela confederação. (Cortes virais nas redes)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 4800
+        }
+      },
+      {
+        "label": "Dizer que primeiro quer conquistar títulos pelo {clube_atual}",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} aplaudiu sua lealdade ao clube! (Cortes virais nas redes)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 3100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_049",
+    "category": "midia",
+    "title": "Debate sobre Seleção Nacional — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, jornalistas perguntam se você já se sente pronto para vestir a camisa da Seleção principal.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Afirmar que é seu maior sonho e que trabalha todo dia por isso",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Declaração patriótica muito bem recebida pelos torcedores e pela confederação. (Engajamento de seguidores)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 4800
+        }
+      },
+      {
+        "label": "Dizer que primeiro quer conquistar títulos pelo {clube_atual}",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} aplaudiu sua lealdade ao clube! (Engajamento de seguidores)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 3100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_050",
+    "category": "midia",
+    "title": "Debate sobre Seleção Nacional — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, jornalistas perguntam se você já se sente pronto para vestir a camisa da Seleção principal.",
+    "icon": "icon-national-team",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Afirmar que é seu maior sonho e que trabalha todo dia por isso",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Declaração patriótica muito bem recebida pelos torcedores e pela confederação. (Visibilidade nacional)",
+          "attributesDelta": {
+            "fama": 4,
+            "aprovacao_torcida": 5,
+            "felicidade": 3
+          },
+          "followersDelta": 4800
+        }
+      },
+      {
+        "label": "Dizer que primeiro quer conquistar títulos pelo {clube_atual}",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "A torcida do {clube_atual} aplaudiu sua lealdade ao clube! (Visibilidade nacional)",
+          "attributesDelta": {
+            "aprovacao_torcida": 7,
+            "relacao_tecnico": 4
+          },
+          "followersDelta": 3100
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_051",
+    "category": "midia",
+    "title": "Capa de Jogo Eletrônico — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, produtores de games convidam você para sessão de captura de movimentos em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da captura e registrar sua comemoração oficial",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua comemoração virou febre entre jovens jogadores no mundo todo! (Repercussão nos programas esportivos)",
+          "balanceDelta": 10000,
+          "attributesDelta": {
+            "fama": 8,
+            "felicidade": 6
+          },
+          "followersDelta": 13500
+        }
+      },
+      {
+        "label": "Enviar apenas licença de imagem padrão",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Royalties recebidos sem sair da rotina do CT. (Repercussão nos programas esportivos)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_052",
+    "category": "midia",
+    "title": "Capa de Jogo Eletrônico — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, produtores de games convidam você para sessão de captura de movimentos em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da captura e registrar sua comemoração oficial",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua comemoração virou febre entre jovens jogadores no mundo todo! (Manchete nos portais)",
+          "balanceDelta": 10000,
+          "attributesDelta": {
+            "fama": 8,
+            "felicidade": 6
+          },
+          "followersDelta": 13500
+        }
+      },
+      {
+        "label": "Enviar apenas licença de imagem padrão",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Royalties recebidos sem sair da rotina do CT. (Manchete nos portais)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_053",
+    "category": "midia",
+    "title": "Capa de Jogo Eletrônico — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, produtores de games convidam você para sessão de captura de movimentos em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da captura e registrar sua comemoração oficial",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua comemoração virou febre entre jovens jogadores no mundo todo! (Cortes virais nas redes)",
+          "balanceDelta": 10000,
+          "attributesDelta": {
+            "fama": 8,
+            "felicidade": 6
+          },
+          "followersDelta": 13500
+        }
+      },
+      {
+        "label": "Enviar apenas licença de imagem padrão",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Royalties recebidos sem sair da rotina do CT. (Cortes virais nas redes)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_054",
+    "category": "midia",
+    "title": "Capa de Jogo Eletrônico — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, produtores de games convidam você para sessão de captura de movimentos em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da captura e registrar sua comemoração oficial",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua comemoração virou febre entre jovens jogadores no mundo todo! (Engajamento de seguidores)",
+          "balanceDelta": 10000,
+          "attributesDelta": {
+            "fama": 8,
+            "felicidade": 6
+          },
+          "followersDelta": 13500
+        }
+      },
+      {
+        "label": "Enviar apenas licença de imagem padrão",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Royalties recebidos sem sair da rotina do CT. (Engajamento de seguidores)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_055",
+    "category": "midia",
+    "title": "Capa de Jogo Eletrônico — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, produtores de games convidam você para sessão de captura de movimentos em {cidade}.",
+    "icon": "icon-sponsor",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Participar da captura e registrar sua comemoração oficial",
+        "successChance": 95,
+        "successOutcome": {
+          "text": "Sua comemoração virou febre entre jovens jogadores no mundo todo! (Visibilidade nacional)",
+          "balanceDelta": 10000,
+          "attributesDelta": {
+            "fama": 8,
+            "felicidade": 6
+          },
+          "followersDelta": 13500
+        }
+      },
+      {
+        "label": "Enviar apenas licença de imagem padrão",
+        "successChance": 100,
+        "successOutcome": {
+          "text": "Royalties recebidos sem sair da rotina do CT. (Visibilidade nacional)",
+          "balanceDelta": 4500,
+          "attributesDelta": {
+            "fama": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_056",
+    "category": "midia",
+    "title": "Coletiva Após Resultado Difícil — Zona Mista Ao Vivo",
+    "text": "Na saída do gramado pela {liga}, a imprensa cobra explicações após tropeço inesperado do {clube_atual} na {liga}.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Dar a cara a tapa, blindar o elenco e prometer reação imediata",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida reconheceram sua postura de líder! (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 5
+          }
+        }
+      },
+      {
+        "label": "Reclamar do calendário apertado e do gramado",
+        "successChance": 55,
+        "successOutcome": {
+          "text": "Parte da imprensa concordou com o desgaste físico da equipe. (Repercussão nos programas esportivos)",
+          "attributesDelta": {
+            "relacao_tecnico": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Torcedores cobraram menos desculpas e mais futebol.",
+          "attributesDelta": {
+            "aprovacao_torcida": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_057",
+    "category": "midia",
+    "title": "Coletiva Após Resultado Difícil — Coletiva Oficial",
+    "text": "Na sala de imprensa do {clube_atual}, a imprensa cobra explicações após tropeço inesperado do {clube_atual} na {liga}.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Dar a cara a tapa, blindar o elenco e prometer reação imediata",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida reconheceram sua postura de líder! (Manchete nos portais)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 5
+          }
+        }
+      },
+      {
+        "label": "Reclamar do calendário apertado e do gramado",
+        "successChance": 55,
+        "successOutcome": {
+          "text": "Parte da imprensa concordou com o desgaste físico da equipe. (Manchete nos portais)",
+          "attributesDelta": {
+            "relacao_tecnico": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Torcedores cobraram menos desculpas e mais futebol.",
+          "attributesDelta": {
+            "aprovacao_torcida": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_058",
+    "category": "midia",
+    "title": "Coletiva Após Resultado Difícil — Podcast Esportivo",
+    "text": "Convidado para o podcast mais ouvido de {cidade}, a imprensa cobra explicações após tropeço inesperado do {clube_atual} na {liga}.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Dar a cara a tapa, blindar o elenco e prometer reação imediata",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida reconheceram sua postura de líder! (Cortes virais nas redes)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 5
+          }
+        }
+      },
+      {
+        "label": "Reclamar do calendário apertado e do gramado",
+        "successChance": 55,
+        "successOutcome": {
+          "text": "Parte da imprensa concordou com o desgaste físico da equipe. (Cortes virais nas redes)",
+          "attributesDelta": {
+            "relacao_tecnico": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Torcedores cobraram menos desculpas e mais futebol.",
+          "attributesDelta": {
+            "aprovacao_torcida": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_059",
+    "category": "midia",
+    "title": "Coletiva Após Resultado Difícil — Redes Sociais",
+    "text": "No seu perfil oficial após jogo do {clube_atual}, a imprensa cobra explicações após tropeço inesperado do {clube_atual} na {liga}.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Dar a cara a tapa, blindar o elenco e prometer reação imediata",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida reconheceram sua postura de líder! (Engajamento de seguidores)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 5
+          }
+        }
+      },
+      {
+        "label": "Reclamar do calendário apertado e do gramado",
+        "successChance": 55,
+        "successOutcome": {
+          "text": "Parte da imprensa concordou com o desgaste físico da equipe. (Engajamento de seguidores)",
+          "attributesDelta": {
+            "relacao_tecnico": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Torcedores cobraram menos desculpas e mais futebol.",
+          "attributesDelta": {
+            "aprovacao_torcida": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "midia_060",
+    "category": "midia",
+    "title": "Coletiva Após Resultado Difícil — Reportagem Especial",
+    "text": "Em matéria de capa sobre promessas da {liga}, a imprensa cobra explicações após tropeço inesperado do {clube_atual} na {liga}.",
+    "icon": "icon-microphone",
+    "minOverall": 40,
+    "minFame": 0,
+    "requiresStarter": false,
+    "choices": [
+      {
+        "label": "Dar a cara a tapa, blindar o elenco e prometer reação imediata",
+        "successChance": 88,
+        "successOutcome": {
+          "text": "{tecnico} e a torcida reconheceram sua postura de líder! (Visibilidade nacional)",
+          "attributesDelta": {
+            "relacao_tecnico": 6,
+            "aprovacao_torcida": 5
+          }
+        }
+      },
+      {
+        "label": "Reclamar do calendário apertado e do gramado",
+        "successChance": 55,
+        "successOutcome": {
+          "text": "Parte da imprensa concordou com o desgaste físico da equipe. (Visibilidade nacional)",
+          "attributesDelta": {
+            "relacao_tecnico": 1
+          }
+        },
+        "failOutcome": {
+          "text": "Torcedores cobraram menos desculpas e mais futebol.",
+          "attributesDelta": {
+            "aprovacao_torcida": -4
+          }
+        }
+      }
+    ]
+  }
+]
