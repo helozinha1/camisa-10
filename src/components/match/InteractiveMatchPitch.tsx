@@ -249,7 +249,7 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
   ]);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-xl border border-[#2B3054] shadow-inner bg-[#23803A]">
+    <div className="relative w-full overflow-hidden rounded-xl border border-[#1B5E20] shadow-inner bg-[#23803A]">
       <svg
         viewBox="0 0 800 440"
         className="w-full h-auto block select-none"

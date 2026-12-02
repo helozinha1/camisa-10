@@ -42,58 +42,58 @@ function getFitnessMeta(energy: number, isInjured: boolean) {
       label: 'Lesionado (DM)',
       textColor: '#F43F5E',
       barColor: '#F43F5E',
-      cardBg: '#26141B',
-      cardBorder: '#572230',
-      iconBg: '#3A1B26',
+      cardBg: '#231416',
+      cardBorder: '#5C232A',
+      iconBg: '#361A1E',
       iconColor: '#FB7185',
-      trackBg: '#3D202A',
+      trackBg: '#3A1E22',
     };
   }
   if (energy >= 80) {
     return {
       label: 'Ótima forma',
-      textColor: '#26D068',
-      barColor: '#26D068',
-      cardBg: '#0E2023',
-      cardBorder: '#1D4942',
-      iconBg: '#163538',
-      iconColor: '#6EE7B7',
-      trackBg: '#1B383B',
+      textColor: '#B7FF00',
+      barColor: '#B7FF00',
+      cardBg: '#122114',
+      cardBorder: '#1B5E20',
+      iconBg: '#1B5E20',
+      iconColor: '#B7FF00',
+      trackBg: '#1F3A22',
     };
   }
   if (energy >= 60) {
     return {
       label: 'Boa forma',
-      textColor: '#4ADE80',
-      barColor: '#4ADE80',
-      cardBg: '#102122',
-      cardBorder: '#234C3E',
-      iconBg: '#18362D',
-      iconColor: '#86EFAC',
-      trackBg: '#1E3A32',
+      textColor: '#B7FF00',
+      barColor: '#B7FF00',
+      cardBg: '#132115',
+      cardBorder: '#1B5E20',
+      iconBg: '#1B5E20',
+      iconColor: '#B7FF00',
+      trackBg: '#213B24',
     };
   }
   if (energy >= 40) {
     return {
       label: 'Cansado',
-      textColor: '#F5B429',
-      barColor: '#F5B429',
-      cardBg: '#231D14',
-      cardBorder: '#523F1E',
-      iconBg: '#362B1A',
-      iconColor: '#FCD34D',
-      trackBg: '#3B3020',
+      textColor: '#FFEA00',
+      barColor: '#FFEA00',
+      cardBg: '#221E10',
+      cardBorder: '#574B15',
+      iconBg: '#383012',
+      iconColor: '#FFEA00',
+      trackBg: '#3B3418',
     };
   }
   return {
     label: 'Exausto',
     textColor: '#F43F5E',
     barColor: '#F43F5E',
-    cardBg: '#26141B',
-    cardBorder: '#572230',
-    iconBg: '#3A1B26',
+    cardBg: '#231416',
+    cardBorder: '#5C232A',
+    iconBg: '#361A1E',
     iconColor: '#FB7185',
-    trackBg: '#3D202A',
+    trackBg: '#3A1E22',
   };
 }
 
@@ -101,66 +101,50 @@ function getSquadRelationMeta(value: number) {
   if (value >= 85) {
     return {
       label: 'Excelente',
-      textColor: '#F5B429',
-      barColor: '#F5B429',
-      cardBg: '#221C16',
-      cardBorder: '#4D3B22',
-      iconBg: '#33291E',
-      trackBg: '#3A2F22',
+      textColor: '#FFEA00',
+      barColor: '#FFEA00',
+      cardBg: '#211E10',
+      cardBorder: '#574C16',
+      iconBg: '#353013',
+      iconColor: '#FFEA00',
+      trackBg: '#383217',
     };
   }
   if (value >= 65) {
     return {
       label: 'Muito boa',
-      textColor: '#FBBF24',
-      barColor: '#FBBF24',
-      cardBg: '#211B16',
-      cardBorder: '#4A3A24',
-      iconBg: '#32281F',
-      trackBg: '#382E24',
+      textColor: '#FFEA00',
+      barColor: '#FFEA00',
+      cardBg: '#201D11',
+      cardBorder: '#524717',
+      iconBg: '#332E14',
+      iconColor: '#FFEA00',
+      trackBg: '#363118',
     };
   }
   if (value >= 45) {
     return {
       label: 'Boa',
-      textColor: '#A3A8C8',
-      barColor: '#6D70F8',
-      cardBg: '#181A2E',
-      cardBorder: '#2E3254',
-      iconBg: '#242744',
-      trackBg: '#282C4A',
+      textColor: '#B7FF00',
+      barColor: '#B7FF00',
+      cardBg: '#142116',
+      cardBorder: '#1B5E20',
+      iconBg: '#1B5E20',
+      iconColor: '#B7FF00',
+      trackBg: '#213A24',
     };
   }
   return {
     label: 'Tensa',
     textColor: '#FB7185',
     barColor: '#F43F5E',
-    cardBg: '#26141B',
-    cardBorder: '#572230',
-    iconBg: '#3A1B26',
-    trackBg: '#3D202A',
+    cardBg: '#231416',
+    cardBorder: '#5C232A',
+    iconBg: '#361A1E',
+    iconColor: '#FB7185',
+    trackBg: '#3A1E22',
   };
 }
-
-const ClubMiniTag: React.FC<{ club: Club }> = ({ club }) => {
-  const topColor = club.primary_color || '#3B82F6';
-  const bottomColor =
-    club.secondary_color && club.secondary_color !== topColor
-      ? club.secondary_color
-      : club.accent_color || '#1D4ED8';
-
-  return (
-    <span
-      className="inline-flex items-center justify-center rounded-md px-2 py-0.5 text-[10px] font-heading font-extrabold tracking-wide text-[#FFFFFF] shadow-sm border border-[#FFFFFF]/20 shrink-0"
-      style={{
-        background: `linear-gradient(180deg, ${topColor} 52%, ${bottomColor} 52%)`,
-        textShadow: '0 1px 2px rgba(0,0,0,0.85)',
-      }}
-    >
-      {club.short_name}
-    </span>
-  );
-};
 
 const ClubStars: React.FC<{ strength: number; alignRight?: boolean }> = ({
   strength,
@@ -179,8 +163,8 @@ const ClubStars: React.FC<{ strength: number; alignRight?: boolean }> = ({
           <Star
             key={idx}
             size={12}
-            className={filled ? 'text-[#6D70F8]' : 'text-[#2B2E4B]'}
-            fill={filled ? '#6D70F8' : '#2B2E4B'}
+            style={{ color: filled ? '#FFEA00' : '#333333' }}
+            fill={filled ? '#FFEA00' : '#333333'}
           />
         );
       })}
@@ -245,7 +229,10 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
 
   const isInjured = slot.injured_months > 0;
   const fitnessMeta = getFitnessMeta(displayEnergy, isInjured);
-  const squadRel = Math.max(0, Math.min(100, slot.attributes.relacao_elenco ?? 50));
+  const squadRel = Math.max(
+    0,
+    Math.min(100, slot.attributes.relacao_elenco ?? 50)
+  );
   const squadMeta = getSquadRelationMeta(squadRel);
 
   const countdownLabel =
@@ -260,20 +247,20 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
       {/* CARD 1: CALENDÁRIO DE PASSAR */}
       <div
         className="rounded-2xl border p-4 sm:p-5 shadow-lg"
-        style={{ backgroundColor: '#141528', borderColor: '#252745' }}
+        style={{ backgroundColor: '#161616', borderColor: '#1B5E20' }}
       >
         <div className="flex flex-wrap items-start justify-between gap-3 mb-3.5">
           <button
             type="button"
             onClick={() => setShowFullMonth((v) => !v)}
-            className="flex items-center gap-1.5 text-sm sm:text-base font-heading font-extrabold uppercase tracking-wide text-[#FFFFFF] hover:text-[#818CF8] transition-colors"
+            className="flex items-center gap-1.5 text-sm sm:text-base font-heading font-extrabold uppercase tracking-wide text-[#FFFFFF] hover:text-[#B7FF00] transition-colors"
             title="Ver mês completo"
           >
             <span>CALENDÁRIO</span>
             {showFullMonth ? (
-              <ChevronDown size={16} className="text-[#8E93B5]" />
+              <ChevronDown size={16} className="text-[#B7FF00]" />
             ) : (
-              <ChevronRight size={16} className="text-[#8E93B5]" />
+              <ChevronRight size={16} className="text-[#B7FF00]" />
             )}
           </button>
 
@@ -281,9 +268,12 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
             <div className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-wider text-[#FFFFFF]">
               {monthNameUpper} {activeYear}
             </div>
-            <div className="text-[11px] sm:text-xs font-medium text-[#8E93B5] mt-0.5">
+            <div className="text-[11px] sm:text-xs font-medium text-[#B3B3B3] mt-0.5">
               Hoje: {todayWeekdayCap}, {displayCurrentDay} de {monthNameLower}{' '}
-              <span className="mx-1">·</span> {countdownLabel}
+              <span className="mx-1">·</span>{' '}
+              <span className="text-[#B7FF00] font-semibold">
+                {countdownLabel}
+              </span>
             </div>
           </div>
         </div>
@@ -308,27 +298,29 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
             const canClickAdvance =
               !isRollingDays && d > displayCurrentDay && d <= matchDayNum;
 
-            // Estilo dinâmico por estado do dia
-            let bgStyle = '#0D0E1C';
-            let borderStyle = '#1E2038';
-            let weekdayColor = '#8E93B5';
+            let bgStyle = '#111111';
+            let borderStyle = '#1B5E20';
+            let weekdayColor = '#A3A3A3';
             let dayNumColor = '#FFFFFF';
+            let topBarColor = '#FFFFFF';
 
             if (isUnplayedMatch) {
-              bgStyle = isNextMatch ? '#E52B25' : '#B91C1C';
-              borderStyle = isCurrent ? '#FFFFFF' : '#EF4444';
+              bgStyle = isNextMatch ? '#DC2626' : '#991B1B';
+              borderStyle = isCurrent ? '#FFEA00' : '#EF4444';
               weekdayColor = '#FFE4E6';
               dayNumColor = '#FFFFFF';
+              topBarColor = '#FFEA00';
             } else if (isCurrent) {
-              bgStyle = 'linear-gradient(180deg, #6B6EFB 0%, #585CE5 100%)';
-              borderStyle = '#818CF8';
-              weekdayColor = '#E0E7FF';
-              dayNumColor = '#FFFFFF';
+              bgStyle = 'linear-gradient(180deg, #B7FF00 0%, #98E000 100%)';
+              borderStyle = '#B7FF00';
+              weekdayColor = '#1A1A1A';
+              dayNumColor = '#1A1A1A';
+              topBarColor = '#1A1A1A';
             } else if (isPast) {
-              bgStyle = '#22243B';
-              borderStyle = '#2D304D';
-              weekdayColor = '#747999';
-              dayNumColor = '#8E93B5';
+              bgStyle = '#212121';
+              borderStyle = '#2E2E2E';
+              weekdayColor = '#737373';
+              dayNumColor = '#8C8C8C';
             }
 
             return (
@@ -356,24 +348,24 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
                 }
                 className={`relative h-[78px] sm:h-[84px] rounded-xl border p-2 flex flex-col justify-between text-left transition-all select-none ${
                   canClickAdvance
-                    ? 'cursor-pointer hover:-translate-y-0.5 hover:brightness-110'
+                    ? 'cursor-pointer hover:-translate-y-0.5 hover:border-[#B7FF00]'
                     : 'cursor-default'
-                } ${isEventHit ? 'ring-2 ring-[#F5B429] animate-pulse' : ''}`}
+                } ${isEventHit ? 'ring-2 ring-[#FFEA00] animate-pulse' : ''}`}
                 style={{
                   background: bgStyle,
                   borderColor: borderStyle,
                   boxShadow: isCurrent
-                    ? '0 8px 20px rgba(93, 97, 236, 0.35)'
+                    ? '0 6px 18px rgba(183, 255, 0, 0.3)'
                     : isNextMatch
-                    ? '0 8px 20px rgba(229, 43, 37, 0.28)'
+                    ? '0 6px 18px rgba(220, 38, 38, 0.3)'
                     : undefined,
                 }}
               >
-                {/* Barra branca no topo do dia atual */}
+                {/* Barra indicadora no topo do dia atual */}
                 {isCurrent && (
                   <span
                     className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-[3px] rounded-b-full"
-                    style={{ backgroundColor: '#FFFFFF' }}
+                    style={{ backgroundColor: topBarColor }}
                   />
                 )}
 
@@ -386,21 +378,7 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
                   </span>
 
                   {isUnplayedMatch && fixOpp && (
-                    <span
-                      className="px-1.5 py-[1px] rounded text-[8px] font-heading font-extrabold uppercase text-[#FFFFFF] leading-tight border border-[#FFFFFF]/25"
-                      style={{
-                        background: `linear-gradient(180deg, ${
-                          fixOpp.primary_color || '#1D4ED8'
-                        } 50%, ${
-                          fixOpp.secondary_color ||
-                          fixOpp.accent_color ||
-                          '#DC2626'
-                        } 50%)`,
-                        textShadow: '0 1px 2px rgba(0,0,0,0.85)',
-                      }}
-                    >
-                      {fixOpp.short_name}
-                    </span>
+                    <ClubCrest club={fixOpp} size={22} />
                   )}
                 </div>
 
@@ -422,7 +400,7 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
                     <span
                       className="text-[8px] font-heading font-bold uppercase truncate w-full"
                       style={{
-                        color: fixOnDay.won ? '#4ADE80' : '#FBBF24',
+                        color: fixOnDay.won ? '#B7FF00' : '#FFEA00',
                       }}
                     >
                       {fixOnDay.won ? 'VITÓRIA' : 'JOGADO'}
@@ -438,10 +416,10 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
         {showFullMonth && (
           <div
             className="mt-3 pt-3 border-t"
-            style={{ borderColor: '#252745' }}
+            style={{ borderColor: '#1B5E20' }}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-[#8E93B5]">
+              <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-[#B3B3B3]">
                 Visão completa de {monthNameFull} ({daysInMonth} dias) — clique em um dia futuro para avançar
               </span>
             </div>
@@ -467,26 +445,40 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
                       if (d === matchDayNum) onAdvanceToMatchDay();
                       else onAdvanceToDay(d);
                     }}
-                    className={`rounded-lg px-2 py-1.5 border text-center transition-all ${
-                      canClick ? 'hover:brightness-125 cursor-pointer' : 'cursor-default'
+                    className={`rounded-lg px-2 py-1.5 border text-center transition-all flex flex-col items-center justify-center gap-0.5 ${
+                      canClick
+                        ? 'hover:border-[#B7FF00] cursor-pointer'
+                        : 'cursor-default'
                     }`}
                     style={{
                       backgroundColor: isMatch
-                        ? '#E52B25'
+                        ? '#DC2626'
                         : isCur
-                        ? '#5D61EC'
+                        ? '#B7FF00'
                         : d < displayCurrentDay
-                        ? '#22243B'
-                        : '#0D0E1C',
-                      borderColor: isCur ? '#FFFFFF' : '#262847',
+                        ? '#212121'
+                        : '#111111',
+                      borderColor: isCur ? '#FFFFFF' : '#1B5E20',
                     }}
                   >
-                    <div className="text-[11px] font-heading font-extrabold text-[#FFFFFF]">
+                    <div
+                      className="text-[11px] font-heading font-extrabold"
+                      style={{ color: isCur && !isMatch ? '#1A1A1A' : '#FFFFFF' }}
+                    >
                       {d}
                     </div>
-                    <div className="text-[8px] font-heading font-bold text-[#E2E8F0] truncate">
-                      {fixOpp ? fixOpp.short_name : isCur ? 'HOJE' : '·'}
-                    </div>
+                    {fixOpp ? (
+                      <ClubCrest club={fixOpp} size={16} />
+                    ) : (
+                      <div
+                        className="text-[8px] font-heading font-bold truncate"
+                        style={{
+                          color: isCur ? '#1A1A1A' : '#A3A3A3',
+                        }}
+                      >
+                        {isCur ? 'HOJE' : '·'}
+                      </div>
+                    )}
                   </button>
                 );
               })}
@@ -498,37 +490,32 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
       {/* CARD 2: PRÓXIMO JOGO, FORMA FÍSICA, RELAÇÃO COM ELENCO & BOTÕES */}
       <div
         className="rounded-2xl border p-4 sm:p-5 space-y-4 shadow-lg"
-        style={{ backgroundColor: '#141528', borderColor: '#252745' }}
+        style={{ backgroundColor: '#161616', borderColor: '#1B5E20' }}
       >
         {/* Pílula da competição + Rodada + Data */}
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span
-              className="px-3 py-1 rounded-full text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#FFFFFF] shadow-sm"
-              style={{
-                background: 'linear-gradient(90deg, #EA580C 0%, #EF4444 100%)',
-              }}
+              className="px-3 py-1 rounded-full text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#1A1A1A] shadow-sm"
+              style={{ backgroundColor: '#FFEA00' }}
             >
               {(nextFixture?.competition || club.league).toUpperCase()}
             </span>
-            <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#8E93B5]">
+            <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#B3B3B3]">
               RODADA {nextFixture?.round || 1}
             </span>
           </div>
 
-          <div className="text-xs font-heading font-semibold uppercase tracking-wide text-[#8E93B5] mt-2">
+          <div className="text-xs font-heading font-semibold uppercase tracking-wide text-[#B3B3B3] mt-2">
             {matchWeekdayUpper}, {matchDayNum} DE {monthNameUpper}
           </div>
         </div>
 
-        {/* Confronto Casa vs Fora com estrelas */}
+        {/* Confronto Casa vs Fora com escudos oficiais e estrelas */}
         <div className="grid grid-cols-11 items-center gap-2 py-1">
           {/* Mandante */}
           <div className="col-span-5 flex flex-col items-start gap-1.5 min-w-0">
-            <div className="flex items-center gap-2">
-              <ClubCrest club={homeClub} size={30} />
-              <ClubMiniTag club={homeClub} />
-            </div>
+            <ClubCrest club={homeClub} size={42} />
             <div className="font-heading font-bold text-sm sm:text-base text-[#FFFFFF] truncate w-full">
               {homeClub.name}
             </div>
@@ -537,15 +524,12 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
 
           {/* X central */}
           <div className="col-span-1 flex items-center justify-center">
-            <X size={18} className="text-[#6F7496]" strokeWidth={2.5} />
+            <X size={18} className="text-[#FFEA00]" strokeWidth={2.5} />
           </div>
 
           {/* Visitante */}
           <div className="col-span-5 flex flex-col items-end gap-1.5 min-w-0 text-right">
-            <div className="flex items-center gap-2 justify-end">
-              <ClubMiniTag club={awayClub} />
-              <ClubCrest club={awayClub} size={30} />
-            </div>
+            <ClubCrest club={awayClub} size={42} />
             <div className="font-heading font-bold text-sm sm:text-base text-[#FFFFFF] truncate w-full">
               {awayClub.name}
             </div>
@@ -576,7 +560,7 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
                   />
                 </div>
                 <div className="min-w-0">
-                  <span className="block text-[10px] font-heading font-bold uppercase tracking-wider text-[#8E93B5]">
+                  <span className="block text-[10px] font-heading font-bold uppercase tracking-wider text-[#B3B3B3]">
                     FORMA FÍSICA
                   </span>
                   <span
@@ -588,7 +572,7 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
                 </div>
               </div>
 
-              <span className="text-xs sm:text-sm font-heading font-bold text-[#9CA3C4] shrink-0">
+              <span className="text-xs sm:text-sm font-heading font-bold text-[#FFFFFF] shrink-0">
                 {displayEnergy}%
               </span>
             </div>
@@ -633,10 +617,10 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
                   className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                   style={{ backgroundColor: squadMeta.iconBg }}
                 >
-                  <Users size={18} className="text-[#A78BFA]" />
+                  <Users size={18} style={{ color: squadMeta.iconColor }} />
                 </div>
                 <div className="min-w-0">
-                  <span className="block text-[10px] font-heading font-bold uppercase tracking-wider text-[#8E93B5]">
+                  <span className="block text-[10px] font-heading font-bold uppercase tracking-wider text-[#B3B3B3]">
                     RELAÇÃO COM O ELENCO
                   </span>
                   <span
@@ -648,7 +632,7 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
                 </div>
               </div>
 
-              <span className="text-xs sm:text-sm font-heading font-bold text-[#9CA3C4] shrink-0">
+              <span className="text-xs sm:text-sm font-heading font-bold text-[#FFFFFF] shrink-0">
                 {squadRel}/100
               </span>
             </div>
@@ -669,24 +653,24 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
         </div>
 
         {/* Bônus de Vestiário */}
-        <p className="text-xs sm:text-[13px] text-[#B4B9D4]">
+        <p className="text-xs sm:text-[13px] text-[#D4D4D4]">
           {squadRel >= 80 ? (
             <>
-              <strong className="font-heading font-bold text-[#F5B429]">
+              <strong className="font-heading font-bold text-[#FFEA00]">
                 Vestiário com você:
               </strong>{' '}
               chance de receber um lance a mais na partida.
             </>
           ) : squadRel >= 55 ? (
             <>
-              <strong className="font-heading font-bold text-[#A78BFA]">
+              <strong className="font-heading font-bold text-[#B7FF00]">
                 Clima positivo no elenco:
               </strong>{' '}
               alcance 80/100 de relação para liberar chance de lance extra na partida.
             </>
           ) : (
             <>
-              <strong className="font-heading font-bold text-[#8E93B5]">
+              <strong className="font-heading font-bold text-[#B3B3B3]">
                 Vestiário distante:
               </strong>{' '}
               treine ou interaja no InstaFut para melhorar sua moral com o elenco.
@@ -694,17 +678,18 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
           )}
         </p>
 
-        {/* Botões Principais */}
+        {/* Botões Principais na paleta oficial */}
         <div className="space-y-2.5 pt-0.5">
           <motion.button
             whileTap={{ scale: 0.99 }}
             type="button"
             disabled={isRollingDays}
             onClick={onAdvanceToMatchDay}
-            className="w-full py-3.5 px-5 rounded-xl font-heading font-bold text-sm sm:text-base text-[#FFFFFF] flex items-center justify-center gap-2 transition-all disabled:opacity-70"
+            className="w-full py-3.5 px-5 rounded-xl font-heading font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all hover:brightness-105 disabled:opacity-70"
             style={{
-              background: 'linear-gradient(90deg, #5D61EC 0%, #5256DF 100%)',
-              boxShadow: '0 6px 24px rgba(93, 97, 236, 0.35)',
+              backgroundColor: '#B7FF00',
+              color: '#1A1A1A',
+              boxShadow: '0 6px 20px rgba(183, 255, 0, 0.25)',
             }}
           >
             {isRollingDays ? (
@@ -713,12 +698,12 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
               </span>
             ) : daysUntilMatch > 0 ? (
               <span>
-                Avançar para o dia do jogo <span className="mx-1 opacity-80">›</span>{' '}
+                Avançar para o dia do jogo <span className="mx-1 opacity-70">›</span>{' '}
                 em {daysUntilMatch} {daysUntilMatch === 1 ? 'dia' : 'dias'}
               </span>
             ) : (
               <span>
-                Jogar partida hoje <span className="mx-1 opacity-80">›</span>{' '}
+                Jogar partida hoje <span className="mx-1 opacity-70">›</span>{' '}
                 {club.short_name} x {nextOppClub.short_name}
               </span>
             )}
@@ -729,10 +714,10 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
             type="button"
             disabled={isRollingDays}
             onClick={onTrainDay}
-            className="w-full py-3 px-5 rounded-xl border font-heading font-bold text-sm text-[#FFFFFF] flex items-center justify-center gap-2 transition-all hover:brightness-110 disabled:opacity-50"
+            className="w-full py-3 px-5 rounded-xl border font-heading font-extrabold text-sm text-[#FFFFFF] flex items-center justify-center gap-2 transition-all hover:brightness-110 disabled:opacity-50"
             style={{
-              backgroundColor: '#1E2038',
-              borderColor: '#2F3356',
+              backgroundColor: '#1B5E20',
+              borderColor: '#2E7D32',
             }}
           >
             <span>Treinar (-8% de forma)</span>
@@ -743,7 +728,7 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
               type="button"
               disabled={isRollingDays}
               onClick={onSkipMatchToRest}
-              className="text-[11px] font-heading font-semibold text-[#8E93B5] hover:text-[#FFFFFF] hover:underline underline-offset-4 transition-colors disabled:opacity-50"
+              className="text-[11px] font-heading font-semibold text-[#B3B3B3] hover:text-[#FFEA00] hover:underline underline-offset-4 transition-colors disabled:opacity-50"
             >
               Poupar nesta partida (+35% de forma e evita lesão)
             </button>

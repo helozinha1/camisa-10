@@ -514,14 +514,7 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
         <div className="max-w-7xl mx-auto px-6 pt-3.5 pb-1 flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <img
-                src="/logo-camisa10.png"
-                alt="Camisa 10"
-                title="Camisa 10"
-                className="h-14 sm:h-16 w-auto object-contain select-none shrink-0"
-                draggable={false}
-              />
-              <ClubCrest club={club} size={50} />
+              <ClubCrest club={club} size={54} />
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="font-heading font-extrabold text-2xl text-[#FFFFFF] tracking-tight">
