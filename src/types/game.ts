@@ -73,10 +73,15 @@ export interface Club {
 
 export interface PlayerAttributes {
   chute: number;
+  drible?: number;
+  cabeceio?: number;
   velocidade: number;
   passe: number;
+  visao?: number;
   defesa: number;
+  posicionamento?: number;
   fisico: number;
+  frieza?: number;
   felicidade: number;
   fama: number;
   relacao_tecnico: number;

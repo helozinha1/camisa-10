@@ -238,34 +238,27 @@ export function calculateOverallFromAttributes(
   pos: PlayerPosition,
   attrs: PlayerAttributes
 ): number {
+  const atk =
+    (attrs.chute +
+      (attrs.drible ?? attrs.chute) +
+      (attrs.cabeceio ?? attrs.chute)) /
+    3;
+  const pas = (attrs.passe + (attrs.visao ?? attrs.passe)) / 2;
+  const def = (attrs.defesa + (attrs.posicionamento ?? attrs.defesa)) / 2;
+  const spd = attrs.velocidade;
+  const mental = attrs.frieza ?? attrs.felicidade ?? 65;
+
   let weighted = 60;
   if (pos === 'Atacante') {
-    weighted =
-      attrs.chute * 0.45 +
-      attrs.velocidade * 0.3 +
-      attrs.passe * 0.18 +
-      attrs.defesa * 0.07;
+    weighted = atk * 0.44 + spd * 0.28 + pas * 0.16 + def * 0.06 + mental * 0.06;
   } else if (pos === 'Meio-Campista') {
-    weighted =
-      attrs.passe * 0.42 +
-      attrs.velocidade * 0.24 +
-      attrs.chute * 0.22 +
-      attrs.defesa * 0.12;
+    weighted = pas * 0.4 + spd * 0.22 + atk * 0.2 + def * 0.12 + mental * 0.06;
   } else if (pos === 'Lateral') {
-    weighted =
-      attrs.velocidade * 0.36 +
-      attrs.passe * 0.26 +
-      attrs.defesa * 0.28 +
-      attrs.chute * 0.1;
+    weighted = spd * 0.34 + pas * 0.25 + def * 0.27 + atk * 0.09 + mental * 0.05;
   } else if (pos === 'Zagueiro') {
-    weighted =
-      attrs.defesa * 0.55 +
-      attrs.velocidade * 0.22 +
-      attrs.passe * 0.15 +
-      attrs.chute * 0.08;
+    weighted = def * 0.52 + spd * 0.2 + pas * 0.14 + atk * 0.08 + mental * 0.06;
   } else {
-    weighted =
-      attrs.defesa * 0.65 + attrs.passe * 0.2 + attrs.velocidade * 0.15;
+    weighted = def * 0.62 + pas * 0.18 + spd * 0.13 + mental * 0.07;
   }
   return Math.max(50, Math.min(99, Math.round(weighted)));
 }
@@ -1717,6 +1710,46 @@ export function upgradePlayerSkill(
   return next;
 }
 
+export function applyBatchSkillUpgrades(
+  slot: CareerSlot,
+  updatedAttributes: Partial<PlayerAttributes>,
+  totalCost: number
+): CareerSlot {
+  if (totalCost <= 0 || (slot.skill_points || 0) < totalCost) return slot;
+
+  const next = structuredClone(slot) as CareerSlot;
+  next.skill_points = Math.max(0, (next.skill_points || 0) - totalCost);
+  for (const [k, v] of Object.entries(updatedAttributes)) {
+    const key = k as keyof PlayerAttributes;
+    if (typeof v === 'number') {
+      next.attributes[key] = Math.max(1, Math.min(99, Math.round(v)));
+    }
+  }
+
+  const oldOvr = next.overall;
+  next.overall = calculateOverallFromAttributes(next.position, next.attributes);
+
+  const squadCheck = computeSquadWithDynamicStarter(next);
+  next.is_starter = squadCheck.userIsStarter;
+
+  if (next.overall > oldOvr) {
+    next.event_feed.unshift({
+      id: `feed-ovr-${Date.now()}`,
+      year: next.current_year,
+      month: next.current_month,
+      day: next.current_day,
+      category: 'campo',
+      title: `OVERALL SUBIU PARA ${next.overall} OVR!`,
+      description: `Suas skills aumentaram seu Overall e sua % de acerto nos jogos!`,
+      icon: 'icon-overall',
+      badgeText: 'EVOLUÇÃO',
+      impactText: `OVR ${oldOvr} -> ${next.overall}`,
+      isPositive: true,
+    });
+  }
+
+  return next;
+}
 
 export function claimClubShirtNumber(
   slot: CareerSlot,

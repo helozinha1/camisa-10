@@ -20,6 +20,7 @@ import { StaffCatalogMember } from '../data/items/staffCatalog';
 import {
   acceptTransferOffer,
   advanceSingleRouletteDay,
+  applyBatchSkillUpgrades,
   applyEventChoiceToSlot,
   applyPressInterviewToSlot,
   buildSeasonCalendarFixtures,
@@ -1059,6 +1060,13 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
             onUpgradeSkill={(skillKey: keyof PlayerAttributes, cost: number) => {
               playSound('cash');
               onUpdateSlot(upgradePlayerSkill(slot, skillKey, cost));
+            }}
+            onBatchUpgradeSkills={(
+              updatedAttrs: Partial<PlayerAttributes>,
+              totalCost: number
+            ) => {
+              playSound('cash');
+              onUpdateSlot(applyBatchSkillUpgrades(slot, updatedAttrs, totalCost));
             }}
             onClaimShirtNumber={(num: number, fameBonus: number) => {
               playSound('goal');
