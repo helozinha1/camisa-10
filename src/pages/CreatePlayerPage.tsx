@@ -35,7 +35,152 @@ const POSITIONS: PlayerPosition[] = [
   'Goleiro',
 ];
 
-const ROOKIE_SHIRT_NUMBERS = [19, 27, 33, 38, 41, 45, 77, 99];
+const COLOR_SEARCH_MAP: Array<{ name: string; hex: string }> = [
+  { name: 'Preto', hex: '#18181B' },
+  { name: 'Grafite', hex: '#374151' },
+  { name: 'Cinza', hex: '#9CA3AF' },
+  { name: 'Prata', hex: '#D1D5DB' },
+  { name: 'Branco', hex: '#FFFFFF' },
+  { name: 'Vermelho', hex: '#DC2626' },
+  { name: 'Vinho', hex: '#881337' },
+  { name: 'Bordô', hex: '#7F1D1D' },
+  { name: 'Coral', hex: '#F43F5E' },
+  { name: 'Salmão', hex: '#FB7185' },
+  { name: 'Rosa', hex: '#EC4899' },
+  { name: 'Rosa Claro', hex: '#F9A8D4' },
+  { name: 'Pink', hex: '#DB2777' },
+  { name: 'Magenta', hex: '#D946EF' },
+  { name: 'Roxo', hex: '#7C3AED' },
+  { name: 'Violeta', hex: '#8B5CF6' },
+  { name: 'Lilás', hex: '#C084FC' },
+  { name: 'Azul', hex: '#2563EB' },
+  { name: 'Azul Claro', hex: '#38BDF8' },
+  { name: 'Azul Escuro', hex: '#1E3A8A' },
+  { name: 'Azul Marinho', hex: '#172554' },
+  { name: 'Ciano', hex: '#06B6D4' },
+  { name: 'Turquesa', hex: '#14B8A6' },
+  { name: 'Verde', hex: '#16A34A' },
+  { name: 'Verde Limão', hex: '#B7FF00' },
+  { name: 'Verde Escuro', hex: '#1B5E20' },
+  { name: 'Verde Neon', hex: '#22C55E' },
+  { name: 'Amarelo', hex: '#FACC15' },
+  { name: 'Ouro', hex: '#EAB308' },
+  { name: 'Dourado', hex: '#F59E0B' },
+  { name: 'Laranja', hex: '#F97316' },
+  { name: 'Marrom', hex: '#78350F' },
+  { name: 'Castanho', hex: '#5C3A21' },
+  { name: 'Bege', hex: '#E6C79C' },
+  { name: 'Creme', hex: '#FEF3C7' },
+];
+
+function drawRandomShirtNumbers(count = 8): number[] {
+  const pool = new Set<number>();
+  while (pool.size < count) {
+    pool.add(1 + Math.floor(Math.random() * 99));
+  }
+  return Array.from(pool).sort((a, b) => a - b);
+}
+
+const ColorSearchPicker: React.FC<{
+  value: string;
+  onChange: (hex: string) => void;
+  label?: string;
+}> = ({ value, onChange, label = 'Procurar cor' }) => {
+  const [query, setQuery] = useState('');
+
+  const matches = query.trim()
+    ? COLOR_SEARCH_MAP.filter((c) =>
+        c.name
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .includes(
+            query
+              .trim()
+              .toLowerCase()
+              .normalize('NFD')
+              .replace(/[\u0300-\u036f]/g, '')
+          )
+      ).slice(0, 6)
+    : [];
+
+  const handleQueryChange = (val: string) => {
+    setQuery(val);
+    const trimmed = val.trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) {
+      onChange(trimmed.toUpperCase());
+      return;
+    }
+    const exact = COLOR_SEARCH_MAP.find(
+      (c) =>
+        c.name
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '') ===
+        trimmed
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+    );
+    if (exact) {
+      onChange(exact.hex);
+    }
+  };
+
+  return (
+    <div className="pt-1.5 space-y-1.5">
+      <div className="flex items-center gap-2">
+        <label
+          className="relative w-9 h-9 rounded-xl border border-[#1B5E20] overflow-hidden shrink-0 cursor-pointer flex items-center justify-center"
+          style={{ backgroundColor: value }}
+          title="Abrir paleta livre de cores"
+        >
+          <input
+            type="color"
+            value={/^#[0-9a-fA-F]{6}$/.test(value) ? value : '#2563EB'}
+            onChange={(e) => onChange(e.target.value.toUpperCase())}
+            className="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
+          />
+        </label>
+
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => handleQueryChange(e.target.value)}
+          placeholder={`${label} (ex: rosa, roxo, azul, #ff00aa)`}
+          className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#111111] border border-[#1B5E20] focus:border-[#B7FF00] outline-none text-xs text-[#FFFFFF] placeholder:text-[#737373]"
+        />
+
+        <span className="hidden sm:inline-block px-2 py-1 rounded-lg bg-[#111111] border border-[#1B5E20] text-[10px] font-mono text-[#B3B3B3] shrink-0">
+          {value.toUpperCase()}
+        </span>
+      </div>
+
+      {matches.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {matches.map((m) => (
+            <button
+              key={m.name}
+              type="button"
+              onClick={() => {
+                onChange(m.hex);
+                setQuery(m.name);
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-heading font-bold text-[#FFFFFF] hover:border-[#B7FF00] transition-all"
+              style={{ backgroundColor: '#141414', borderColor: '#1B5E20' }}
+            >
+              <span
+                className="w-3.5 h-3.5 rounded-full border border-white/30"
+                style={{ backgroundColor: m.hex }}
+              />
+              <span>{m.name}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 const SKIN_TONES = [
   { label: 'Clara', hex: '#F3C9A6' },
@@ -64,17 +209,17 @@ const HAIR_COLORS = [
 const THERMAL_COLORS = [
   { label: 'Preta', hex: '#111827' },
   { label: 'Branca', hex: '#FFFFFF' },
-  { label: 'Azul', hex: '#1B5E20' },
-  { label: 'Vermelha', hex: '#FFEA00' },
-  { label: 'Verde', hex: '#B7FF00' },
-  { label: 'Ouro', hex: '#FFEA00' },
+  { label: 'Azul', hex: '#2563EB' },
+  { label: 'Vermelha', hex: '#DC2626' },
+  { label: 'Verde', hex: '#16A34A' },
+  { label: 'Ouro', hex: '#EAB308' },
 ];
 
 const BOOT_COLORS = [
-  { label: 'Ouro', hex: '#FFEA00' },
-  { label: 'Azul', hex: '#1B5E20' },
-  { label: 'Verde', hex: '#B7FF00' },
-  { label: 'Vermelho', hex: '#FFEA00' },
+  { label: 'Ouro', hex: '#EAB308' },
+  { label: 'Azul', hex: '#2563EB' },
+  { label: 'Verde', hex: '#22C55E' },
+  { label: 'Vermelho', hex: '#DC2626' },
   { label: 'Branco', hex: '#FFFFFF' },
   { label: 'Preto', hex: '#18181B' },
 ];
@@ -87,8 +232,11 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
   onConfirmCreate,
 }) => {
   const [gender, setGender] = useState<'male' | 'female'>('male');
-  const [firstName, setFirstName] = useState('Lucas');
-  const [lastName, setLastName] = useState('Silva');
+  const [initialIdentity] = useState(() =>
+    generateRandomPlayerIdentity('male', 'br')
+  );
+  const [firstName, setFirstName] = useState(initialIdentity.firstName);
+  const [lastName, setLastName] = useState(initialIdentity.lastName);
   const [age, setAge] = useState(17);
   const [position, setPosition] = useState<PlayerPosition>('Atacante');
   const [countryCode, setCountryCode] = useState<CountryCode>('br');
@@ -98,23 +246,26 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
   );
   const [selectedClubId, setSelectedClubId] = useState<string>('');
   const [secretRedraws, setSecretRedraws] = useState<number>(0);
+  const [shirtNumberPool, setShirtNumberPool] = useState<number[]>(() =>
+    drawRandomShirtNumbers(8)
+  );
 
-  const [appearance, setAppearance] = useState<Appearance3D>({
+  const [appearance, setAppearance] = useState<Appearance3D>(() => ({
     gender: 'male',
     heightCm: 178,
     weightKg: 74,
     skinColor: '#C68B59',
     hairStyle: 'short',
     hairColor: '#18181B',
-    bootColor: '#FFEA00',
-    shirtNumber: 19,
-    wristbandColor: '#FFEA00',
+    bootColor: '#EAB308',
+    shirtNumber: shirtNumberPool[0] || 19,
+    wristbandColor: '#EAB308',
     sleeveStyle: 'thermal',
     thermalColor: '#111827',
     sockHeight: 'medium',
     gloves: false,
     headband: false,
-  });
+  }));
 
   useEffect(() => {
     const drawn = drawInitialClubsForCountry(countryCode);
@@ -132,15 +283,30 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
       heightCm: nextGender === 'female' ? 168 : 178,
       weightKg: nextGender === 'female' ? 62 : 74,
     }));
-    const randomId = generateRandomPlayerIdentity(nextGender, countryCode);
+    const randomId = generateRandomPlayerIdentity(
+      nextGender,
+      countryCode,
+      `${firstName} ${lastName}`
+    );
     setFirstName(randomId.firstName);
     setLastName(randomId.lastName);
   };
 
   const handleRandomizeName = () => {
-    const randomId = generateRandomPlayerIdentity(gender, countryCode);
+    const randomId = generateRandomPlayerIdentity(
+      gender,
+      countryCode,
+      `${firstName} ${lastName}`
+    );
     setFirstName(randomId.firstName);
     setLastName(randomId.lastName);
+  };
+
+  const handleRandomizeShirtNumber = () => {
+    const nextPool = drawRandomShirtNumbers(8);
+    setShirtNumberPool(nextPool);
+    const picked = nextPool[Math.floor(Math.random() * nextPool.length)];
+    setAppearance((p) => ({ ...p, shirtNumber: picked }));
   };
 
   const activeClub =
@@ -319,9 +485,11 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                     <span className="text-[11px] font-heading font-bold text-[#FFFFFF] block">
                       TOM DE PELE
                     </span>
-                    <div className="grid grid-cols-5 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                       {SKIN_TONES.map((tone) => {
-                        const active = appearance.skinColor === tone.hex;
+                        const active =
+                          appearance.skinColor.toLowerCase() ===
+                          tone.hex.toLowerCase();
                         return (
                           <button
                             key={tone.hex}
@@ -349,6 +517,13 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                         );
                       })}
                     </div>
+                    <ColorSearchPicker
+                      value={appearance.skinColor}
+                      onChange={(hex) =>
+                        setAppearance((p) => ({ ...p, skinColor: hex }))
+                      }
+                      label="Cor personalizada da pele"
+                    />
                   </div>
 
                   {/* Corte de Cabelo */}
@@ -356,7 +531,7 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                     <span className="text-[11px] font-heading font-bold text-[#FFFFFF] block">
                       ESTILO DE CABELO
                     </span>
-                    <div className="grid grid-cols-5 gap-1.5">
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
                       {HAIR_STYLES.map((st) => (
                         <button
                           key={st.id}
@@ -381,9 +556,11 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                     <span className="text-[11px] font-heading font-bold text-[#FFFFFF] block">
                       COR DO CABELO
                     </span>
-                    <div className="grid grid-cols-5 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                       {HAIR_COLORS.map((hc) => {
-                        const active = appearance.hairColor === hc.hex;
+                        const active =
+                          appearance.hairColor.toLowerCase() ===
+                          hc.hex.toLowerCase();
                         return (
                           <button
                             key={hc.hex}
@@ -411,6 +588,13 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                         );
                       })}
                     </div>
+                    <ColorSearchPicker
+                      value={appearance.hairColor}
+                      onChange={(hex) =>
+                        setAppearance((p) => ({ ...p, hairColor: hex }))
+                      }
+                      label="Procurar cor do cabelo"
+                    />
                   </div>
                 </>
               )}
@@ -462,11 +646,12 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                           : 'Clique p/ ativar'}
                       </span>
                     </div>
-                    <div className="grid grid-cols-6 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                       {THERMAL_COLORS.map((tc) => {
                         const active =
                           appearance.sleeveStyle === 'thermal' &&
-                          (appearance.thermalColor || '#111827') === tc.hex;
+                          (appearance.thermalColor || '#111827').toLowerCase() ===
+                            tc.hex.toLowerCase();
                         return (
                           <button
                             key={tc.hex}
@@ -495,6 +680,17 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                         );
                       })}
                     </div>
+                    <ColorSearchPicker
+                      value={appearance.thermalColor || '#111827'}
+                      onChange={(hex) =>
+                        setAppearance((p) => ({
+                          ...p,
+                          sleeveStyle: 'thermal',
+                          thermalColor: hex,
+                        }))
+                      }
+                      label="Procurar cor da térmica"
+                    />
                   </div>
 
                   {/* Tamanho do Meião */}
@@ -539,9 +735,11 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                     <span className="text-[11px] font-heading font-bold text-[#FFFFFF] block">
                       COR DA CHUTEIRA
                     </span>
-                    <div className="grid grid-cols-6 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                       {BOOT_COLORS.map((bc) => {
-                        const active = appearance.bootColor === bc.hex;
+                        const active =
+                          appearance.bootColor.toLowerCase() ===
+                          bc.hex.toLowerCase();
                         return (
                           <button
                             key={bc.hex}
@@ -569,6 +767,13 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                         );
                       })}
                     </div>
+                    <ColorSearchPicker
+                      value={appearance.bootColor}
+                      onChange={(hex) =>
+                        setAppearance((p) => ({ ...p, bootColor: hex }))
+                      }
+                      label="Procurar cor da chuteira"
+                    />
                   </div>
 
                   {/* Cor da Munhequeira / Fita */}
@@ -576,9 +781,11 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                     <span className="text-[11px] font-heading font-bold text-[#FFFFFF] block">
                       COR DA MUNHEQUEIRA / FITA NO PULSO
                     </span>
-                    <div className="grid grid-cols-6 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                       {BOOT_COLORS.map((wc) => {
-                        const active = appearance.wristbandColor === wc.hex;
+                        const active =
+                          appearance.wristbandColor.toLowerCase() ===
+                          wc.hex.toLowerCase();
                         return (
                           <button
                             key={wc.hex}
@@ -606,6 +813,13 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                         );
                       })}
                     </div>
+                    <ColorSearchPicker
+                      value={appearance.wristbandColor}
+                      onChange={(hex) =>
+                        setAppearance((p) => ({ ...p, wristbandColor: hex }))
+                      }
+                      label="Procurar cor da munhequeira"
+                    />
                   </div>
 
                   {/* Luvas e Faixa na Cabeça */}
@@ -760,12 +974,39 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <span className="text-[11px] font-heading font-bold text-[#FFFFFF]">
-                CAMISA INICIAL:
-              </span>
+            <div className="space-y-2.5 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-heading font-bold text-[#FFFFFF]">
+                  CAMISA INICIAL (#{appearance.shirtNumber}):
+                </span>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="number"
+                    min={1}
+                    max={99}
+                    value={appearance.shirtNumber}
+                    onChange={(e) => {
+                      const val = Math.max(
+                        1,
+                        Math.min(99, Number(e.target.value) || 1)
+                      );
+                      setAppearance((p) => ({ ...p, shirtNumber: val }));
+                    }}
+                    className="w-16 px-2.5 py-1 rounded-lg bg-[#111111] border border-[#1B5E20] text-center font-heading font-extrabold text-xs text-[#FFEA00]"
+                    title="Digite qualquer número de 1 a 99"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleRandomizeShirtNumber}
+                    className="px-3 py-1.5 rounded-lg bg-[#1B5E20] hover:brightness-110 text-[#B7FF00] font-heading font-extrabold text-[11px] transition-all"
+                  >
+                    Sortear Nº
+                  </button>
+                </div>
+              </div>
+
               <div className="flex flex-wrap items-center gap-1.5">
-                {ROOKIE_SHIRT_NUMBERS.map((num) => (
+                {shirtNumberPool.map((num) => (
                   <button
                     key={num}
                     type="button"

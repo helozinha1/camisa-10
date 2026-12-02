@@ -1266,30 +1266,129 @@ export function getRealPlayersForClub(clubId: string): RealPlayer[] {
  */
 export function generateRandomPlayerIdentity(
   gender: 'male' | 'female',
-  country: CountryCode
+  country: CountryCode,
+  previousFullName?: string
 ): { firstName: string; lastName: string } {
   const maleFirst: Record<string, string[]> = {
-    br: ['Lucas', 'Gabriel', 'Matheus', 'Rafael', 'Vinícius', 'Pedro', 'Guilherme', 'Bruno', 'Thiago', 'Caio', 'Arthur', 'Enzo'],
-    ar: ['Mateo', 'Thiago', 'Bautista', 'Valentino', 'Santiago', 'Lautaro', 'Julián', 'Enzo', 'Facundo', 'Nicolás'],
-    en: ['Harry', 'Jack', 'Oliver', 'Jude', 'Cole', 'Marcus', 'Declan', 'Bukayo', 'Mason', 'Liam'],
-    es: ['Pablo', 'Alejandro', 'Pedri', 'Álvaro', 'Marco', 'Dani', 'Nico', 'Sergio', 'Ferran', 'Lamine'],
-    default: ['Alex', 'Leo', 'Marco', 'Victor', 'Daniel', 'Kevin', 'David', 'André', 'Samuel', 'Diego'],
+    br: [
+      'Lucas', 'Gabriel', 'Matheus', 'Rafael', 'Vinícius', 'Pedro', 'Guilherme', 'Bruno', 'Thiago', 'Caio',
+      'Arthur', 'Enzo', 'Murilo', 'Kauã', 'Davi', 'Heitor', 'Bernardo', 'Luan', 'Yuri', 'Rayan',
+      'Estêvão', 'Endrick', 'Igor', 'Danilo', 'Gustavo', 'Felipe', 'Henrique', 'Leonardo', 'Diego', 'João',
+      'Vitor', 'André', 'Samuel', 'César', 'Renan', 'Breno', 'Erick', 'Otávio', 'Talles', 'Wesley',
+    ],
+    ar: [
+      'Mateo', 'Thiago', 'Bautista', 'Valentino', 'Santiago', 'Lautaro', 'Julián', 'Enzo', 'Facundo', 'Nicolás',
+      'Franco', 'Tomás', 'Ignacio', 'Joaquín', 'Benjamín', 'Luciano', 'Nahuel', 'Exequiel', 'Agustín', 'Lisandro',
+      'Rodrigo', 'Cristian', 'Leandro', 'Gonzalo', 'Ezequiel', 'Maximiliano', 'Martín', 'Ramiro',
+    ],
+    pt: [
+      'João', 'Diogo', 'Rafael', 'Bruno', 'Bernardo', 'Gonçalo', 'Nuno', 'Rúben', 'Vitinha', 'Pedro',
+      'Francisco', 'Tiago', 'Duarte', 'Afonso', 'Martim', 'Rodrigo', 'Tomás', 'Fábio', 'André', 'Matheus',
+    ],
+    en: [
+      'Harry', 'Jack', 'Oliver', 'Jude', 'Cole', 'Marcus', 'Declan', 'Bukayo', 'Mason', 'Liam',
+      'Ethan', 'Noah', 'Phil', 'Kobbie', 'Trent', 'Reece', 'Harvey', 'Morgan', 'Callum', 'Jarrod',
+      'Anthony', 'Ollie', 'Jordan', 'Luke', 'Ben', 'Charlie', 'Archie', 'Finley',
+    ],
+    es: [
+      'Pablo', 'Alejandro', 'Pedri', 'Álvaro', 'Marco', 'Dani', 'Nico', 'Sergio', 'Ferran', 'Lamine',
+      'Gavi', 'Pau', 'Fermín', 'Mikel', 'Rodri', 'Unai', 'Iker', 'Hugo', 'Martín', 'Adrián',
+      'Raúl', 'Carlos', 'Javier', 'Marc', 'Óscar', 'David', 'Iñaki', 'Yeremy',
+    ],
+    it: [
+      'Lorenzo', 'Nicolò', 'Federico', 'Alessandro', 'Matteo', 'Gianluca', 'Sandro', 'Davide', 'Andrea', 'Marco',
+      'Riccardo', 'Giacomo', 'Samuele', 'Francesco', 'Pietro', 'Edoardo', 'Leonardo', 'Tommaso',
+    ],
+    fr: [
+      'Kylian', 'Antoine', 'Aurélien', 'Eduardo', 'Ousmane', 'Randal', 'Bradley', 'Warren', 'Théo', 'Lucas',
+      'Jules', 'William', 'Ibrahima', 'Dayot', 'Hugo', 'Enzo', 'Léo', 'Mathys', 'Désiré', 'Rayan',
+    ],
+    de: [
+      'Jamal', 'Florian', 'Joshua', 'Kai', 'Leroy', 'Julian', 'Nico', 'Leon', 'Maximilian', 'Lukas',
+      'Felix', 'Jonas', 'Tim', 'Pascal', 'Robert', 'Karim', 'Aleksandar', 'Tom',
+    ],
+    jp: [
+      'Kaoru', 'Takefusa', 'Daichi', 'Takumi', 'Wataru', 'Ritsu', 'Ao', 'Ayase', 'Keito', 'Hidemasa',
+      'Koji', 'Yukinari', 'Hiroki', 'Shuto', 'Koki', 'Reo', 'Kyogo', 'Daizen',
+    ],
+    default: [
+      'Alex', 'Leo', 'Marco', 'Victor', 'Daniel', 'Kevin', 'David', 'André', 'Samuel', 'Diego',
+      'Sebastián', 'Emiliano', 'Cristian', 'Fabián', 'Luis', 'Carlos', 'Miguel', 'Adrián', 'Damián', 'Andrés',
+      'Nicolás', 'Gabriel', 'Matías', 'Esteban', 'Mauricio', 'Rafael',
+    ],
   };
 
   const femaleFirst: Record<string, string[]> = {
-    br: ['Marta', 'Debinha', 'Gabi', 'Bia', 'Tamires', 'Ary', 'Duda', 'Kerolin', 'Letícia', 'Camila', 'Júlia', 'Amanda'],
-    ar: ['Estefanía', 'Yamila', 'Aldana', 'Florencia', 'Sofía', 'Camila', 'Valentina', 'Martina'],
-    en: ['Lauren', 'Chloe', 'Alessia', 'Ella', 'Lucy', 'Millie', 'Georgia', 'Grace'],
-    es: ['Alexia', 'Aitana', 'Salma', 'Olga', 'Mariona', 'Athenea', 'Alba', 'Claudia'],
-    default: ['Sofia', 'Elena', 'Laura', 'Clara', 'Maya', 'Nina', 'Sara', 'Victoria'],
+    br: [
+      'Marta', 'Debinha', 'Gabi', 'Bia', 'Tamires', 'Ary', 'Duda', 'Kerolin', 'Letícia', 'Camila',
+      'Júlia', 'Amanda', 'Ludmila', 'Yasmim', 'Tarciane', 'Lorena', 'Rafaelle', 'Luana', 'Adriana', 'Vitória',
+      'Priscila', 'Aline', 'Bruna', 'Isabela', 'Mariana', 'Beatriz', 'Larissa', 'Giovana', 'Heloísa', 'Clara',
+    ],
+    ar: [
+      'Estefanía', 'Yamila', 'Aldana', 'Florencia', 'Sofía', 'Camila', 'Valentina', 'Martina',
+      'Milagros', 'Romina', 'Dalila', 'Paulina', 'Agustina', 'Catalina', 'Lucía', 'Micaela',
+    ],
+    en: [
+      'Lauren', 'Chloe', 'Alessia', 'Ella', 'Lucy', 'Millie', 'Georgia', 'Grace',
+      'Beth', 'Keira', 'Leah', 'Hannah', 'Mary', 'Maya', 'Jessica', 'Katie',
+    ],
+    es: [
+      'Alexia', 'Aitana', 'Salma', 'Olga', 'Mariona', 'Athenea', 'Alba', 'Claudia',
+      'Irene', 'Patri', 'Cata', 'Ona', 'Vicky', 'Lucía', 'Teresa', 'Laia',
+    ],
+    default: [
+      'Sofia', 'Elena', 'Laura', 'Clara', 'Maya', 'Nina', 'Sara', 'Victoria',
+      'Valentina', 'Camila', 'Isabella', 'Emma', 'Olivia', 'Mia', 'Chloe', 'Hanna',
+    ],
   };
 
   const lastNames: Record<string, string[]> = {
-    br: ['Silva', 'Santos', 'Oliveira', 'Souza', 'Pereira', 'Costa', 'Rodrigues', 'Almeida', 'Ribeiro', 'Teixeira', 'Moura', 'Cunha'],
-    ar: ['Fernández', 'González', 'Martínez', 'Álvarez', 'Romero', 'Sosa', 'Torres', 'Ruiz', 'Acuña'],
-    en: ['Palmer', 'Walker', 'Sterling', 'James', 'Foden', 'Kane', 'Rice', 'Shaw', 'Gomez'],
-    es: ['Gavi', 'Olmo', 'Torres', 'Morata', 'Ramos', 'Ruiz', 'Navas', 'Méndez'],
-    default: ['Castro', 'Mendes', 'Vargas', 'Rojas', 'Moreno', 'Herrera', 'Suárez', 'Nunes'],
+    br: [
+      'Silva', 'Santos', 'Oliveira', 'Souza', 'Pereira', 'Costa', 'Rodrigues', 'Almeida', 'Ribeiro', 'Teixeira',
+      'Moura', 'Cunha', 'Barbosa', 'Cardoso', 'Ferreira', 'Gomes', 'Martins', 'Araújo', 'Rocha', 'Dias',
+      'Moreira', 'Nogueira', 'Batista', 'Vieira', 'Mendes', 'Carvalho', 'Freitas', 'Lopes', 'Pinto', 'Ramos',
+      'Santana', 'Borges', 'Castro', 'Duarte', 'Farias', 'Machado', 'Peixoto', 'Siqueira', 'Tavares', 'Viana',
+    ],
+    ar: [
+      'Fernández', 'González', 'Martínez', 'Álvarez', 'Romero', 'Sosa', 'Torres', 'Ruiz', 'Acuña', 'Mac Allister',
+      'Paredes', 'Palacios', 'Correa', 'Molina', 'Lo Celso', 'Díaz', 'Gómez', 'Benítez', 'Medina', 'Ledesma',
+      'Vázquez', 'Peralta', 'Domínguez', 'Herrera', 'Giménez', 'Quiroga', 'Bustos', 'Lanzini',
+    ],
+    pt: [
+      'Silva', 'Fernandes', 'Dias', 'Mendes', 'Neves', 'Ferreira', 'Costa', 'Pereira', 'Ramos', 'Leão',
+      'Cancelo', 'Neto', 'Tavares', 'Conceição', 'Teixeira', 'Sousa', 'Nunes', 'Almeida', 'Carvalho', 'Pinto',
+    ],
+    en: [
+      'Palmer', 'Walker', 'Sterling', 'James', 'Foden', 'Kane', 'Rice', 'Shaw', 'Gomez', 'Bellingham',
+      'Saka', 'Watkins', 'Bowen', 'Gordon', 'Stones', 'Pickford', 'Gallagher', 'Maddison', 'Rashford', 'Alexander',
+      'Henderson', 'Brooks', 'Taylor', 'Clarke', 'Wright', 'Davies', 'Bennett', 'Cooper',
+    ],
+    es: [
+      'Olmo', 'Torres', 'Morata', 'Ramos', 'Ruiz', 'Navas', 'Méndez', 'Williams', 'Merino', 'Pedraza',
+      'Oyarzabal', 'Zubimendi', 'Cubarsí', 'Yamal', 'Baena', 'Grimaldo', 'Carvajal', 'Cucurella', 'Laporte', 'Sánchez',
+      'Gutiérrez', 'Alonso', 'Moreno', 'Jiménez', 'Vargas', 'Delgado', 'Serrano', 'Blanco',
+    ],
+    it: [
+      'Barella', 'Bastoni', 'Chiesa', 'Dimarco', 'Donnarumma', 'Frattesi', 'Tonali', 'Raspadori', 'Scamacca', 'Pellegrini',
+      'Calafiori', 'Mancini', 'Locatelli', 'Zaccagni', 'Bellanova', 'Ricci', 'Conti', 'Rossi', 'Bianchi', 'Moretti',
+    ],
+    fr: [
+      'Mbappé', 'Griezmann', 'Tchouaméni', 'Camavinga', 'Dembélé', 'Barcola', 'Saliba', 'Koundé', 'Hernández', 'Konaté',
+      'Thuram', 'Rabiot', 'Maignan', 'Pavard', 'Upamecano', 'Cherki', 'Doué', 'Gusto', 'Moreau', 'Laurent',
+    ],
+    de: [
+      'Musiala', 'Wirtz', 'Kimmich', 'Havertz', 'Sané', 'Brandt', 'Schlotterbeck', 'Goretzka', 'Rüdiger', 'Tah',
+      'Füllkrug', 'Raum', 'Henrichs', 'Andrich', 'Gross', 'Müller', 'Wagner', 'Becker', 'Weber', 'Hoffmann',
+    ],
+    jp: [
+      'Mitoma', 'Kubo', 'Kamada', 'Minamino', 'Endo', 'Doan', 'Tanaka', 'Ueda', 'Nakamura', 'Morita',
+      'Tomiyasu', 'Itakura', 'Sugawara', 'Ito', 'Maeda', 'Furuhashi', 'Hatate', 'Suzuki', 'Sato', 'Takahashi',
+    ],
+    default: [
+      'Castro', 'Mendes', 'Vargas', 'Rojas', 'Moreno', 'Herrera', 'Suárez', 'Nunes', 'Valverde', 'Díaz',
+      'Sánchez', 'Giménez', 'Pulisic', 'Lozano', 'Álvarez', 'Rodríguez', 'Salazar', 'Navarro', 'Ortega', 'Mendoza',
+      'Reyes', 'Guerrero', 'Silva', 'Cabrera', 'Flores', 'Paredes',
+    ],
   };
 
   const fList =
@@ -1297,6 +1396,15 @@ export function generateRandomPlayerIdentity(
       ? femaleFirst[country] || femaleFirst.default
       : maleFirst[country] || maleFirst.default;
   const lList = lastNames[country] || lastNames.default;
+
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const firstName = fList[Math.floor(Math.random() * fList.length)];
+    const lastName = lList[Math.floor(Math.random() * lList.length)];
+    const full = `${firstName} ${lastName}`.toLowerCase();
+    if (!previousFullName || full !== previousFullName.toLowerCase()) {
+      return { firstName, lastName };
+    }
+  }
 
   return {
     firstName: fList[Math.floor(Math.random() * fList.length)],

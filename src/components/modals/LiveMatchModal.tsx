@@ -1605,7 +1605,7 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-4xl rounded-2xl border shadow-2xl overflow-hidden my-auto"
+        className="w-full max-w-4xl max-h-[95vh] overflow-y-auto rounded-2xl border shadow-2xl my-auto"
         style={{ backgroundColor: '#161616', borderColor: '#1B5E20' }}
       >
         {/* TOP SCOREBOARD BAR */}

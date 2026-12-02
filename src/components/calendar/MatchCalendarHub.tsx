@@ -279,7 +279,7 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
         </div>
 
         {/* Faixa de 10 dias */}
-        <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
+        <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2">
           {visibleDays.map((d) => {
             const wd =
               WEEKDAYS_UPPER[new Date(activeYear, activeMonth - 1, d).getDay()];

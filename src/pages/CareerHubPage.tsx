@@ -512,21 +512,21 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
     <div className="min-h-screen bg-[#1A1A1A] pb-16">
       {/* HEADER COM ÍCONES 100% VIVOS E BRILHANTES */}
       <header className="bg-[#1A1A1A]/95 backdrop-blur-md border-b-2 border-[#1B5E20] sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-6 pt-3.5 pb-1 flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <ClubCrest club={club} size={54} />
-              <div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-heading font-extrabold text-2xl text-[#FFFFFF] tracking-tight">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-1 flex flex-col gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              <ClubCrest club={club} size={46} className="sm:w-[54px] sm:h-[54px]" />
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+                  <span className="font-heading font-extrabold text-lg sm:text-2xl text-[#FFFFFF] tracking-tight truncate">
                     #{slot.appearance_3d.shirtNumber}{' '}
                     {slot.last_name.toUpperCase()}
                   </span>
-                  <span className="px-3 py-0.5 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-sm">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-xs sm:text-sm">
                     {slot.overall} OVR
                   </span>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full font-heading font-bold text-xs ${
+                    className={`px-2 py-0.5 rounded-full font-heading font-bold text-[10px] sm:text-xs ${
                       slot.is_starter
                         ? 'bg-[#B7FF00]/20 text-[#B7FF00]'
                         : 'bg-[#FFEA00]/20 text-[#FFEA00]'
@@ -535,17 +535,17 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
                     {slot.is_starter ? 'TITULAR' : 'RESERVA'}
                   </span>
                   {isInjured && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-xs">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-[10px] sm:text-xs">
                       LESIONADO (DM)
                     </span>
                   )}
                   {!isInjured && isTired && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-xs">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-[10px] sm:text-xs">
                       CANSADO ({slot.attributes.fisico}%)
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#FFFFFF] font-medium">
+                <p className="text-[11px] sm:text-xs text-[#FFFFFF] font-medium truncate">
                   {club.name} • {club.league} ({clubRank}º) • {slot.position} •{' '}
                   {slot.age} anos • Dia {slot.current_day || 8} de{' '}
                   {MONTH_NAMES[Math.max(0, slot.current_month - 1)]}{' '}
@@ -554,53 +554,55 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-2">
-                <GameIcon name="icon-overall" size={30} />
+            <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-6 w-full sm:w-auto">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <GameIcon name="icon-overall" size={24} />
                 <div>
-                  <span className="text-[10px] text-[#FFFFFF] uppercase font-bold block">
+                  <span className="text-[9px] sm:text-[10px] text-[#FFFFFF] uppercase font-bold block leading-tight">
                     Evolução
                   </span>
-                  <span className="font-heading font-extrabold text-base text-[#B7FF00]">
+                  <span className="font-heading font-extrabold text-xs sm:text-base text-[#B7FF00]">
                     {availableSP} {availableSP === 1 ? 'Ponto' : 'Pontos'}
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <GameIcon name="icon-money" size={30} />
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <GameIcon name="icon-money" size={24} />
                 <div>
-                  <span className="text-[10px] text-[#FFFFFF] uppercase font-bold block">
-                    Saldo Bancário
+                  <span className="text-[9px] sm:text-[10px] text-[#FFFFFF] uppercase font-bold block leading-tight">
+                    Saldo
                   </span>
-                  <span className="font-heading font-extrabold text-base text-[#B7FF00]">
+                  <span className="font-heading font-extrabold text-xs sm:text-base text-[#B7FF00]">
                     R$ {slot.balance.toLocaleString('pt-BR')}
                   </span>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={toggleSound}
-                title={soundEnabled ? 'Som Ativo' : 'Som Mudo'}
-                className="hover:scale-110 transition-transform"
-              >
-                <GameIcon name="icon-settings" size={30} />
-              </button>
+              <div className="flex items-center gap-3 ml-auto sm:ml-0">
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  title={soundEnabled ? 'Som Ativo' : 'Som Mudo'}
+                  className="hover:scale-110 transition-transform"
+                >
+                  <GameIcon name="icon-settings" size={26} />
+                </button>
 
-              <button
-                type="button"
-                onClick={onExitToSlots}
-                className="flex items-center gap-1.5 font-heading font-bold text-xs text-[#B7FF00] hover:underline"
-              >
-                <GameIcon name="icon-save-slot" size={28} />
-                <span>Slots</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={onExitToSlots}
+                  className="flex items-center gap-1 font-heading font-bold text-xs text-[#B7FF00] hover:underline"
+                >
+                  <GameIcon name="icon-save-slot" size={24} />
+                  <span>Slots</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Menu Horizontal CENTRALIZADO COM OS ÍCONES VIVOS E ACESOS */}
-          <nav className="flex items-center justify-center w-full gap-7 overflow-x-auto pt-2 pb-1">
+          {/* Menu Horizontal responsivo com scroll suave no celular */}
+          <nav className="flex items-center justify-start lg:justify-center w-full gap-4 sm:gap-7 overflow-x-auto no-scrollbar pt-1.5 pb-1">
             {TABS.map((t) => {
               const active = activeTab === t.id;
               return (
@@ -613,13 +615,13 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
                     playSound('click');
                     setActiveTab(t.id);
                   }}
-                  className={`relative pb-2.5 px-3 flex items-center justify-center shrink-0 border-b-4 transition-all ${
+                  className={`relative pb-2 px-2.5 sm:px-3 flex items-center justify-center shrink-0 border-b-4 transition-all ${
                     active
-                      ? 'border-[#FFEA00] scale-110 drop-shadow-[0_0_10px_rgba(255,234,0,0.65)]'
+                      ? 'border-[#FFEA00] scale-105 sm:scale-110 drop-shadow-[0_0_10px_rgba(255,234,0,0.65)]'
                       : 'border-transparent hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(183,255,0,0.55)]'
                   }`}
                 >
-                  <GameIcon name={t.icon} size={34} />
+                  <GameIcon name={t.icon} size={30} />
                   {t.id === 'skills' && availableSP > 0 && (
                     <span className="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-[#FFEA00] text-[#1A1A1A] text-[10px] font-heading font-extrabold">
                       +{availableSP}
@@ -632,7 +634,7 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 mt-6">
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 mt-4 sm:mt-6">
         {activeTab === 'home' && (
           <div className="space-y-8">
             {actionBanner && (
@@ -869,7 +871,7 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
                     )}
                   </div>
 
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                     <button
                       type="button"
                       disabled={seasonActionAlreadyUsed}

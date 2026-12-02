@@ -194,7 +194,7 @@ export const SlotsPage: React.FC<SlotsPageProps> = ({
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl rounded-2xl border p-5 sm:p-6 shadow-2xl space-y-5"
+            className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5"
             style={{ backgroundColor: '#161616', borderColor: '#1B5E20' }}
           >
             {/* Botão Fechar */}
@@ -205,14 +205,14 @@ export const SlotsPage: React.FC<SlotsPageProps> = ({
                 setConfirmDelete(false);
               }}
               aria-label="Fechar"
-              className="absolute top-4 right-4 w-9 h-9 rounded-xl border flex items-center justify-center text-[#FFFFFF] hover:border-[#B7FF00] transition-all"
+              className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-xl border flex items-center justify-center text-[#FFFFFF] hover:border-[#B7FF00] transition-all"
               style={{ backgroundColor: '#222222', borderColor: '#333333' }}
             >
               <X size={18} />
             </button>
 
             {/* Conteúdo: Boneco 3D à esquerda + Informações à direita */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-center">
               <div className="md:col-span-5">
                 <PlayerAvatar3D
                   appearance={inspectedSlot.appearance_3d}
@@ -220,7 +220,7 @@ export const SlotsPage: React.FC<SlotsPageProps> = ({
                   lastName={inspectedSlot.last_name}
                   position={inspectedSlot.position}
                   overall={inspectedSlot.overall}
-                  heightClass="h-[310px] sm:h-[340px]"
+                  heightClass="h-[240px] sm:h-[330px]"
                   minimal
                   flagUrl={inspectedCountry.flagUrl}
                 />
