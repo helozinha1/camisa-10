@@ -54,19 +54,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   return (
     <div className="min-h-screen bg-[#1A1A1A] text-[#FFFFFF] flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-sm bg-[#1A1A1A] rounded-2xl border border-[#1B5E20] shadow-2xl p-6 space-y-5">
-        {/* Topo: Logo Camisa 10 */}
-        <div className="flex flex-col items-center text-center space-y-2">
-          <div
-            className="w-36 h-36 rounded-2xl flex items-center justify-center p-2 shadow-lg border border-[#1B5E20]/40 overflow-hidden"
-            style={{ backgroundColor: '#FAFAFA' }}
-          >
-            <img
-              src="/logo-camisa10.png"
-              alt="Camisa 10"
-              className="w-full h-full object-contain scale-125 select-none"
-              draggable={false}
-            />
-          </div>
+        {/* Topo: Logo Camisa 10 sem fundo e bem grande */}
+        <div className="flex flex-col items-center text-center pt-1 pb-2">
+          <img
+            src="/logo-camisa10.png"
+            alt="Camisa 10"
+            className="h-44 sm:h-52 w-auto object-contain select-none"
+            draggable={false}
+          />
           <h1 className="sr-only">CAMISA 10</h1>
         </div>
 

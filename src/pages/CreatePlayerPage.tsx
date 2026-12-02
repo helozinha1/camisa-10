@@ -179,18 +179,13 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
     <div className="min-h-screen bg-[#1A1A1A] text-[#FFFFFF] pb-14">
       <header className="bg-[#1A1A1A] border-b border-[#1B5E20]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div
-              className="w-11 h-11 rounded-xl flex items-center justify-center p-0.5 overflow-hidden border border-[#1B5E20]/50 shadow-sm shrink-0"
-              style={{ backgroundColor: '#FAFAFA' }}
-            >
-              <img
-                src="/logo-camisa10.png"
-                alt="Camisa 10"
-                className="w-full h-full object-contain scale-125 select-none"
-                draggable={false}
-              />
-            </div>
+          <div className="flex items-center gap-4">
+            <img
+              src="/logo-camisa10.png"
+              alt="Camisa 10"
+              className="h-16 sm:h-20 w-auto object-contain select-none shrink-0"
+              draggable={false}
+            />
             <div>
               <span className="text-[11px] font-heading font-bold text-[#FFEA00] uppercase">
                 SLOT {slotNumber} • TEMPORADA 2026

@@ -35,20 +35,12 @@ export const SlotsPage: React.FC<SlotsPageProps> = ({
       <header className="bg-[#1A1A1A] border-b border-[#1B5E20]">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div
-              className="w-11 h-11 rounded-xl flex items-center justify-center p-0.5 overflow-hidden border border-[#1B5E20]/50 shadow-sm shrink-0"
-              style={{ backgroundColor: '#FAFAFA' }}
-            >
-              <img
-                src="/logo-camisa10.png"
-                alt="Camisa 10"
-                className="w-full h-full object-contain scale-125 select-none"
-                draggable={false}
-              />
-            </div>
-            <span className="font-heading font-extrabold text-lg tracking-tight text-[#FFFFFF]">
-              CAMISA <span className="text-[#FFEA00]">10</span>
-            </span>
+            <img
+              src="/logo-camisa10.png"
+              alt="Camisa 10"
+              className="h-16 sm:h-20 w-auto object-contain select-none shrink-0"
+              draggable={false}
+            />
           </div>
 
           <div className="flex items-center gap-4">
