@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { PlayerAvatar3D } from '../components/avatar/PlayerAvatar3D';
 import { LiveMatchModal } from '../components/modals/LiveMatchModal';
@@ -47,6 +47,7 @@ import {
   upgradePlayerSkill,
 } from '../hooks/useCareerEngine';
 import { drawRandomEventsForTurn } from '../services/eventEngine';
+import { fetchLiveClubSquadFromApi } from '../services/footballApiService';
 import { useSound } from '../hooks/useSound';
 import {
   CalendarFixture,
@@ -146,6 +147,14 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
     fixtures[0];
   const nextOppClub =
     CLUBS.find((c) => c.id === nextFixture?.opponent_id) || CLUBS[1];
+
+  // Pré-carrega os elencos oficiais ao vivo da API ESPN para seu clube e o próximo adversário
+  useEffect(() => {
+    fetchLiveClubSquadFromApi(club.id).catch(() => {});
+    if (nextOppClub?.id && nextOppClub.id !== club.id) {
+      fetchLiveClubSquadFromApi(nextOppClub.id).catch(() => {});
+    }
+  }, [club.id, nextOppClub?.id]);
 
   const upcomingCalendarGames = fixtures
     .filter((f) => !f.played)

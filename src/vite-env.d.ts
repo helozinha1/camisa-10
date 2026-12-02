@@ -19,10 +19,12 @@ declare module 'lucide-react' {
   export const Minus: typeof Icon;
   export const Newspaper: typeof Icon;
   export const Plus: typeof Icon;
+  export const RefreshCw: typeof Icon;
   export const Repeat2: typeof Icon;
   export const Scale: typeof Icon;
   export const Search: typeof Icon;
   export const Shield: typeof Icon;
+  export const SkipForward: typeof Icon;
   export const Snowflake: typeof Icon;
   export const Star: typeof Icon;
   export const Target: typeof Icon;

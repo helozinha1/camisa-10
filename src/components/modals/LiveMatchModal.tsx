@@ -7,6 +7,7 @@ import {
   Scale,
   Search,
   Shield,
+  SkipForward,
   Users,
   Zap,
 } from 'lucide-react';
@@ -841,7 +842,10 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
   onMatchFinished,
 }) => {
   const [minute, setMinute] = useState(1);
-  const [speedMs, setSpeedMs] = useState(115);
+  const [speedMs, setSpeedMs] = useState(650);
+  const [matchSeed, setMatchSeed] = useState(() =>
+    Math.floor(1000 + Math.random() * 900000)
+  );
   const [myGoals, setMyGoals] = useState(0);
   const [oppGoals, setOppGoals] = useState(0);
   const [myShots, setMyShots] = useState(0);
@@ -906,6 +910,8 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
       .catch(() => {});
 
     setMinute(1);
+    setSpeedMs(650);
+    setMatchSeed(Math.floor(1000 + Math.random() * 900000));
     setMyGoals(0);
     setOppGoals(0);
     setMyShots(0);
@@ -988,6 +994,58 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     return Math.max(15, Math.min(95, Math.round(raw)));
   };
 
+  const getAllMatchQuestions = (): MatchQuestion[] => {
+    const positionQuestions = getQuestionsForPosition(
+      slot.position,
+      oppClub.name
+    );
+    if (hasLockerRoomBonusPlay) {
+      positionQuestions.push({
+        stage: 5,
+        minute: 88,
+        zone: 'box_attack',
+        situation: `Bônus do Vestiário! Seus companheiros confiam em você e tocam a bola no lance decisivo contra o ${oppClub.name}!`,
+        options: [
+          {
+            id: 'bonus_5a',
+            label:
+              slot.position === 'Goleiro'
+                ? 'Lançamento magistral para contra-ataque'
+                : 'Finalização decisiva buscando o ângulo',
+            skillA: slot.position === 'Goleiro' ? 'passe' : 'chute',
+            skillB: slot.position === 'Goleiro' ? 'defesa' : 'velocidade',
+            skillLabels:
+              slot.position === 'Goleiro'
+                ? 'Passe + Defesa'
+                : 'Chute + Velocidade',
+            difficultyPenalty: 4,
+            actionType:
+              slot.position === 'Goleiro' ? 'gk_long_pass' : 'goal_attempt',
+          },
+          {
+            id: 'bonus_5b',
+            label: 'Assistência cirúrgica na cara do gol',
+            skillA: 'passe',
+            skillB: 'velocidade',
+            skillLabels: 'Passe + Visão',
+            difficultyPenalty: 2,
+            actionType: 'cross_assist',
+          },
+          {
+            id: 'bonus_5c',
+            label: 'Segurar a posse e garantir o resultado',
+            skillA: 'fisico',
+            skillB: 'passe',
+            skillLabels: 'Físico + Passe',
+            difficultyPenalty: 0,
+            actionType: 'defense_tackle',
+          },
+        ],
+      });
+    }
+    return positionQuestions;
+  };
+
   useEffect(() => {
     if (!isOpen || !fixture || isEnded || activeQuestion) return;
 
@@ -998,64 +1056,17 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
         return;
       }
 
-      const nextMin = Math.min(90, minute + 3);
+      const nextMin = Math.min(90, minute + 2);
       setMinute(nextMin);
 
       if (!subbedOut) {
         const energyCost =
-          tactic === 'press' ? 0.8 : tactic === 'retreat' ? 0.42 : 0.58;
+          tactic === 'press' ? 0.54 : tactic === 'retreat' ? 0.28 : 0.39;
         setLiveEnergy((prev) => Math.max(5, prev - energyCost));
       }
 
       if (!subbedOut) {
-        const positionQuestions = getQuestionsForPosition(
-          slot.position,
-          oppClub.name
-        );
-        if (hasLockerRoomBonusPlay) {
-          positionQuestions.push({
-            stage: 5,
-            minute: 88,
-            zone: 'box_attack',
-            situation: `Bônus do Vestiário! Seus companheiros confiam em você e tocam a bola no lance decisivo contra o ${oppClub.name}!`,
-            options: [
-              {
-                id: 'bonus_5a',
-                label:
-                  slot.position === 'Goleiro'
-                    ? 'Lançamento magistral para contra-ataque'
-                    : 'Finalização decisiva buscando o ângulo',
-                skillA: slot.position === 'Goleiro' ? 'passe' : 'chute',
-                skillB: slot.position === 'Goleiro' ? 'defesa' : 'velocidade',
-                skillLabels:
-                  slot.position === 'Goleiro'
-                    ? 'Passe + Defesa'
-                    : 'Chute + Velocidade',
-                difficultyPenalty: 4,
-                actionType:
-                  slot.position === 'Goleiro' ? 'gk_long_pass' : 'goal_attempt',
-              },
-              {
-                id: 'bonus_5b',
-                label: 'Assistência cirúrgica na cara do gol',
-                skillA: 'passe',
-                skillB: 'velocidade',
-                skillLabels: 'Passe + Visão',
-                difficultyPenalty: 2,
-                actionType: 'cross_assist',
-              },
-              {
-                id: 'bonus_5c',
-                label: 'Segurar a posse e garantir o resultado',
-                skillA: 'fisico',
-                skillB: 'passe',
-                skillLabels: 'Físico + Passe',
-                difficultyPenalty: 0,
-                actionType: 'defense_tackle',
-              },
-            ],
-          });
-        }
+        const positionQuestions = getAllMatchQuestions();
 
         const pendingQ = positionQuestions.find(
           (q) => nextMin >= q.minute && !answeredStages.includes(q.stage)
@@ -1132,23 +1143,23 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
 
       const roll = Math.random();
       const tacticAttackMod =
-        tactic === 'press' ? 0.015 : tactic === 'retreat' ? -0.012 : 0;
+        tactic === 'press' ? 0.01 : tactic === 'retreat' ? -0.008 : 0;
       const tacticDefMod =
-        tactic === 'press' ? 0.01 : tactic === 'retreat' ? -0.018 : 0;
+        tactic === 'press' ? 0.007 : tactic === 'retreat' ? -0.012 : 0;
 
       const powerDiff =
         (myClub.strength + (slot.overall - 66) * 0.35 - oppClub.strength) *
-        0.0035;
+        0.0024;
 
-      const myGoalProb = 0.062 + Math.max(-0.02, powerDiff) + tacticAttackMod;
-      const oppGoalProb = 0.06 - Math.max(-0.02, powerDiff) + tacticDefMod;
+      const myGoalProb = 0.042 + Math.max(-0.014, powerDiff) + tacticAttackMod;
+      const oppGoalProb = 0.04 - Math.max(-0.014, powerDiff) + tacticDefMod;
 
       // Atualiza momentum natural conforme a tática
       const momDrift =
-        (tactic === 'press' ? 6 : tactic === 'retreat' ? -5 : 1) *
+        (tactic === 'press' ? 4 : tactic === 'retreat' ? -3.5 : 0.8) *
         (userIsHome ? -1 : 1);
       setMomentum((m) =>
-        Math.max(-92, Math.min(92, m + momDrift + (Math.random() - 0.5) * 14))
+        Math.max(-92, Math.min(92, m + momDrift + (Math.random() - 0.5) * 12))
       );
 
       if (roll < myGoalProb) {
@@ -1184,10 +1195,47 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
           },
           ...prev,
         ]);
-      } else if (roll < myGoalProb + oppGoalProb + 0.065) {
+      } else if (roll < myGoalProb + oppGoalProb + 0.05) {
         setMyShots((s) => s + 1);
-      } else if (roll < myGoalProb + oppGoalProb + 0.125) {
+        setLogs((prev) => [
+          {
+            minute: nextMin,
+            text: `Finalização perigosa do ${myClub.name}! ${mate} arrisca e assusta a defesa.`,
+            icon: 'icon-ball',
+            type: 'normal',
+          },
+          ...prev,
+        ]);
+      } else if (roll < myGoalProb + oppGoalProb + 0.095) {
         setOppShots((s) => s + 1);
+        setLogs((prev) => [
+          {
+            minute: nextMin,
+            text: `O ${oppClub.name} chega ao ataque com ${oppScorerName}, mas a bola sai pela linha de fundo.`,
+            icon: 'icon-whistle',
+            type: 'normal',
+          },
+          ...prev,
+        ]);
+      } else if (nextMin % 8 === 1 || nextMin % 10 === 5) {
+        const ambientLines = [
+          `${myClub.name} troca passes curtos buscando espaços no meio-campo.`,
+          `Marcação alta do ${oppClub.name} dificulta a saída de bola aos ${nextMin}’.`,
+          `${mate} tenta inversão de jogo para acelerar pelos lados do campo.`,
+          `A torcida empurra o ${homeClub.name} em ritmo intenso!`,
+          `Duelo físico forte no círculo central entre as duas equipes.`,
+        ];
+        const pickedLine =
+          ambientLines[Math.floor(Math.random() * ambientLines.length)];
+        setLogs((prev) => [
+          {
+            minute: nextMin,
+            text: pickedLine,
+            icon: 'icon-whistle',
+            type: 'normal',
+          },
+          ...prev,
+        ]);
       }
     }, speedMs);
 
@@ -1434,6 +1482,111 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     }
   };
 
+  const handleSkipNarration = () => {
+    if (isEnded || activeQuestion) return;
+    onPlaySound('click');
+
+    const nextQ = !subbedOut
+      ? getAllMatchQuestions().find(
+          (q) => !answeredStages.includes(q.stage) && q.minute >= minute
+        )
+      : undefined;
+
+    if (!nextQ) {
+      handleSimulateRest();
+      return;
+    }
+
+    const targetMin = nextQ.minute;
+    const skippedTicks = Math.max(1, Math.floor((targetMin - minute) / 2));
+    const teammates = getRealPlayersForClub(myClub.id);
+    const oppPlayers = getRealPlayersForClub(oppClub.id);
+
+    const tacticAttackMod =
+      tactic === 'press' ? 0.01 : tactic === 'retreat' ? -0.008 : 0;
+    const tacticDefMod =
+      tactic === 'press' ? 0.007 : tactic === 'retreat' ? -0.012 : 0;
+    const powerDiff =
+      (myClub.strength + (slot.overall - 66) * 0.35 - oppClub.strength) *
+      0.0024;
+    const myGoalProb = 0.042 + Math.max(-0.014, powerDiff) + tacticAttackMod;
+    const oppGoalProb = 0.04 - Math.max(-0.014, powerDiff) + tacticDefMod;
+
+    let extraMyGoals = 0;
+    let extraOppGoals = 0;
+    let extraMyShots = 0;
+    let extraOppShots = 0;
+    let momDelta = 0;
+    const addedMyScorers: string[] = [];
+    const addedOppScorers: string[] = [];
+    const skippedLogs: MatchMinuteEvent[] = [];
+
+    for (let i = 1; i <= skippedTicks; i++) {
+      const simMin = Math.min(targetMin - 1, minute + i * 2);
+      const r = Math.random();
+      if (r < myGoalProb) {
+        extraMyGoals++;
+        extraMyShots++;
+        momDelta += userIsHome ? -20 : 20;
+        const scorer =
+          teammates[Math.floor(Math.random() * Math.max(1, teammates.length))]
+            ?.name || 'Camisa 9';
+        addedMyScorers.push(`${scorer} (${simMin}’)`);
+        skippedLogs.push({
+          minute: simMin,
+          text: `Gol do ${myClub.name}! ${scorer} marca aos ${simMin}’!`,
+          icon: 'icon-ball',
+          type: 'team_goal',
+        });
+      } else if (r < myGoalProb + oppGoalProb) {
+        extraOppGoals++;
+        extraOppShots++;
+        momDelta += userIsHome ? 20 : -20;
+        const oppScorer =
+          oppPlayers[Math.floor(Math.random() * Math.max(1, oppPlayers.length))]
+            ?.name || 'Camisa 9';
+        addedOppScorers.push(`${oppScorer} (${simMin}’)`);
+        skippedLogs.push({
+          minute: simMin,
+          text: `Gol do ${oppClub.name}. ${oppScorer} marca aos ${simMin}’.`,
+          icon: 'icon-whistle',
+          type: 'opp_goal',
+        });
+      } else if (r < myGoalProb + oppGoalProb + 0.05) {
+        extraMyShots++;
+      } else if (r < myGoalProb + oppGoalProb + 0.095) {
+        extraOppShots++;
+      }
+    }
+
+    if (extraMyGoals > 0) setMyGoals((g) => g + extraMyGoals);
+    if (extraOppGoals > 0) setOppGoals((g) => g + extraOppGoals);
+    if (extraMyShots > 0) setMyShots((s) => s + extraMyShots);
+    if (extraOppShots > 0) setOppShots((s) => s + extraOppShots);
+    if (addedMyScorers.length > 0) {
+      setMyScorers((prev) => [...prev, ...addedMyScorers]);
+    }
+    if (addedOppScorers.length > 0) {
+      setOppScorers((prev) => [...prev, ...addedOppScorers]);
+    }
+
+    const energyCost =
+      tactic === 'press' ? 0.54 : tactic === 'retreat' ? 0.28 : 0.39;
+    setLiveEnergy((prev) => Math.max(5, prev - skippedTicks * energyCost));
+    setMomentum((m) =>
+      Math.max(
+        -92,
+        Math.min(92, m + momDelta + (Math.random() - 0.5) * 18)
+      )
+    );
+    if (skippedLogs.length > 0) {
+      setLogs((prev) => [...skippedLogs.reverse(), ...prev]);
+    }
+
+    setMinute(targetMin);
+    setActiveQuestion(nextQ);
+  };
+
   const handleSimulateRest = () => {
     if (isEnded) return;
     onPlaySound('click');
@@ -1511,7 +1664,7 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     onPlaySound('click');
     setSubbedOut(true);
     setActiveQuestion(null);
-    setSpeedMs(45);
+    setSpeedMs(180);
     setDecisionConsequence({
       text: `Você pediu substituição aos ${minute}’ e saiu para poupar sua forma física! Acompanhe o fim do jogo do banco.`,
       isError: false,
@@ -1713,6 +1866,8 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
             momentum={momentum}
             playZone={currentZone}
             hasActivePlay={Boolean(activeQuestion)}
+            matchSeed={matchSeed}
+            transitionMs={Math.max(260, Math.round(speedMs * 0.94))}
           />
         </div>
 
@@ -1843,30 +1998,43 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
                 </p>
               </div>
 
-              <div className="flex items-center justify-center gap-2">
+              <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSpeedMs(125)}
-                  className="px-3 py-1 rounded-lg text-[11px] font-heading font-bold border transition-all"
+                  onClick={() => setSpeedMs(650)}
+                  className="px-3 py-1.5 rounded-lg text-[11px] font-heading font-bold border transition-all"
                   style={{
-                    backgroundColor: speedMs === 125 ? '#B7FF00' : '#1A1A1A',
-                    borderColor: speedMs === 125 ? '#B7FF00' : '#1B5E20',
-                    color: speedMs === 125 ? '#1A1A1A' : '#FFFFFF',
+                    backgroundColor: speedMs === 650 ? '#B7FF00' : '#1A1A1A',
+                    borderColor: speedMs === 650 ? '#B7FF00' : '#1B5E20',
+                    color: speedMs === 650 ? '#1A1A1A' : '#FFFFFF',
                   }}
                 >
                   1x Normal
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSpeedMs(40)}
-                  className="px-3 py-1 rounded-lg text-[11px] font-heading font-bold border transition-all"
+                  onClick={() => setSpeedMs(280)}
+                  className="px-3 py-1.5 rounded-lg text-[11px] font-heading font-bold border transition-all"
                   style={{
-                    backgroundColor: speedMs === 40 ? '#B7FF00' : '#1A1A1A',
-                    borderColor: speedMs === 40 ? '#B7FF00' : '#1B5E20',
-                    color: speedMs === 40 ? '#1A1A1A' : '#FFFFFF',
+                    backgroundColor: speedMs === 280 ? '#B7FF00' : '#1A1A1A',
+                    borderColor: speedMs === 280 ? '#B7FF00' : '#1B5E20',
+                    color: speedMs === 280 ? '#1A1A1A' : '#FFFFFF',
                   }}
                 >
-                  3x Rápido
+                  2x Rápido
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSkipNarration}
+                  className="px-3.5 py-1.5 rounded-lg text-[11px] font-heading font-extrabold border flex items-center gap-1.5 transition-all hover:brightness-110 active:scale-[0.98]"
+                  style={{
+                    backgroundColor: '#FFEA00',
+                    borderColor: '#FFEA00',
+                    color: '#1A1A1A',
+                  }}
+                >
+                  <SkipForward size={13} />
+                  <span>Pular narração</span>
                 </button>
               </div>
 

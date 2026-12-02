@@ -21,6 +21,15 @@ interface InteractiveMatchPitchProps {
   momentum: number; // -100 (home dominating) .. +100 (away dominating)
   playZone: PitchPlayZone;
   hasActivePlay: boolean;
+  matchSeed?: number;
+  transitionMs?: number;
+}
+
+function seededRand(seed: number): number {
+  let t = (seed + 0x6d2b79f5) | 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
 interface PlayerDot {
@@ -101,6 +110,8 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
   momentum,
   playZone,
   hasActivePlay,
+  matchSeed = 1337,
+  transitionMs = 760,
 }) => {
   const homeColor = homeClub.primary_color || '#D92B2B';
   const rawAwayColor = awayClub.primary_color || '#2563EB';
@@ -111,117 +122,214 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
   const userIndex = getUserSlotIndex(userPosition);
   const dir = userIsHome ? 1 : -1; // Home ataca p/ direita (+1), Away p/ esquerda (-1)
 
+  const animDuration = hasActivePlay ? 580 : Math.max(260, transitionMs);
+  const ballDuration = hasActivePlay ? 480 : Math.max(220, Math.round(transitionMs * 0.88));
+
   const { homeDots, awayDots, ballPos, targetPos, spotlightPos } = useMemo(() => {
-    // Shift tático sutil baseado no momentum (-100..+100) + oscilação pelo minuto
-    const momShift = (momentum / 100) * 65;
-    const wave = Math.sin(minute * 0.45) * 16;
-
-    // Determina posição da bola e foco do lance
-    let bx = 400 + momShift + wave;
-    let by = 220 + Math.cos(minute * 0.6) * 70;
-    let tx = bx + dir * 95;
-    let ty = 220;
-
-    if (playZone === 'kickoff') {
-      bx = 400;
-      by = 220;
-      tx = 400 + dir * 70;
-      ty = 220;
-    } else if (playZone === 'wing_attack') {
-      bx = userIsHome ? 595 : 205;
-      by = 340;
-      tx = userIsHome ? 730 : 70;
-      ty = 225;
-    } else if (playZone === 'wing_defend') {
-      bx = userIsHome ? 225 : 575;
-      by = 342;
-      tx = userIsHome ? 75 : 725;
-      ty = 220;
-    } else if (playZone === 'box_attack') {
-      bx = userIsHome ? 655 : 145;
-      by = 205;
-      tx = userIsHome ? 775 : 25;
-      ty = 220;
-    } else if (playZone === 'box_defend') {
-      bx = userIsHome ? 140 : 660;
-      by = 215;
-      tx = userIsHome ? 25 : 775;
-      ty = 220;
-    } else if (playZone === 'counter_attack') {
-      bx = userIsHome ? 530 : 270;
-      by = 175;
-      tx = userIsHome ? 745 : 55;
-      ty = 215;
-    } else if (playZone === 'penalty_box') {
-      bx = userIsHome ? 690 : 110;
-      by = 220;
-      tx = userIsHome ? 780 : 20;
-      ty = 220;
-    } else if (playZone === 'midfield_build') {
-      bx = 400 + dir * 45;
-      by = 205;
-      tx = 400 + dir * 185;
-      ty = 155;
-    }
-
     const clamp = (v: number, min: number, max: number) =>
       Math.max(min, Math.min(max, v));
 
-    const hDots: PlayerDot[] = HOME_BASE_FORMATION.map((p, idx) => {
-      const isGk = idx === 0;
-      const isUser = userIsHome && idx === userIndex;
-      if (isUser && hasActivePlay) {
+    // Cada jogo recebe uma personalidade tática e ritmo de movimentação próprios via matchSeed
+    const phase = Math.floor(minute / 2);
+    const homeStyleShift = (seededRand(matchSeed * 13 + 1) - 0.5) * 32;
+    const awayStyleShift = (seededRand(matchSeed * 17 + 2) - 0.5) * 32;
+
+    // Decide qual time está com a posse nesta sequência de passes
+    const homePossBias = 0.5 - (momentum / 100) * 0.28;
+    const possRoll = seededRand(matchSeed * 31 + Math.floor(phase / 2) * 53);
+    const homeHasBall = possRoll < homePossBias;
+    const possDir = homeHasBall ? 1 : -1;
+
+    // Deslocamento coletivo suave da equipe conforme o bloco e a posse
+    const momShift = (-momentum / 100) * 52;
+    const possShift = homeHasBall ? 34 : -34;
+    const flowWaveX =
+      (seededRand(matchSeed * 19 + phase * 29) - 0.5) * 76 +
+      momShift +
+      possShift * 0.45;
+    const flowWaveY = (seededRand(matchSeed * 23 + phase * 41) - 0.5) * 90;
+
+    // Monta posições base das duas equipes com deslocamento orgânico em bloco
+    const buildTeamDots = (
+      base: Array<{ num: number; x: number; y: number }>,
+      isHomeTeam: boolean
+    ): PlayerDot[] => {
+      const styleShift = isHomeTeam ? homeStyleShift : awayStyleShift;
+      const teamSeedOffset = isHomeTeam ? 101 : 503;
+
+      return base.map((p, idx) => {
+        const isGk = idx === 0;
+        const isUser = (isHomeTeam && userIsHome) || (!isHomeTeam && !userIsHome)
+          ? idx === userIndex
+          : false;
+
+        if (isGk) {
+          const gkY = clamp(220 + flowWaveY * 0.26, 178, 262);
+          const gkX = isHomeTeam
+            ? clamp(p.x + (homeHasBall ? 10 : -6), 44, 82)
+            : clamp(p.x + (!homeHasBall ? -10 : 6), 718, 756);
+          return {
+            id: `${isHomeTeam ? 'h' : 'a'}-${idx}`,
+            num: isUser ? userAppearance.shirtNumber || p.num : p.num,
+            x: gkX,
+            y: gkY,
+            isUser,
+          };
+        }
+
+        // Variação de formação específica desta partida (fixa por jogo, muda de um jogo p/ outro)
+        const matchOffsetX =
+          (seededRand(matchSeed * 7 + teamSeedOffset + idx * 11) - 0.5) * 34;
+        const matchOffsetY =
+          (seededRand(matchSeed * 11 + teamSeedOffset + idx * 17) - 0.5) * 30;
+
+        // Corrida orgânica por fase (mais suave e sem tremedeira)
+        const runX =
+          (seededRand(matchSeed * 37 + teamSeedOffset + phase * 13 + idx * 23) -
+            0.5) *
+          42;
+        const runY =
+          (seededRand(matchSeed * 43 + teamSeedOffset + phase * 19 + idx * 29) -
+            0.5) *
+          36;
+
+        // Compactação realista: defensores avançam menos que atacantes
+        const lineFactor = idx <= 4 ? 0.55 : idx <= 7 ? 0.8 : 0.95;
+
         return {
-          id: `h-${idx}`,
-          num: userAppearance.shirtNumber || p.num,
-          x: clamp(bx - dir * 18, 36, 764),
-          y: clamp(by + 10, 32, 408),
-          isUser: true,
+          id: `${isHomeTeam ? 'h' : 'a'}-${idx}`,
+          num: isUser ? userAppearance.shirtNumber || p.num : p.num,
+          x: clamp(
+            p.x + styleShift * 0.5 + matchOffsetX + flowWaveX * lineFactor + runX,
+            78,
+            722
+          ),
+          y: clamp(
+            p.y + matchOffsetY + flowWaveY * 0.42 + runY,
+            34,
+            406
+          ),
+          isUser,
+        };
+      });
+    };
+
+    const hDots = buildTeamDots(HOME_BASE_FORMATION, true);
+    const aDots = buildTeamDots(AWAY_BASE_FORMATION, false);
+
+    // Escolhe o portador da bola no time com posse durante o jogo corrido
+    let bx = 400;
+    let by = 220;
+    let tx = 400 + dir * 90;
+    let ty = 220;
+
+    if (!hasActivePlay) {
+      if (playZone === 'kickoff' || minute <= 2) {
+        bx = 400;
+        by = 220;
+      } else {
+        const carrierPool = homeHasBall ? hDots : aDots;
+        // Privilegia jogadores de linha (1..10), alternando passes conforme a fase
+        const carrierIdx =
+          1 +
+          Math.floor(
+            seededRand(matchSeed * 59 + phase * 47 + minute * 3) * 10
+          );
+        const carrier = carrierPool[carrierIdx] || carrierPool[7];
+        const passOffsetY =
+          (seededRand(matchSeed * 71 + phase * 17) - 0.5) * 10;
+        bx = clamp(carrier.x + possDir * 13, 46, 754);
+        by = clamp(carrier.y + passOffsetY, 32, 408);
+
+        // Um marcador adversário acompanha a bola de forma suave sem colar em cima
+        const defPool = homeHasBall ? aDots : hDots;
+        let closestIdx = 1;
+        let bestDist = Infinity;
+        for (let i = 1; i < defPool.length; i++) {
+          const d = Math.hypot(defPool[i].x - bx, defPool[i].y - by);
+          if (d < bestDist) {
+            bestDist = d;
+            closestIdx = i;
+          }
+        }
+        if (defPool[closestIdx]) {
+          defPool[closestIdx] = {
+            ...defPool[closestIdx],
+            x: clamp(
+              defPool[closestIdx].x * 0.65 + (bx + possDir * 28) * 0.35,
+              54,
+              746
+            ),
+            y: clamp(defPool[closestIdx].y * 0.65 + by * 0.35, 34, 406),
+          };
+        }
+      }
+    } else {
+      // Lance interativo: varia levemente o flanco/altura por matchSeed + minuto para cada jogo parecer único
+      const flankSign =
+        seededRand(matchSeed * 83 + minute * 19) > 0.5 ? 1 : -1;
+      const playJitterX = (seededRand(matchSeed * 89 + minute * 23) - 0.5) * 26;
+      const playJitterY = (seededRand(matchSeed * 97 + minute * 29) - 0.5) * 36;
+
+      if (playZone === 'wing_attack') {
+        bx = (userIsHome ? 590 : 210) + playJitterX;
+        by = flankSign > 0 ? 336 + playJitterY * 0.5 : 104 + playJitterY * 0.5;
+        tx = userIsHome ? 730 : 70;
+        ty = 220 + playJitterY * 0.6;
+      } else if (playZone === 'wing_defend') {
+        bx = (userIsHome ? 225 : 575) + playJitterX;
+        by = flankSign > 0 ? 338 + playJitterY * 0.5 : 102 + playJitterY * 0.5;
+        tx = userIsHome ? 78 : 722;
+        ty = 220 + playJitterY * 0.5;
+      } else if (playZone === 'box_attack') {
+        bx = (userIsHome ? 648 : 152) + playJitterX * 0.7;
+        by = 220 + playJitterY * 1.1;
+        tx = userIsHome ? 776 : 24;
+        ty = 220 + flankSign * 14;
+      } else if (playZone === 'box_defend') {
+        bx = (userIsHome ? 148 : 652) + playJitterX * 0.7;
+        by = 220 + playJitterY * 1.1;
+        tx = userIsHome ? 24 : 776;
+        ty = 220 + flankSign * 14;
+      } else if (playZone === 'counter_attack') {
+        bx = (userIsHome ? 525 : 275) + playJitterX;
+        by = 220 + flankSign * 55 + playJitterY * 0.6;
+        tx = userIsHome ? 742 : 58;
+        ty = 218 + playJitterY * 0.4;
+      } else if (playZone === 'penalty_box') {
+        bx = (userIsHome ? 686 : 114) + playJitterX * 0.4;
+        by = 220 + playJitterY * 0.6;
+        tx = userIsHome ? 780 : 20;
+        ty = 220 + flankSign * 18;
+      } else {
+        // midfield_build
+        bx = 400 + dir * 48 + playJitterX;
+        by = 220 + playJitterY * 1.2;
+        tx = 400 + dir * 185;
+        ty = 220 + flankSign * 55;
+      }
+
+      bx = clamp(bx, 48, 752);
+      by = clamp(by, 38, 402);
+
+      // Posiciona o jogador do usuário no centro da ação do lance
+      const myArr = userIsHome ? hDots : aDots;
+      if (myArr[userIndex]) {
+        myArr[userIndex] = {
+          ...myArr[userIndex],
+          x: clamp(bx - dir * 18, 38, 762),
+          y: clamp(by + 8, 34, 406),
         };
       }
-      const jitterX = isGk ? 0 : Math.sin(minute * 0.5 + idx * 1.7) * 18;
-      const jitterY = isGk ? 0 : Math.cos(minute * 0.4 + idx * 2.1) * 18;
-      return {
-        id: `h-${idx}`,
-        num: isUser ? userAppearance.shirtNumber || p.num : p.num,
-        x: clamp(p.x + (isGk ? 0 : momShift * 0.75 + jitterX), 42, 748),
-        y: clamp(p.y + jitterY, 32, 408),
-        isUser,
-      };
-    });
 
-    const aDots: PlayerDot[] = AWAY_BASE_FORMATION.map((p, idx) => {
-      const isGk = idx === 0;
-      const isUser = !userIsHome && idx === userIndex;
-      if (isUser && hasActivePlay) {
-        return {
-          id: `a-${idx}`,
-          num: userAppearance.shirtNumber || p.num,
-          x: clamp(bx - dir * 18, 36, 764),
-          y: clamp(by + 10, 32, 408),
-          isUser: true,
-        };
-      }
-      const jitterX = isGk ? 0 : Math.cos(minute * 0.55 + idx * 1.4) * 18;
-      const jitterY = isGk ? 0 : Math.sin(minute * 0.45 + idx * 1.9) * 18;
-      return {
-        id: `a-${idx}`,
-        num: isUser ? userAppearance.shirtNumber || p.num : p.num,
-        x: clamp(p.x + (isGk ? 0 : momShift * 0.75 + jitterX), 52, 758),
-        y: clamp(p.y + jitterY, 32, 408),
-        isUser,
-      };
-    });
-
-    // Durante um lance ativo, coloca um marcador adversário perto da bola para dar sensação de duelo 1v1!
-    if (hasActivePlay) {
+      // Coloca um marcador adversário próximo para dar sensação de duelo 1v1
       const oppArr = userIsHome ? aDots : hDots;
       const duelIdx = oppArr.length - 2;
       if (oppArr[duelIdx]) {
         oppArr[duelIdx] = {
           ...oppArr[duelIdx],
-          x: clamp(bx + dir * 20, 42, 758),
-          y: clamp(by - 6, 32, 408),
+          x: clamp(bx + dir * 22, 42, 758),
+          y: clamp(by - 8, 34, 406),
         };
       }
     }
@@ -246,6 +354,7 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
     userIndex,
     userAppearance.shirtNumber,
     dir,
+    matchSeed,
   ]);
 
   return (
@@ -338,13 +447,19 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
         )}
 
         {/* Spotlight no usuário */}
-        <circle
-          cx={spotlightPos.x}
-          cy={spotlightPos.y}
-          r={hasActivePlay ? 46 : 30}
-          fill="url(#userSpotlight)"
-          style={{ transition: 'all 0.55s cubic-bezier(0.22, 1, 0.36, 1)' }}
-        />
+        <g
+          style={{
+            transform: `translate(${spotlightPos.x}px, ${spotlightPos.y}px)`,
+            transition: `transform ${animDuration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`,
+          }}
+        >
+          <circle
+            cx={0}
+            cy={0}
+            r={hasActivePlay ? 46 : 30}
+            fill="url(#userSpotlight)"
+          />
+        </g>
 
         {/* Jogadores Mandante */}
         {homeDots.map((p) => (
@@ -352,7 +467,7 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
             key={p.id}
             style={{
               transform: `translate(${p.x}px, ${p.y}px)`,
-              transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+              transition: `transform ${animDuration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`,
             }}
           >
             {p.isUser ? (
@@ -418,7 +533,7 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
             key={p.id}
             style={{
               transform: `translate(${p.x}px, ${p.y}px)`,
-              transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+              transition: `transform ${animDuration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`,
             }}
           >
             {p.isUser ? (
@@ -481,7 +596,7 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
         <g
           style={{
             transform: `translate(${ballPos.x}px, ${ballPos.y}px)`,
-            transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+            transition: `transform ${ballDuration}ms cubic-bezier(0.22, 1, 0.36, 1)`,
           }}
         >
           <circle

@@ -73,10 +73,30 @@ const COLOR_SEARCH_MAP: Array<{ name: string; hex: string }> = [
   { name: 'Creme', hex: '#FEF3C7' },
 ];
 
+const DISPUTED_SHIRT_NUMBERS = [1, 7, 8, 9, 10, 11];
+
+function drawSingleRookieShirtNumber(exclude?: number): number {
+  let num = 19;
+  for (let i = 0; i < 100; i++) {
+    const candidate = 2 + Math.floor(Math.random() * 98); // 2..99
+    if (
+      !DISPUTED_SHIRT_NUMBERS.includes(candidate) &&
+      candidate !== exclude
+    ) {
+      num = candidate;
+      break;
+    }
+  }
+  return num;
+}
+
 function drawRandomShirtNumbers(count = 8): number[] {
   const pool = new Set<number>();
   while (pool.size < count) {
-    pool.add(1 + Math.floor(Math.random() * 99));
+    const candidate = 2 + Math.floor(Math.random() * 98);
+    if (!DISPUTED_SHIRT_NUMBERS.includes(candidate)) {
+      pool.add(candidate);
+    }
   }
   return Array.from(pool).sort((a, b) => a - b);
 }
@@ -249,6 +269,7 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
   const [shirtNumberPool, setShirtNumberPool] = useState<number[]>(() =>
     drawRandomShirtNumbers(8)
   );
+  const [shirtWarning, setShirtWarning] = useState<string | null>(null);
 
   const [appearance, setAppearance] = useState<Appearance3D>(() => ({
     gender: 'male',
@@ -307,6 +328,7 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
     setShirtNumberPool(nextPool);
     const picked = nextPool[Math.floor(Math.random() * nextPool.length)];
     setAppearance((p) => ({ ...p, shirtNumber: picked }));
+    setShirtWarning(null);
   };
 
   const activeClub =
@@ -324,6 +346,21 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
     e.preventDefault();
     if (!firstName.trim() || !lastName.trim() || !activeClub) return;
 
+    if (DISPUTED_SHIRT_NUMBERS.includes(appearance.shirtNumber)) {
+      const requestedNum = appearance.shirtNumber;
+      const rolledNum = drawSingleRookieShirtNumber(requestedNum);
+      setShirtNumberPool((prev) => {
+        if (prev.includes(rolledNum)) return prev;
+        return [rolledNum, ...prev.slice(0, 7)].sort((a, b) => a - b);
+      });
+      setAppearance((p) => ({ ...p, shirtNumber: rolledNum }));
+      setShirtWarning(
+        `A camisa #${requestedNum} é um dos números mais disputados do elenco! Para conquistar a #${requestedNum}, você precisa evoluir seu jogador (Overall e moral com o treinador) durante a carreira. Sorteamos a camisa #${rolledNum} para sua estreia — clique novamente em "Assinar com ${activeClub.name}" para confirmar!`
+      );
+      return;
+    }
+
+    setShirtWarning(null);
     onConfirmCreate({
       slotNumber,
       firstName: firstName.trim(),
@@ -991,6 +1028,7 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                         Math.min(99, Number(e.target.value) || 1)
                       );
                       setAppearance((p) => ({ ...p, shirtNumber: val }));
+                      setShirtWarning(null);
                     }}
                     className="w-16 px-2.5 py-1 rounded-lg bg-[#111111] border border-[#1B5E20] text-center font-heading font-extrabold text-xs text-[#FFEA00]"
                     title="Digite qualquer número de 1 a 99"
@@ -1010,9 +1048,10 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                   <button
                     key={num}
                     type="button"
-                    onClick={() =>
-                      setAppearance((p) => ({ ...p, shirtNumber: num }))
-                    }
+                    onClick={() => {
+                      setAppearance((p) => ({ ...p, shirtNumber: num }));
+                      setShirtWarning(null);
+                    }}
                     className={`px-3 py-1.5 rounded-lg font-heading font-extrabold text-xs border transition-all ${
                       appearance.shirtNumber === num
                         ? 'bg-[#FFEA00] text-[#1A1A1A] border-[#FFEA00]'
@@ -1023,6 +1062,19 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
                   </button>
                 ))}
               </div>
+
+              {shirtWarning && (
+                <div
+                  className="p-3 rounded-xl border text-xs font-heading font-bold leading-relaxed"
+                  style={{
+                    backgroundColor: '#161616',
+                    borderColor: '#FFEA00',
+                    color: '#FFEA00',
+                  }}
+                >
+                  {shirtWarning}
+                </div>
+              )}
             </div>
           </div>
 
@@ -1127,11 +1179,24 @@ export const CreatePlayerPage: React.FC<CreatePlayerPageProps> = ({
               </div>
             </div>
 
+            {shirtWarning && (
+              <div
+                className="p-3.5 rounded-xl border-2 text-xs sm:text-sm font-heading font-bold leading-relaxed"
+                style={{
+                  backgroundColor: '#161616',
+                  borderColor: '#FFEA00',
+                  color: '#FFEA00',
+                }}
+              >
+                ⚠️ {shirtWarning}
+              </div>
+            )}
+
             <button
               type="submit"
               className="w-full py-3.5 rounded-2xl bg-[#1B5E20] hover:bg-[#1B5E20] text-white font-heading font-extrabold text-base shadow-blue-glow transition-all"
             >
-              Assinar com {activeClub.name}
+              Assinar com {activeClub.name} (Camisa #{appearance.shirtNumber})
             </button>
           </div>
         </div>
