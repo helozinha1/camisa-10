@@ -130,7 +130,7 @@ const StylizedBlockyFootballer: React.FC<{
   useFrame((state) => {
     if (!groupRef.current) return;
     const t = state.clock.getElapsedTime();
-    groupRef.current.position.y = -1.1 + Math.sin(t * 2.0) * 0.025;
+    groupRef.current.position.y = -1.25 + Math.sin(t * 2.0) * 0.025;
     groupRef.current.rotation.y = Math.sin(t * 0.5) * 0.18;
   });
 
@@ -177,7 +177,7 @@ const StylizedBlockyFootballer: React.FC<{
   const kneeY = 0.2 + sockH + kneeH / 2;
 
   return (
-    <group ref={groupRef} position={[0, -1.1, 0]}>
+    <group ref={groupRef} position={[0, -1.25, 0]}>
       {/* Base de Gramado discreta (omitida no modo minimal do modal de slot) */}
       {!minimal && (
         <mesh position={[0, 0.03, 0]} receiveShadow>
@@ -378,8 +378,8 @@ const StylizedBlockyFootballer: React.FC<{
             />
           </mesh>
 
-          {/* Rosto mapeado na frente */}
-          <mesh position={[0, 0, 0.004]} rotation={[0, -Math.PI / 2, 0]}>
+          {/* Rosto mapeado exatamente para frente (+Z) */}
+          <mesh position={[0, 0, 0.004]} rotation={[0, 0, 0]}>
             <cylinderGeometry
               args={[0.279, 0.279, 0.4, 32, 1, true, -Math.PI / 2.6, Math.PI / 1.3]}
             />
@@ -625,7 +625,7 @@ export const PlayerAvatar3D: React.FC<PlayerAvatar3DProps> = ({
       <AvatarErrorBoundary fallback={fallback2D}>
         <Canvas
           shadows
-          camera={{ position: [0, 0.35, minimal ? 3.55 : 3.7], fov: 40 }}
+          camera={{ position: [0, 0.2, minimal ? 4.55 : 4.85], fov: 40 }}
           gl={{ antialias: true, alpha: true }}
         >
           <ambientLight intensity={0.95} />
@@ -647,13 +647,14 @@ export const PlayerAvatar3D: React.FC<PlayerAvatar3DProps> = ({
             minimal={minimal}
           />
           <ContactShadows
-            position={[0, -1.08, 0]}
+            position={[0, -1.23, 0]}
             opacity={0.4}
             scale={3.2}
             blur={1.8}
             far={2}
           />
           <OrbitControls
+            target={[0, 0.05, 0]}
             enableZoom={false}
             enablePan={false}
             minPolarAngle={Math.PI / 2.6}
