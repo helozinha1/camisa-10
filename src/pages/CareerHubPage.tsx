@@ -8,6 +8,7 @@ import {
 } from '../components/modals/PressInterviewModal';
 import { RandomEventModal } from '../components/modals/RandomEventModal';
 import { SurpriseOfferModal } from '../components/modals/SurpriseOfferModal';
+import { TrophyNotificationModal } from '../components/modals/TrophyNotificationModal';
 import { PenaltyMinigameModal } from '../components/penalty/PenaltyMinigameModal';
 import { SquadView } from '../components/squad/SquadView';
 import { MatchCalendarHub } from '../components/calendar/MatchCalendarHub';
@@ -64,6 +65,7 @@ import {
   IconName,
   PlayerAttributes,
   TransferOffer,
+  TrophyNotification,
 } from '../types/game';
 import { AssetsStoreTab } from './AssetsStoreTab';
 import { ContractsAndSponsorsTab } from './ContractsAndSponsorsTab';
@@ -121,6 +123,10 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
     useState<SponsorCatalogItem | null>(null);
   const [surpriseTransfer, setSurpriseTransfer] =
     useState<TransferOffer | null>(null);
+  const [trophyNotifQueue, setTrophyNotifQueue] = useState<
+    TrophyNotification[]
+  >([]);
+  const [trophyNotifIndex, setTrophyNotifIndex] = useState(0);
   const [actionBanner, setActionBanner] = useState<{
     text: string;
     isPositive: boolean;
@@ -225,6 +231,11 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
       reasonOverride
     );
     onUpdateSlot(res.updatedSlot);
+    if (res.trophyNotifications && res.trophyNotifications.length > 0) {
+      playSound('goal');
+      setTrophyNotifQueue(res.trophyNotifications);
+      setTrophyNotifIndex(0);
+    }
     if (res.reason === 'injured') {
       setActionBanner({
         text: `DEPARTAMENTO MÉDICO na Rodada ${targetFixture.round}! Você não jogou devido à lesão. Placar: ${res.scoreText} • ${
@@ -456,6 +467,12 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
       summary
     );
     onUpdateSlot(res.updatedSlot);
+
+    if (res.trophyNotifications && res.trophyNotifications.length > 0) {
+      playSound('goal');
+      setTrophyNotifQueue(res.trophyNotifications);
+      setTrophyNotifIndex(0);
+    }
 
     if (summary.didNotPlay) {
       setActionBanner({
@@ -1411,6 +1428,27 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
         composureAttr={slot.attributes.felicidade}
         onPlaySound={playSound}
         onComplete={handlePenaltyComplete}
+      />
+
+      <TrophyNotificationModal
+        notification={trophyNotifQueue[trophyNotifIndex] || null}
+        queueIndex={trophyNotifIndex}
+        queueTotal={trophyNotifQueue.length}
+        onNext={() => {
+          playSound('click');
+          if (trophyNotifIndex + 1 < trophyNotifQueue.length) {
+            setTrophyNotifIndex((i) => i + 1);
+          } else {
+            setTrophyNotifQueue([]);
+            setTrophyNotifIndex(0);
+          }
+        }}
+        onOpenTrophiesTab={() => {
+          playSound('click');
+          setTrophyNotifQueue([]);
+          setTrophyNotifIndex(0);
+          setActiveTab('trophies');
+        }}
       />
 
       <PressInterviewModal

@@ -176,6 +176,24 @@ export interface TrophyRecord {
   summary: string;
 }
 
+export interface TrophyNotification {
+  id: string;
+  kind: 'ballon_dor_win' | 'ballon_dor_result' | 'league_title' | 'cup_title';
+  year: number;
+  title: string;
+  subtitle: string;
+  clubId: string;
+  clubName: string;
+  statsLine: string;
+  rewardsLine?: string;
+  podium?: {
+    first: string;
+    second: string;
+    third: string;
+    userRank: number;
+  };
+}
+
 export interface CareerTotals {
   matches: number;
   goals: number;

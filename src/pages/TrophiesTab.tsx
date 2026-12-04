@@ -11,18 +11,22 @@ interface TrophiesTabProps {
 export const TrophiesTab: React.FC<TrophiesTabProps> = ({ slot }) => {
   const club = CLUBS.find((c) => c.id === slot.club_id) || CLUBS[0];
 
-  // Constrói lista completa unindo trophy_cabinet + histórico de temporadas/Bola de Ouro
+  // Constrói lista completa unindo trophy_cabinet + histórico de temporadas/Bola de Ouro (sem duplicar Bola de Ouro!)
   const cabinet: TrophyRecord[] = [...(slot.trophy_cabinet || [])];
   for (const h of slot.history || []) {
     for (const title of h.trophies || []) {
+      const isBallonDor = title.toLowerCase().includes('bola de ouro');
       const exists = cabinet.some(
-        (t) => t.title === title && t.year === h.season_year
+        (t) =>
+          t.year === h.season_year &&
+          (t.title === title ||
+            (isBallonDor && t.title.toLowerCase().includes('bola de ouro')))
       );
       if (!exists) {
         cabinet.push({
           id: `hist-${h.season_year}-${title}`,
-          title,
-          competition_type: title.includes('Bola de Ouro')
+          title: isBallonDor ? 'Bola de Ouro FIFA' : title,
+          competition_type: isBallonDor
             ? 'individual'
             : title.includes('Libertadores') ||
               title.includes('Sul-Americana') ||

@@ -38,6 +38,7 @@ import {
   SocialComment,
   SocialPost,
   TransferOffer,
+  TrophyNotification,
   TrophyRecord,
 } from '../types/game';
 
@@ -974,6 +975,7 @@ export function processCompletedLiveMatch(
   triggeredEvents: GameEventTemplate[];
   surpriseSponsor: SponsorCatalogItem | null;
   surpriseTransfer: TransferOffer | null;
+  trophyNotifications: TrophyNotification[];
 } {
   const next = structuredClone(slot) as CareerSlot;
   const club = CLUBS.find((c) => c.id === next.club_id) || CLUBS[0];
@@ -1328,6 +1330,7 @@ export function processCompletedLiveMatch(
 
   const nextFixture = getNextCalendarFixture(next);
   let triggeredEvents: GameEventTemplate[] = [];
+  const trophyNotifications: TrophyNotification[] = [];
 
   // Evolução da competição continental/copa até a FINAL
   const fixtureComp = fixture.competition || '';
@@ -1378,6 +1381,17 @@ export function processCompletedLiveMatch(
           badgeText: 'TÍTULO INÉDITO',
           impactText: `+R$ ${cupPrize.toLocaleString('pt-BR')} • +5 Evolução`,
           isPositive: true,
+        });
+        trophyNotifications.push({
+          id: `notif-cup-${next.current_year}-${Date.now()}`,
+          kind: 'cup_title',
+          year: next.current_year,
+          title: activeContName,
+          subtitle: `Você levantou a taça na Grande Final (${scoreText}) pelo ${club.name}!`,
+          clubId: club.id,
+          clubName: club.name,
+          statsLine: `Final: ${scoreText} • Sua atuação: ${matchResult.userGoals}G / ${matchResult.userAssists}A`,
+          rewardsLine: `+R$ ${cupPrize.toLocaleString('pt-BR')} • +5 Pontos de Evolução`,
         });
       } else {
         next.continental_stage = 'Eliminado';
@@ -1432,7 +1446,8 @@ export function processCompletedLiveMatch(
     }
   } else {
     processMonthlyEconomy(next);
-    processEndOfSeason(next, club);
+    const seasonNotifs = processEndOfSeason(next, club);
+    trophyNotifications.push(...seasonNotifs);
   }
 
   // Propostas Surpresa que vêm DO NADA de acordo com o Nível de Jogo!
@@ -1523,6 +1538,7 @@ export function processCompletedLiveMatch(
     triggeredEvents,
     surpriseSponsor,
     surpriseTransfer,
+    trophyNotifications,
   };
 }
 
@@ -1619,11 +1635,15 @@ function processMonthlyEconomy(next: CareerSlot) {
   ];
 }
 
-function processEndOfSeason(next: CareerSlot, club: (typeof CLUBS)[number]) {
+function processEndOfSeason(
+  next: CareerSlot,
+  club: (typeof CLUBS)[number]
+): TrophyNotification[] {
   const finishedYear = next.current_year;
   const finalPos =
     next.league_table.findIndex((r) => r.club_id === club.id) + 1 || 1;
   const trophiesWon: string[] = [];
+  const notifications: TrophyNotification[] = [];
 
   if (finalPos === 1) {
     trophiesWon.push(club.league);
@@ -1657,6 +1677,17 @@ function processEndOfSeason(next: CareerSlot, club: (typeof CLUBS)[number]) {
       badgeText: 'CAMPEÃO',
       impactText: `+R$ ${titlePrize.toLocaleString('pt-BR')} • +5 Evolução`,
       isPositive: true,
+    });
+    notifications.push({
+      id: `notif-league-${finishedYear}-${Date.now()}`,
+      kind: 'league_title',
+      year: finishedYear,
+      title: club.league,
+      subtitle: `Campeão nacional pelo ${club.name} em ${finishedYear}!`,
+      clubId: club.id,
+      clubName: club.name,
+      statsLine: `${next.season_stats.matches} jogos • ${next.season_stats.goals} gols • ${next.season_stats.assists} assistências`,
+      rewardsLine: `+R$ ${titlePrize.toLocaleString('pt-BR')} • +5 Pontos de Evolução`,
     });
   }
 
@@ -1710,16 +1741,50 @@ function processEndOfSeason(next: CareerSlot, club: (typeof CLUBS)[number]) {
     next.balance += 250000;
     next.skill_points = (next.skill_points || 0) + 8;
     next.followers += 45000;
-    trophiesWon.push(`Bola de Ouro ${finishedYear}`);
+    trophiesWon.push('Bola de Ouro FIFA');
     if (!next.trophy_cabinet) next.trophy_cabinet = [];
     next.trophy_cabinet.unshift({
       id: `trophy-bd-${finishedYear}-${Date.now()}`,
-      title: `Bola de Ouro FIFA`,
+      title: 'Bola de Ouro FIFA',
       competition_type: 'individual',
       year: finishedYear,
       club_id: club.id,
       club_name: club.name,
       summary: `${next.overall} OVR • ${next.season_stats.goals}G / ${next.season_stats.assists}A`,
+    });
+    notifications.unshift({
+      id: `notif-bd-win-${finishedYear}-${Date.now()}`,
+      kind: 'ballon_dor_win',
+      year: finishedYear,
+      title: 'Bola de Ouro FIFA',
+      subtitle: `Você foi eleito o Melhor Jogador do Mundo em ${finishedYear}!`,
+      clubId: club.id,
+      clubName: club.name,
+      statsLine: `${next.overall} OVR • ${next.season_stats.matches} jogos • ${next.season_stats.goals} gols • ${next.season_stats.assists} assistências`,
+      rewardsLine: '+R$ 250.000 • +8 Pontos de Evolução • +45.000 Seguidores',
+      podium: {
+        first: `${winner.name} (${winner.club})`,
+        second: `${ranked[1].name} (${ranked[1].club})`,
+        third: `${ranked[2].name} (${ranked[2].club})`,
+        userRank,
+      },
+    });
+  } else {
+    notifications.push({
+      id: `notif-bd-res-${finishedYear}-${Date.now()}`,
+      kind: 'ballon_dor_result',
+      year: finishedYear,
+      title: `Vencedor: ${winner.name}`,
+      subtitle: `Fim da temporada ${finishedYear}! Confira o pódio oficial da Bola de Ouro.`,
+      clubId: club.id,
+      clubName: club.name,
+      statsLine: `Sua temporada: ${next.overall} OVR • ${next.season_stats.matches} jogos • ${next.season_stats.goals}G / ${next.season_stats.assists}A`,
+      podium: {
+        first: `${winner.name} (${winner.club})`,
+        second: `${ranked[1].name} (${ranked[1].club})`,
+        third: `${ranked[2].name} (${ranked[2].club})`,
+        userRank,
+      },
     });
   }
 
@@ -1829,6 +1894,8 @@ function processEndOfSeason(next: CareerSlot, club: (typeof CLUBS)[number]) {
     club.league,
     nextContComp
   );
+
+  return notifications;
 }
 
 export function upgradePlayerSkill(
@@ -2493,6 +2560,7 @@ export function skipMatchToRestAndAvoidInjury(
   reason: 'rest' | 'injured' | 'suspended';
   stillInjured: boolean;
   stillSuspended: boolean;
+  trophyNotifications: TrophyNotification[];
 } {
   const next = structuredClone(slot) as CareerSlot;
   const club = CLUBS.find((c) => c.id === next.club_id) || CLUBS[0];
@@ -2740,6 +2808,7 @@ export function skipMatchToRestAndAvoidInjury(
   next.is_starter = squadCheck.userIsStarter;
 
   const nextFixture = getNextCalendarFixture(next);
+  const trophyNotifications: TrophyNotification[] = [];
   if (nextFixture) {
     const monthChanged = nextFixture.month !== next.current_month;
     next.current_month = nextFixture.month;
@@ -2749,7 +2818,8 @@ export function skipMatchToRestAndAvoidInjury(
     }
   } else {
     processMonthlyEconomy(next);
-    processEndOfSeason(next, club);
+    const seasonNotifs = processEndOfSeason(next, club);
+    trophyNotifications.push(...seasonNotifs);
   }
 
   return {
@@ -2758,6 +2828,7 @@ export function skipMatchToRestAndAvoidInjury(
     reason,
     stillInjured: next.injured_months > 0,
     stillSuspended: (next.suspended_matches || 0) > 0,
+    trophyNotifications,
   };
 }
 
