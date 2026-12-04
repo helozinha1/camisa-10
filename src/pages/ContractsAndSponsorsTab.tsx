@@ -3,16 +3,19 @@ import { ClubCrest } from '../components/ui/ClubCrest';
 import { GameIcon } from '../components/ui/GameIcon';
 import { CLUBS } from '../data/items/clubsData';
 import { SPONSORS_CATALOG } from '../data/items/sponsorsCatalog';
+import { MAX_PENDING_TRANSFERS } from '../hooks/useCareerEngine';
 import { CareerSlot, TransferOffer } from '../types/game';
 
 interface ContractsAndSponsorsTabProps {
   slot: CareerSlot;
   onAcceptTransfer: (offer: TransferOffer, payReleaseClause: boolean) => void;
+  onRejectTransfer: (offerId: string) => void;
 }
 
 export const ContractsAndSponsorsTab: React.FC<ContractsAndSponsorsTabProps> = ({
   slot,
   onAcceptTransfer,
+  onRejectTransfer,
 }) => {
   const currentClub = CLUBS.find((c) => c.id === slot.club_id) || CLUBS[0];
   const isTransferWindowOpen =
@@ -70,10 +73,10 @@ export const ContractsAndSponsorsTab: React.FC<ContractsAndSponsorsTabProps> = (
           <GameIcon name="icon-contract" size={32} />
           <div>
             <h3 className="font-heading font-extrabold text-lg text-[#FFFFFF]">
-              Propostas Oficiais de Clubes ({slot.pending_transfers.length})
+              Propostas Oficiais de Clubes ({slot.pending_transfers.length}/{MAX_PENDING_TRANSFERS})
             </h3>
             <p className="text-xs text-[#FFFFFF]">
-              Clubes só enviam propostas de acordo com suas atuações, gols e nota média nas partidas!
+              Clubes só enviam propostas de acordo com suas atuações, gols e nota média nas partidas! Guarde até {MAX_PENDING_TRANSFERS} times na mesa ou recuse (há chance rara do clube aumentar a oferta!).
             </p>
           </div>
         </div>
@@ -100,9 +103,16 @@ export const ContractsAndSponsorsTab: React.FC<ContractsAndSponsorsTabProps> = (
                       <span className="text-xs font-heading font-bold text-[#B7FF00] uppercase">
                         {offer.league} • {offer.role_promise}
                       </span>
-                      <h4 className="font-heading font-extrabold text-lg text-[#FFFFFF]">
-                        {offer.club_name}
-                      </h4>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="font-heading font-extrabold text-lg text-[#FFFFFF]">
+                          {offer.club_name}
+                        </h4>
+                        {offer.counter_offered && (
+                          <span className="px-2 py-0.5 rounded-full bg-[#B7FF00] text-[#1A1A1A] font-heading font-extrabold text-[10px] uppercase">
+                            Proposta Aumentada
+                          </span>
+                        )}
+                      </div>
                       <p className="text-xs text-[#FFFFFF]">
                         Salário:{' '}
                         <strong className="text-[#B7FF00]">
@@ -114,30 +124,40 @@ export const ContractsAndSponsorsTab: React.FC<ContractsAndSponsorsTabProps> = (
                     </div>
                   </div>
 
-                  {isTransferWindowOpen ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {isTransferWindowOpen ? (
+                      <button
+                        type="button"
+                        onClick={() => onAcceptTransfer(offer, false)}
+                        className="px-5 py-3 rounded-xl bg-[#B7FF00] hover:bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-xs"
+                      >
+                        Assinar na Janela (Sem Multa)
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={!canAffordClause}
+                        onClick={() => onAcceptTransfer(offer, true)}
+                        className={`px-5 py-3 rounded-xl font-heading font-extrabold text-xs ${
+                          canAffordClause
+                            ? 'bg-[#FFEA00] hover:bg-[#B7FF00] text-[#1A1A1A]'
+                            : 'bg-[#1A1A1A] border border-[#1B5E20] text-[#FFFFFF]/40 cursor-not-allowed'
+                        }`}
+                      >
+                        {canAffordClause
+                          ? `Pagar Multa (R$ ${releaseClause.toLocaleString('pt-BR')}) e Sair`
+                          : 'Aguarde Fim da Temporada (Dez/Jan)'}
+                      </button>
+                    )}
+
                     <button
                       type="button"
-                      onClick={() => onAcceptTransfer(offer, false)}
-                      className="px-5 py-3 rounded-xl bg-[#B7FF00] hover:bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-xs"
+                      onClick={() => onRejectTransfer(offer.id)}
+                      className="px-4 py-3 rounded-xl bg-[#261416] hover:bg-[#7F1D1D] border border-[#5C232A] text-[#FDA4AF] hover:text-[#FFFFFF] font-heading font-extrabold text-xs transition-all"
                     >
-                      Assinar na Janela (Sem Multa)
+                      {offer.counter_offered ? 'Recusar de Vez' : 'Recusar'}
                     </button>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={!canAffordClause}
-                      onClick={() => onAcceptTransfer(offer, true)}
-                      className={`px-5 py-3 rounded-xl font-heading font-extrabold text-xs ${
-                        canAffordClause
-                          ? 'bg-[#FFEA00] hover:bg-[#B7FF00] text-[#1A1A1A]'
-                          : 'bg-[#1A1A1A] border border-[#1B5E20] text-[#FFFFFF]/40 cursor-not-allowed'
-                      }`}
-                    >
-                      {canAffordClause
-                        ? `Pagar Multa (R$ ${releaseClause.toLocaleString('pt-BR')}) e Sair`
-                        : 'Aguarde Fim da Temporada (Dez/Jan)'}
-                    </button>
-                  )}
+                  </div>
                 </div>
               );
             })}

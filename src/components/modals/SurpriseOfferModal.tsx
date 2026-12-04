@@ -12,8 +12,12 @@ interface SurpriseOfferModalProps {
   isTransferWindowOpen: boolean;
   releaseClause: number;
   playerBalance: number;
+  pendingTransfersCount: number;
+  maxPendingTransfers: number;
   onAcceptSponsor: (sp: SponsorCatalogItem) => void;
   onAcceptTransfer: (offer: TransferOffer, payReleaseClause: boolean) => void;
+  onSaveTransferToTable: (offer: TransferOffer) => void;
+  onRejectTransfer: (offer: TransferOffer) => void;
   onClose: () => void;
 }
 
@@ -23,8 +27,12 @@ export const SurpriseOfferModal: React.FC<SurpriseOfferModalProps> = ({
   isTransferWindowOpen,
   releaseClause,
   playerBalance,
+  pendingTransfersCount,
+  maxPendingTransfers,
   onAcceptSponsor,
   onAcceptTransfer,
+  onSaveTransferToTable,
+  onRejectTransfer,
   onClose,
 }) => {
   if (!sponsorOffer && !transferOffer) return null;
@@ -127,6 +135,17 @@ export const SurpriseOfferModal: React.FC<SurpriseOfferModalProps> = ({
           transferOffer &&
           targetClub && (
             <div className="p-6 space-y-5">
+              {transferOffer.counter_offered && (
+                <div className="px-4 py-2.5 rounded-xl bg-[#B7FF00]/15 border border-[#B7FF00] text-center">
+                  <span className="font-heading font-extrabold text-xs text-[#B7FF00] uppercase block">
+                    CONTRA-PROPOSTA AUMENTADA!
+                  </span>
+                  <span className="text-xs text-[#FFFFFF]">
+                    O {transferOffer.club_name} insistiu na sua contratação e subiu o salário e as luvas!
+                  </span>
+                </div>
+              )}
+
               <div className="p-4 rounded-[20px] bg-[#1A1A1A] border border-[#1B5E20] flex items-center gap-4">
                 <ClubCrest club={targetClub} size={64} />
                 <div>
@@ -191,13 +210,24 @@ export const SurpriseOfferModal: React.FC<SurpriseOfferModalProps> = ({
                   </button>
                 )}
 
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="w-full py-3 rounded-[16px] bg-[#1A1A1A] hover:bg-[#1B5E20] border border-[#1B5E20] text-[#FFFFFF] font-heading font-bold text-xs"
-                >
-                  Guardar Proposta na Mesa (Esperar Fim da Temporada)
-                </button>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => onSaveTransferToTable(transferOffer)}
+                    className="w-full py-3 px-3 rounded-[16px] bg-[#1A1A1A] hover:bg-[#1B5E20] border border-[#1B5E20] text-[#FFFFFF] font-heading font-bold text-xs transition-all"
+                  >
+                    Guardar na Mesa ({pendingTransfersCount}/{maxPendingTransfers})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRejectTransfer(transferOffer)}
+                    className="w-full py-3 px-3 rounded-[16px] bg-[#261416] hover:bg-[#7F1D1D] border border-[#5C232A] text-[#FDA4AF] hover:text-[#FFFFFF] font-heading font-extrabold text-xs transition-all"
+                  >
+                    {transferOffer.counter_offered
+                      ? 'Recusar de Vez (Não vai pra mesa)'
+                      : 'Recusar (Não vai pra mesa)'}
+                  </button>
+                </div>
               </div>
             </div>
           )

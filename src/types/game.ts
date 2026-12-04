@@ -400,6 +400,7 @@ export interface TransferOffer {
   contract_years: number;
   role_promise: 'Titular Absoluto' | 'Disputa por Posição' | 'Jovem Promessa';
   is_surprise?: boolean;
+  counter_offered?: boolean;
 }
 
 export interface CareerSlot {

@@ -34,16 +34,20 @@ import {
   getPositionPerformanceAverages,
   hireStaffMember,
   likeOrRepostSocialComment,
+  MAX_PENDING_TRANSFERS,
   MONTH_NAMES,
   processCompletedLiveMatch,
   publishSocialMediaPost,
+  rejectTransferOfferOnTable,
   replyToFollowerComment,
+  saveTransferOfferToTable,
   sellOwnedAsset,
   signSponsorContract,
   skipMatchToRestAndAvoidInjury,
   toggleApartmentRent,
   tradeInvestmentPosition,
   trainPlayerCalendarDay,
+  tryCounterOfferOnReject,
   upgradePlayerSkill,
 } from '../hooks/useCareerEngine';
 import { drawRandomEventsForTurn } from '../services/eventEngine';
@@ -728,26 +732,27 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
       </header>
 
       <main className="max-w-7xl mx-auto px-3 sm:px-6 mt-4 sm:mt-6">
+        {actionBanner && (
+          <div
+            className={`mb-5 py-3 px-4 rounded-xl border-l-4 flex items-center justify-between text-xs font-heading font-bold ${
+              actionBanner.isPositive
+                ? 'bg-[#B7FF00]/15 border-[#B7FF00] text-[#FFFFFF]'
+                : 'bg-[#FFEA00]/15 border-[#FFEA00] text-[#FFFFFF]'
+            }`}
+          >
+            <span>{actionBanner.text}</span>
+            <button
+              type="button"
+              onClick={() => setActionBanner(null)}
+              className="underline ml-4 shrink-0"
+            >
+              Fechar
+            </button>
+          </div>
+        )}
+
         {activeTab === 'home' && (
           <div className="space-y-8">
-            {actionBanner && (
-              <div
-                className={`py-3 px-4 rounded-xl border-l-4 flex items-center justify-between text-xs font-heading font-bold ${
-                  actionBanner.isPositive
-                    ? 'bg-[#B7FF00]/15 border-[#B7FF00] text-[#FFFFFF]'
-                    : 'bg-[#FFEA00]/15 border-[#FFEA00] text-[#FFFFFF]'
-                }`}
-              >
-                <span>{actionBanner.text}</span>
-                <button
-                  type="button"
-                  onClick={() => setActionBanner(null)}
-                  className="underline ml-4"
-                >
-                  Fechar
-                </button>
-              </div>
-            )}
 
             {/* 1. CALENDÁRIO DE PASSAR & PRÓXIMA PARTIDA / FORMA / ELENCO / TREINO */}
             <MatchCalendarHub
@@ -1265,6 +1270,27 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
                 acceptTransferOffer(slot, offer, payReleaseClause)
               );
             }}
+            onRejectTransfer={(offerId: string) => {
+              const res = rejectTransferOfferOnTable(slot, offerId);
+              onUpdateSlot(res.updatedSlot);
+              if (res.countered && res.upgradedOffer) {
+                playSound('cash');
+                setActionBanner({
+                  text: `CONTRA-PROPOSTA! O ${res.clubName} insistiu após sua recusa e AUMENTOU a proposta para R$ ${res.upgradedOffer.monthly_salary.toLocaleString(
+                    'pt-BR'
+                  )}/mês + Luvas de R$ ${res.upgradedOffer.signing_bonus.toLocaleString(
+                    'pt-BR'
+                  )}!`,
+                  isPositive: true,
+                });
+              } else {
+                playSound('click');
+                setActionBanner({
+                  text: `Proposta do ${res.clubName} recusada e removida da mesa.`,
+                  isPositive: false,
+                });
+              }
+            }}
           />
         )}
 
@@ -1322,6 +1348,8 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
         isTransferWindowOpen={isTransferWindowOpen}
         releaseClause={releaseClause}
         playerBalance={slot.balance}
+        pendingTransfersCount={slot.pending_transfers.length}
+        maxPendingTransfers={MAX_PENDING_TRANSFERS}
         onAcceptSponsor={(sp) => {
           playSound('cash');
           onUpdateSlot(signSponsorContract(slot, sp));
@@ -1333,6 +1361,32 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
           onUpdateSlot(acceptTransferOffer(slot, offer, payClause));
           setSurpriseSponsor(null);
           setSurpriseTransfer(null);
+        }}
+        onSaveTransferToTable={(offer) => {
+          playSound('click');
+          const updated = saveTransferOfferToTable(slot, offer);
+          onUpdateSlot(updated);
+          setSurpriseSponsor(null);
+          setSurpriseTransfer(null);
+          setActionBanner({
+            text: `Proposta do ${offer.club_name} guardada na mesa (${updated.pending_transfers.length}/${MAX_PENDING_TRANSFERS}).`,
+            isPositive: true,
+          });
+        }}
+        onRejectTransfer={(offer) => {
+          const check = tryCounterOfferOnReject(offer);
+          if (check.countered && check.upgradedOffer) {
+            playSound('cash');
+            setSurpriseTransfer(check.upgradedOffer);
+          } else {
+            playSound('click');
+            setSurpriseSponsor(null);
+            setSurpriseTransfer(null);
+            setActionBanner({
+              text: `Proposta do ${offer.club_name} recusada e descartada (não foi para a mesa).`,
+              isPositive: false,
+            });
+          }
         }}
         onClose={() => {
           setSurpriseSponsor(null);

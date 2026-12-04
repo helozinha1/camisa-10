@@ -1475,10 +1475,18 @@ export function processCompletedLiveMatch(
       const targetClubStrength = Math.round(
         next.overall + (perf.avgRating - 6.5) * 4 + 2
       );
-      const candidateClubs = CLUBS.filter(
+      const alreadyOnTableIds = new Set(
+        (next.pending_transfers || []).map((t) => t.club_id)
+      );
+      const baseCandidates = CLUBS.filter(
         (c) =>
           c.id !== club.id && Math.abs(c.strength - targetClubStrength) <= 3
       );
+      const freshCandidates = baseCandidates.filter(
+        (c) => !alreadyOnTableIds.has(c.id)
+      );
+      const candidateClubs =
+        freshCandidates.length > 0 ? freshCandidates : baseCandidates;
       if (candidateClubs.length > 0) {
         const pickedClub =
           candidateClubs[Math.floor(Math.random() * candidateClubs.length)];
@@ -1503,10 +1511,6 @@ export function processCompletedLiveMatch(
               : 'Disputa por Posição',
           is_surprise: true,
         };
-        next.pending_transfers = [
-          surpriseTransfer,
-          ...next.pending_transfers.slice(0, 2),
-        ];
       }
     }
   }
@@ -2287,6 +2291,124 @@ export function tradeInvestmentPosition(
   return next;
 }
 
+
+export const MAX_PENDING_TRANSFERS = 10;
+
+/**
+ * Guarda uma proposta de transferência na mesa do jogador (até 10 clubes).
+ * Substitui proposta antiga do mesmo clube se já existir na mesa.
+ */
+export function saveTransferOfferToTable(
+  slot: CareerSlot,
+  offer: TransferOffer
+): CareerSlot {
+  const next = structuredClone(slot) as CareerSlot;
+  const filtered = (next.pending_transfers || []).filter(
+    (t) => t.club_id !== offer.club_id && t.id !== offer.id
+  );
+  next.pending_transfers = [offer, ...filtered].slice(0, MAX_PENDING_TRANSFERS);
+  return next;
+}
+
+/**
+ * Ao recusar uma proposta, existe uma probabilidade baixa (~20%) de o clube
+ * insistir e aumentar salário e luvas (no máximo 1 contra-proposta por oferta).
+ */
+export function tryCounterOfferOnReject(offer: TransferOffer): {
+  countered: boolean;
+  upgradedOffer?: TransferOffer;
+} {
+  if (offer.counter_offered) {
+    return { countered: false };
+  }
+
+  // Probabilidade baixa (20%) de o clube subir os valores na insistência
+  if (Math.random() < 0.2) {
+    const salaryMultiplier = 1.18 + Math.random() * 0.08; // +18% a +26%
+    const bonusMultiplier = 1.22 + Math.random() * 0.1; // +22% a +32%
+    const newSalary = Math.max(
+      offer.monthly_salary + 1000,
+      Math.round((offer.monthly_salary * salaryMultiplier) / 500) * 500
+    );
+    const newBonus = Math.max(
+      offer.signing_bonus + 1500,
+      Math.round((offer.signing_bonus * bonusMultiplier) / 250) * 250
+    );
+
+    return {
+      countered: true,
+      upgradedOffer: {
+        ...offer,
+        monthly_salary: newSalary,
+        signing_bonus: newBonus,
+        counter_offered: true,
+      },
+    };
+  }
+
+  return { countered: false };
+}
+
+/**
+ * Recusa uma proposta que já está na mesa:
+ * - 80% (ou se já houve contra-proposta): remove definitivamente da mesa.
+ * - 20% (baixa chance): o clube insiste e aumenta a proposta na mesa!
+ */
+export function rejectTransferOfferOnTable(
+  slot: CareerSlot,
+  offerId: string
+): {
+  updatedSlot: CareerSlot;
+  countered: boolean;
+  upgradedOffer?: TransferOffer;
+  clubName: string;
+} {
+  const target = (slot.pending_transfers || []).find((t) => t.id === offerId);
+  if (!target) {
+    return { updatedSlot: slot, countered: false, clubName: '' };
+  }
+
+  const next = structuredClone(slot) as CareerSlot;
+  const check = tryCounterOfferOnReject(target);
+
+  if (check.countered && check.upgradedOffer) {
+    next.pending_transfers = (next.pending_transfers || []).map((t) =>
+      t.id === offerId ? check.upgradedOffer! : t
+    );
+    next.event_feed.unshift({
+      id: `feed-counter-${Date.now()}`,
+      year: next.current_year,
+      month: next.current_month,
+      day: next.current_day,
+      category: 'mercado',
+      title: `${target.club_name} insistiu e AUMENTOU a proposta!`,
+      description: `Após sua recusa, o clube subiu o salário para R$ ${check.upgradedOffer.monthly_salary.toLocaleString(
+        'pt-BR'
+      )}/mês e luvas para R$ ${check.upgradedOffer.signing_bonus.toLocaleString(
+        'pt-BR'
+      )}!`,
+      icon: 'icon-contract',
+      badgeText: 'CONTRA-PROPOSTA',
+      impactText: `R$ ${check.upgradedOffer.monthly_salary.toLocaleString('pt-BR')}/mês`,
+      isPositive: true,
+    });
+    return {
+      updatedSlot: next,
+      countered: true,
+      upgradedOffer: check.upgradedOffer,
+      clubName: target.club_name,
+    };
+  }
+
+  next.pending_transfers = (next.pending_transfers || []).filter(
+    (t) => t.id !== offerId
+  );
+  return {
+    updatedSlot: next,
+    countered: false,
+    clubName: target.club_name,
+  };
+}
 
 export function acceptTransferOffer(
   slot: CareerSlot,
