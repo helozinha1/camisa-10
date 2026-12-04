@@ -174,15 +174,6 @@ const SHIRT_HIERARCHY = [
     desc: 'Numeração tradicional de jovens promessas recém-chegadas ao profissional.',
   },
   {
-    number: 11,
-    title: 'Camisa #11 — Velocista Titular',
-    minOverall: 68,
-    minCoachTrust: 65,
-    requiresStarter: true,
-    fameBonus: 4,
-    desc: 'Exige vaga no 11 inicial e confiança da comissão técnica.',
-  },
-  {
     number: 8,
     title: 'Camisa #8 — Maestro do Meio-Campo',
     minOverall: 71,
@@ -190,6 +181,15 @@ const SHIRT_HIERARCHY = [
     requiresStarter: true,
     fameBonus: 5,
     desc: 'Símbolo de liderança técnica e regularidade nas partidas.',
+  },
+  {
+    number: 11,
+    title: 'Camisa #11 — Velocista Titular',
+    minOverall: 73,
+    minCoachTrust: 71,
+    requiresStarter: true,
+    fameBonus: 6,
+    desc: 'Exige vaga no 11 inicial, alto nível técnico e confiança da comissão técnica.',
   },
   {
     number: 7,
