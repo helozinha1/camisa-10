@@ -42,7 +42,8 @@ interface MatchMinuteEvent {
     | 'team_goal'
     | 'opp_goal'
     | 'failed_attempt'
-    | 'injury';
+    | 'injury'
+    | 'card';
 }
 
 interface CombinedSkillOption {
@@ -827,6 +828,8 @@ interface LiveMatchModalProps {
     energyLost: number;
     sufferedInjury: boolean;
     injuryText?: string;
+    receivedYellowCard?: boolean;
+    receivedRedCard?: boolean;
     coachDelta: number;
     squadDelta: number;
   }) => void;
@@ -861,6 +864,8 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
   const [liveEnergy, setLiveEnergy] = useState(slot.attributes.fisico);
   const [sufferedInjury, setSufferedInjury] = useState(false);
   const [injuryText, setInjuryText] = useState<string | undefined>(undefined);
+  const [yellowCardsInMatch, setYellowCardsInMatch] = useState(0);
+  const [redCardInMatch, setRedCardInMatch] = useState(false);
   const [coachBonus, setCoachBonus] = useState(0);
   const [squadBonus, setSquadBonus] = useState(0);
   const [decisionConsequence, setDecisionConsequence] = useState<{
@@ -927,6 +932,8 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     setLiveEnergy(slot.attributes.fisico);
     setSufferedInjury(false);
     setInjuryText(undefined);
+    setYellowCardsInMatch(0);
+    setRedCardInMatch(false);
     setCoachBonus(0);
     setSquadBonus(0);
     setDecisionConsequence(null);
@@ -1141,6 +1148,34 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
         return;
       }
 
+      // Chance realista de cartão amarelo por falta tática em campo
+      const ambientCardChance =
+        tactic === 'press' ? 0.008 : tactic === 'balanced' ? 0.003 : 0;
+      if (
+        !subbedOut &&
+        !redCardInMatch &&
+        yellowCardsInMatch === 0 &&
+        ambientCardChance > 0 &&
+        Math.random() < ambientCardChance
+      ) {
+        setYellowCardsInMatch(1);
+        setCoachBonus((c) => c - 2);
+        onPlaySound('whistle');
+        setDecisionConsequence({
+          text: `CARTÃO AMARELO (${nextMin}’)! Falta tática para parar o contra-ataque — você ficará suspenso da próxima partida!`,
+          isError: true,
+        });
+        setLogs((prev) => [
+          {
+            minute: nextMin,
+            text: `CARTÃO AMARELO (${nextMin}’)! ${slot.last_name.toUpperCase()} para o contra-ataque com falta e está suspenso do próximo jogo!`,
+            icon: 'icon-yellow-card',
+            type: 'card',
+          },
+          ...prev,
+        ]);
+      }
+
       const roll = Math.random();
       const tacticAttackMod =
         tactic === 'press' ? 0.01 : tactic === 'retreat' ? -0.008 : 0;
@@ -1254,6 +1289,8 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     slot,
     liveEnergy,
     sufferedInjury,
+    yellowCardsInMatch,
+    redCardInMatch,
     tactic,
     subbedOut,
     userIsHome,
@@ -1465,19 +1502,70 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
           ...prev,
         ]);
       } else {
-        setDecisionConsequence({
-          text: `ERROU O LANCE: "${opt.label}" cortado pela defesa (-3% Treinador, -2% Elenco).`,
-          isError: true,
-        });
-        setLogs((prev) => [
-          {
-            minute: qMin,
-            text: `${slot.last_name.toUpperCase()} tentou "${opt.label}" aos ${qMin}’, mas a defesa cortou.`,
-            icon: 'icon-whistle',
-            type: 'failed_attempt',
-          },
-          ...prev,
-        ]);
+        const foulYellowChance =
+          opt.actionType === 'defense_tackle'
+            ? tactic === 'press'
+              ? 0.32
+              : 0.22
+            : opt.actionType === 'penalty_drive'
+            ? 0.14
+            : tactic === 'press'
+            ? 0.09
+            : 0.04;
+        const gotCard = !redCardInMatch && Math.random() < foulYellowChance;
+
+        if (gotCard) {
+          onPlaySound('whistle');
+          if (yellowCardsInMatch >= 1) {
+            setYellowCardsInMatch(2);
+            setRedCardInMatch(true);
+            setSubbedOut(true);
+            setSpeedMs(180);
+            setCoachBonus((c) => c - 5);
+            setDecisionConsequence({
+              text: `SEGUNDO AMARELO E EXPULSÃO (${qMin}’)! Você levou cartão vermelho, saiu de campo e está SUSPENSO da próxima partida!`,
+              isError: true,
+            });
+            setLogs((prev) => [
+              {
+                minute: qMin,
+                text: `CARTÃO VERMELHO (${qMin}’)! ${slot.last_name.toUpperCase()} leva o segundo amarelo e está EXPULSO!`,
+                icon: 'icon-red-card',
+                type: 'card',
+              },
+              ...prev,
+            ]);
+          } else {
+            setYellowCardsInMatch(1);
+            setDecisionConsequence({
+              text: `CARTÃO AMARELO (${qMin}’)! Falta dura no lance "${opt.label}" — você está SUSPENSO da próxima partida!`,
+              isError: true,
+            });
+            setLogs((prev) => [
+              {
+                minute: qMin,
+                text: `CARTÃO AMARELO (${qMin}’)! ${slot.last_name.toUpperCase()} comete falta no lance e está suspenso do próximo jogo.`,
+                icon: 'icon-yellow-card',
+                type: 'card',
+              },
+              ...prev,
+            ]);
+          }
+        } else {
+          setDecisionConsequence({
+            text: `ERROU O LANCE: "${opt.label}" cortado pela defesa (-3% Treinador, -2% Elenco).`,
+            isError: true,
+          });
+          setLogs((prev) => [
+            {
+              minute: qMin,
+              text: `${slot.last_name.toUpperCase()} tentou "${opt.label}" aos ${qMin}’, mas a defesa cortou.`,
+              icon: 'icon-whistle',
+              type: 'failed_attempt',
+            },
+            ...prev,
+          ]);
+        }
       }
     }
   };
@@ -1804,6 +1892,15 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
                   }}
                 />
                 <span>{isEnded ? "90' FIM" : `${minute}'`}</span>
+                {redCardInMatch ? (
+                  <span className="ml-1 px-1.5 py-0.5 rounded bg-[#DC2626] text-[#FFFFFF] text-[9px] font-heading font-extrabold uppercase">
+                    EXPULSO
+                  </span>
+                ) : yellowCardsInMatch > 0 ? (
+                  <span className="ml-1 px-1.5 py-0.5 rounded bg-[#FFEA00] text-[#1A1A1A] text-[9px] font-heading font-extrabold uppercase">
+                    AMARELO
+                  </span>
+                ) : null}
               </div>
             </div>
 
@@ -2106,6 +2203,46 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
                 </div>
               </div>
 
+              {(sufferedInjury || yellowCardsInMatch > 0 || redCardInMatch) && (
+                <div className="space-y-1.5">
+                  {sufferedInjury && (
+                    <div
+                      className="px-3.5 py-2 rounded-xl border text-center text-xs font-heading font-bold flex items-center justify-center gap-2"
+                      style={{
+                        backgroundColor: '#261416',
+                        borderColor: '#F43F5E',
+                        color: '#FDA4AF',
+                      }}
+                    >
+                      <GameIcon name="icon-injury" size={18} />
+                      <span>
+                        Lesão sofrida em campo — você ficará no Departamento Médico e não jogará a próxima partida.
+                      </span>
+                    </div>
+                  )}
+                  {(yellowCardsInMatch > 0 || redCardInMatch) && (
+                    <div
+                      className="px-3.5 py-2 rounded-xl border text-center text-xs font-heading font-bold flex items-center justify-center gap-2"
+                      style={{
+                        backgroundColor: redCardInMatch ? '#261416' : '#241F0D',
+                        borderColor: redCardInMatch ? '#EF4444' : '#FFEA00',
+                        color: redCardInMatch ? '#FCA5A5' : '#FFEA00',
+                      }}
+                    >
+                      <GameIcon
+                        name={redCardInMatch ? 'icon-red-card' : 'icon-yellow-card'}
+                        size={18}
+                      />
+                      <span>
+                        {redCardInMatch
+                          ? 'Expulso com cartão vermelho — você cumprirá suspensão e não jogará a próxima partida.'
+                          : 'Cartão amarelo recebido — você está suspenso e não poderá jogar a próxima partida.'}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={() =>
@@ -2126,6 +2263,8 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
                     energyLost,
                     sufferedInjury,
                     injuryText,
+                    receivedYellowCard: yellowCardsInMatch > 0,
+                    receivedRedCard: redCardInMatch,
                     coachDelta: coachBonus + (won ? 2 : -1),
                     squadDelta: squadBonus + (userAssists > 0 ? 3 : 1),
                   })

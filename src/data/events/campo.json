@@ -505,6 +505,7 @@
         },
         "failOutcome": {
           "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "yellowCard": true,
           "attributesDelta": {
             "relacao_tecnico": -4,
             "felicidade": -2
@@ -564,6 +565,7 @@
         },
         "failOutcome": {
           "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "yellowCard": true,
           "attributesDelta": {
             "relacao_tecnico": -4,
             "felicidade": -2
@@ -623,6 +625,7 @@
         },
         "failOutcome": {
           "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "yellowCard": true,
           "attributesDelta": {
             "relacao_tecnico": -4,
             "felicidade": -2
@@ -682,6 +685,7 @@
         },
         "failOutcome": {
           "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "yellowCard": true,
           "attributesDelta": {
             "relacao_tecnico": -4,
             "felicidade": -2
@@ -741,6 +745,7 @@
         },
         "failOutcome": {
           "text": "O árbitro aplicou cartão amarelo para você e {tecnico} pediu cabeça fria.",
+          "yellowCard": true,
           "attributesDelta": {
             "relacao_tecnico": -4,
             "felicidade": -2

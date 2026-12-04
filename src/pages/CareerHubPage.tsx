@@ -173,6 +173,7 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
   const posMetrics = getPositionPerformanceAverages(slot);
   const isTired = slot.attributes.fisico < 50;
   const isInjured = slot.injured_months > 0;
+  const isSuspended = (slot.suspended_matches || 0) > 0;
   const seasonActionAlreadyUsed =
     slot.season_action_used_year === slot.current_year;
 
@@ -209,6 +210,39 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
     (f) => f.month === (nextFixture?.month || slot.current_month)
   );
 
+  const simulateBlockedOrRestedMatch = (
+    baseSlot: CareerSlot,
+    targetFixture: CalendarFixture,
+    reasonOverride?: 'rest' | 'injured' | 'suspended'
+  ) => {
+    const res = skipMatchToRestAndAvoidInjury(
+      { ...baseSlot, calendar_fixtures: fixtures },
+      targetFixture,
+      reasonOverride
+    );
+    onUpdateSlot(res.updatedSlot);
+    if (res.reason === 'injured') {
+      setActionBanner({
+        text: `DEPARTAMENTO MÉDICO na Rodada ${targetFixture.round}! Você não jogou devido à lesão. Placar: ${res.scoreText} • ${
+          res.stillInjured
+            ? 'Você segue em recuperação no DM.'
+            : 'Alta médica! Você está liberado para a próxima partida.'
+        } (Forma física: ${res.updatedSlot.attributes.fisico}%)`,
+        isPositive: !res.stillInjured,
+      });
+    } else if (res.reason === 'suspended') {
+      setActionBanner({
+        text: `SUSPENSÃO CUMPRIDA na Rodada ${targetFixture.round}! Você não jogou por cartão e acompanhou da arquibancada. Placar: ${res.scoreText} • Liberado para voltar no próximo jogo! (Forma física: ${res.updatedSlot.attributes.fisico}%)`,
+        isPositive: true,
+      });
+    } else {
+      setActionBanner({
+        text: `VOCÊ OPTOU POR NÃO JOGAR (Poupado) na Rodada ${targetFixture.round}! Placar: ${res.scoreText} • Sua forma física subiu para ${res.updatedSlot.attributes.fisico}%.`,
+        isPositive: true,
+      });
+    }
+  };
+
   const runCasinoRoulette = (
     startingSlot: CareerSlot,
     targetFixture: CalendarFixture | null,
@@ -232,11 +266,24 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
         setRouletteEventDay(null);
         pendingMatchFixtureRef.current = null;
         pendingStopDayRef.current = null;
-        onUpdateSlot(rollingSlotRef.current);
+        const finalSlot = rollingSlotRef.current;
         if (autoOpenMatch && targetFixture) {
-          playSound('whistle');
-          setActiveLiveFixture(targetFixture);
+          const blockedByInjury = finalSlot.injured_months > 0;
+          const blockedBySuspension = (finalSlot.suspended_matches || 0) > 0;
+          if (blockedByInjury || blockedBySuspension) {
+            playSound('click');
+            simulateBlockedOrRestedMatch(
+              finalSlot,
+              targetFixture,
+              blockedByInjury ? 'injured' : 'suspended'
+            );
+          } else {
+            onUpdateSlot(finalSlot);
+            playSound('whistle');
+            setActiveLiveFixture(targetFixture);
+          }
         } else {
+          onUpdateSlot(finalSlot);
           playSound('click');
         }
         return;
@@ -286,6 +333,14 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
         : Math.max(1, targetDay - 4);
 
     if (fromDay >= targetDay) {
+      if (isInjured || isSuspended) {
+        simulateBlockedOrRestedMatch(
+          slot,
+          nextFixture,
+          isInjured ? 'injured' : 'suspended'
+        );
+        return;
+      }
       playSound('whistle');
       setActiveLiveFixture(nextFixture);
       return;
@@ -341,15 +396,11 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
   const handleSkipMatchToRest = () => {
     playSound('click');
     if (!nextFixture || isRollingDays) return;
-    const res = skipMatchToRestAndAvoidInjury(
-      { ...slot, calendar_fixtures: fixtures },
-      nextFixture
+    simulateBlockedOrRestedMatch(
+      slot,
+      nextFixture,
+      isInjured ? 'injured' : isSuspended ? 'suspended' : 'rest'
     );
-    onUpdateSlot(res.updatedSlot);
-    setActionBanner({
-      text: `POUPADO na Rodada ${nextFixture.round}! Placar do jogo: ${res.scoreText} • Sua Energia subiu para ${res.updatedSlot.attributes.fisico}%. (Confira nos Placares & Gols)`,
-      isPositive: true,
-    });
   };
 
   const handleSeasonAction = (
@@ -384,6 +435,8 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
     energyLost: number;
     sufferedInjury: boolean;
     injuryText?: string;
+    receivedYellowCard?: boolean;
+    receivedRedCard?: boolean;
     coachDelta: number;
     squadDelta: number;
   }) => {
@@ -397,6 +450,25 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
       summary
     );
     onUpdateSlot(res.updatedSlot);
+
+    if (summary.sufferedInjury) {
+      setActionBanner({
+        text: `LESÃO EM CAMPO! ${
+          summary.injuryText || 'Você foi para o Departamento Médico'
+        }. Você não poderá jogar a próxima partida até se recuperar.`,
+        isPositive: false,
+      });
+    } else if (summary.receivedRedCard) {
+      setActionBanner({
+        text: `CARTÃO VERMELHO! Você foi expulso e está SUSPENSO da próxima partida.`,
+        isPositive: false,
+      });
+    } else if (summary.receivedYellowCard) {
+      setActionBanner({
+        text: `CARTÃO AMARELO! Você recebeu cartão amarelo e está SUSPENSO da próxima partida.`,
+        isPositive: false,
+      });
+    }
 
     if (res.surpriseSponsor || res.surpriseTransfer) {
       setSurpriseSponsor(res.surpriseSponsor);
@@ -544,11 +616,16 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
                     {slot.is_starter ? 'TITULAR' : 'RESERVA'}
                   </span>
                   {isInjured && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-[10px] sm:text-xs">
+                    <span className="px-2 py-0.5 rounded-full bg-[#E11D48] text-[#FFFFFF] font-heading font-extrabold text-[10px] sm:text-xs">
                       LESIONADO (DM)
                     </span>
                   )}
-                  {!isInjured && isTired && (
+                  {isSuspended && (
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-[10px] sm:text-xs">
+                      SUSPENSO (CARTÃO)
+                    </span>
+                  )}
+                  {!isInjured && !isSuspended && isTired && (
                     <span className="px-2 py-0.5 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-[10px] sm:text-xs">
                       CANSADO ({slot.attributes.fisico}%)
                     </span>
@@ -964,6 +1041,10 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
                             <span className="font-heading font-bold text-[#FFEA00]">
                               {m.user_rating > 0
                                 ? `Sua Nota: ${m.user_rating}`
+                                : m.competition.includes('Lesionado')
+                                ? 'Lesionado (DM)'
+                                : m.competition.includes('Suspenso')
+                                ? 'Suspenso'
                                 : 'Poupado'}
                             </span>
                           </div>
@@ -1132,6 +1213,17 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
           <LeagueAndHistoryTab
             slot={slot}
             onChallengeOnlineFriend={(friend) => {
+              if (isInjured || isSuspended) {
+                playSound('click');
+                setActiveTab('home');
+                setActionBanner({
+                  text: isInjured
+                    ? 'Você está lesionado no Departamento Médico e não pode entrar em campo agora!'
+                    : 'Você está suspenso por cartão e precisa cumprir a suspensão na próxima rodada antes de jogar!',
+                  isPositive: false,
+                });
+                return;
+              }
               playSound('whistle');
               const friendClub =
                 CLUBS.find((c) => c.id === friend.slot.club_id) || nextOppClub;

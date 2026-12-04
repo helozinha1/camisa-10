@@ -440,6 +440,8 @@ export interface CareerSlot {
   is_starter: boolean;
   injured_months: number;
   injury_reason?: string;
+  suspended_matches?: number;
+  suspension_reason?: string;
   called_to_national_team: boolean;
   followers: number;
   attributes: PlayerAttributes;
@@ -474,6 +476,8 @@ export interface EventChoiceOutcome {
   attributesDelta?: Partial<PlayerAttributes>;
   followersDelta?: number;
   injuryMonths?: number;
+  yellowCard?: boolean;
+  redCard?: boolean;
   triggerPenalty?: boolean;
 }
 

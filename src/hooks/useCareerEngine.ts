@@ -556,6 +556,7 @@ export function createInitialCareerSlot(params: {
     release_clause: releaseClause,
     is_starter: false,
     injured_months: 0,
+    suspended_matches: 0,
     called_to_national_team: false,
     followers: 650,
     attributes: baseAttributes,
@@ -871,6 +872,8 @@ export function processCompletedLiveMatch(
     energyLost: number;
     sufferedInjury: boolean;
     injuryText?: string;
+    receivedYellowCard?: boolean;
+    receivedRedCard?: boolean;
     coachDelta: number;
     squadDelta: number;
   }
@@ -994,9 +997,21 @@ export function processCompletedLiveMatch(
     Math.max(5, next.attributes.fisico - matchResult.energyLost + staffEnergyRecovery)
   );
   if (matchResult.sufferedInjury) {
-    next.injured_months = 1;
+    next.injured_months = Math.max(next.injured_months || 0, 1);
     next.injury_reason =
       matchResult.injuryText || 'Lesão muscular sofrida em partida';
+  }
+  if (matchResult.receivedRedCard) {
+    next.season_stats.redCards = (next.season_stats.redCards || 0) + 1;
+    if (matchResult.receivedYellowCard) {
+      next.season_stats.yellowCards = (next.season_stats.yellowCards || 0) + 2;
+    }
+    next.suspended_matches = Math.max(next.suspended_matches || 0, 1);
+    next.suspension_reason = 'Suspenso por expulsão (cartão vermelho)';
+  } else if (matchResult.receivedYellowCard) {
+    next.season_stats.yellowCards = (next.season_stats.yellowCards || 0) + 1;
+    next.suspended_matches = Math.max(next.suspended_matches || 0, 1);
+    next.suspension_reason = 'Suspenso por cartão amarelo';
   }
 
   next.attributes.relacao_tecnico = Math.max(
@@ -1154,6 +1169,17 @@ export function processCompletedLiveMatch(
       b.goalsFor - a.goalsFor
   );
 
+  const matchStatusBadges: string[] = [];
+  if (matchResult.sufferedInjury) matchStatusBadges.push('Lesionado (DM)');
+  if (matchResult.receivedRedCard) matchStatusBadges.push('Expulso (Suspenso)');
+  else if (matchResult.receivedYellowCard)
+    matchStatusBadges.push('Amarelo (Suspenso próx. jogo)');
+
+  const baseImpact =
+    matchResult.winBonusCash > 0
+      ? `+R$ ${matchResult.winBonusCash.toLocaleString('pt-BR')} • -${matchResult.energyLost}% Físico`
+      : `Nota ${matchResult.matchRating} • -${matchResult.energyLost}% Físico`;
+
   next.event_feed.unshift({
     id: `feed-match-${Date.now()}`,
     year: next.current_year,
@@ -1164,13 +1190,23 @@ export function processCompletedLiveMatch(
     description:
       [...matchResult.homeScorers, ...matchResult.awayScorers].join(' • ') ||
       'Placar encerrado sem gols.',
-    icon: matchResult.sufferedInjury ? 'icon-injury' : 'icon-ball',
+    icon: matchResult.sufferedInjury
+      ? 'icon-injury'
+      : matchResult.receivedRedCard
+      ? 'icon-red-card'
+      : matchResult.receivedYellowCard
+      ? 'icon-yellow-card'
+      : 'icon-ball',
     badgeText: `RODADA ${fixture.round}`,
     impactText:
-      matchResult.winBonusCash > 0
-        ? `+R$ ${matchResult.winBonusCash.toLocaleString('pt-BR')} • -${matchResult.energyLost}% Físico`
-        : `Nota ${matchResult.matchRating} • -${matchResult.energyLost}% Físico`,
-    isPositive: !matchResult.sufferedInjury && (won || drawn),
+      matchStatusBadges.length > 0
+        ? `${baseImpact} • ${matchStatusBadges.join(' • ')}`
+        : baseImpact,
+    isPositive:
+      !matchResult.sufferedInjury &&
+      !matchResult.receivedRedCard &&
+      !matchResult.receivedYellowCard &&
+      (won || drawn),
   });
 
   const nextFixture = getNextCalendarFixture(next);
@@ -1644,6 +1680,8 @@ function processEndOfSeason(next: CareerSlot, club: (typeof CLUBS)[number]) {
   next.attributes.fisico = 96;
   next.injured_months = 0;
   next.injury_reason = undefined;
+  next.suspended_matches = 0;
+  next.suspension_reason = undefined;
   next.contract_years_left = Math.max(1, next.contract_years_left - 1);
   next.season_stats = {
     matches: 0,
@@ -1903,6 +1941,20 @@ export function applyEventChoiceToSlot(
     next.injured_months = Math.max(next.injured_months, outcome.injuryMonths);
     next.injury_reason = 'Lesão sofrida em evento da carreira';
     rewardParts.push(`LESÃO (${outcome.injuryMonths} mês)`);
+  }
+  if (outcome.redCard) {
+    next.season_stats.redCards = (next.season_stats.redCards || 0) + 1;
+    next.suspended_matches = Math.max(next.suspended_matches || 0, 1);
+    next.suspension_reason = 'Suspenso por cartão vermelho';
+    rewardParts.push('CARTÃO VERMELHO (Suspenso próx. jogo)');
+  } else if (
+    outcome.yellowCard ||
+    outcome.text.toLowerCase().includes('cartão amarelo')
+  ) {
+    next.season_stats.yellowCards = (next.season_stats.yellowCards || 0) + 1;
+    next.suspended_matches = Math.max(next.suspended_matches || 0, 1);
+    next.suspension_reason = 'Suspenso por cartão amarelo';
+    rewardParts.push('CARTÃO AMARELO (Suspenso próx. jogo)');
   }
   if (outcome.overallDelta && outcome.overallDelta > 0) {
     next.skill_points = (next.skill_points || 0) + outcome.overallDelta * 2;
@@ -2186,18 +2238,42 @@ export function acceptTransferOffer(
 
 
 /**
- * Opção de NÃO JOGAR / POUPAR na partida do dia para recuperar Energia (+35%) e evitar lesão!
- * Simula o placar real do time com autores de gols e registra na tela e no histórico!
+ * Simula a partida sem o jogador entrar em campo:
+ * - Lesionado (obrigatório ficar no DM e se recuperar)
+ * - Suspenso por cartão amarelo/vermelho (obrigatório cumprir suspensão)
+ * - Poupado por opção (cansado ou normal, recupera +35% de forma física e evita lesão)
  */
 export function skipMatchToRestAndAvoidInjury(
   slot: CareerSlot,
-  fixture: CalendarFixture
-): { updatedSlot: CareerSlot; scoreText: string } {
+  fixture: CalendarFixture,
+  reasonOverride?: 'rest' | 'injured' | 'suspended'
+): {
+  updatedSlot: CareerSlot;
+  scoreText: string;
+  reason: 'rest' | 'injured' | 'suspended';
+  stillInjured: boolean;
+  stillSuspended: boolean;
+} {
   const next = structuredClone(slot) as CareerSlot;
   const club = CLUBS.find((c) => c.id === next.club_id) || CLUBS[0];
   const oppClub =
     CLUBS.find((c) => c.id === fixture.opponent_id) || CLUBS[1];
   const leagueClubs = getLeagueClubs(club.country, club.league);
+
+  const reason: 'rest' | 'injured' | 'suspended' =
+    reasonOverride ||
+    (next.injured_months > 0
+      ? 'injured'
+      : (next.suspended_matches || 0) > 0
+      ? 'suspended'
+      : 'rest');
+
+  const statusTag =
+    reason === 'injured'
+      ? 'Lesionado (DM)'
+      : reason === 'suspended'
+      ? 'Suspenso'
+      : 'Poupado';
 
   if (!next.calendar_fixtures || next.calendar_fixtures.length === 0) {
     next.calendar_fixtures = buildSeasonCalendarFixtures(
@@ -2247,7 +2323,7 @@ export function skipMatchToRestAndAvoidInjury(
       ? {
           ...f,
           played: true,
-          result_text: `${scoreText} (Poupado)`,
+          result_text: `${scoreText} (${statusTag})`,
           user_goals: 0,
           user_assists: 0,
           won: myClubGoals > oppClubGoals,
@@ -2255,12 +2331,12 @@ export function skipMatchToRestAndAvoidInjury(
       : f
   );
 
-  // Salva o placar completo no histórico mesmo estando poupado
+  // Salva o placar completo no histórico mesmo estando fora da partida
   const scoreboardEntry: DetailedMatchScoreboard = {
-    id: `sb-rest-${Date.now()}`,
+    id: `sb-${reason}-${Date.now()}`,
     round: fixture.round,
     dateLabel: `Dia ${fixture.day}/${fixture.month}/${next.current_year}`,
-    competition: `${fixture.competition || club.league} (Poupado)`,
+    competition: `${fixture.competition || club.league} (${statusTag})`,
     home_club_id: fixture.is_home ? club.id : oppClub.id,
     home_club_name: fixture.is_home ? club.name : oppClub.name,
     away_club_id: fixture.is_home ? oppClub.id : club.id,
@@ -2286,16 +2362,28 @@ export function skipMatchToRestAndAvoidInjury(
     0
   );
 
-  const wasTiredOrInjured =
-    next.attributes.fisico < 55 || next.injured_months > 0;
+  const wasTired = next.attributes.fisico < 55;
+  const baseRecovery = reason === 'suspended' ? 25 : 35;
   next.attributes.fisico = Math.min(
     100,
-    next.attributes.fisico + 35 + physioExtra
+    next.attributes.fisico + baseRecovery + physioExtra
   );
-  next.injured_months = 0;
-  next.injury_reason = undefined;
 
-  if (!wasTiredOrInjured) {
+  if (next.injured_months > 0) {
+    next.injured_months = Math.max(0, next.injured_months - 1);
+    if (next.injured_months === 0) {
+      next.injury_reason = undefined;
+    }
+  }
+  if ((next.suspended_matches || 0) > 0) {
+    next.suspended_matches = Math.max(0, (next.suspended_matches || 0) - 1);
+    if (next.suspended_matches === 0) {
+      next.suspension_reason = undefined;
+    }
+  }
+
+  // Só reduz levemente confiança do técnico se o jogador optou por não jogar estando saudável/normal
+  if (reason === 'rest' && !wasTired) {
     next.attributes.relacao_tecnico = Math.max(
       10,
       next.attributes.relacao_tecnico - 2
@@ -2368,19 +2456,48 @@ export function skipMatchToRestAndAvoidInjury(
       b.goalsFor - a.goalsFor
   );
 
+  const feedTitle =
+    reason === 'injured'
+      ? `Dia ${fixture.day}/${fixture.month}: Fora por Lesão (${scoreText})`
+      : reason === 'suspended'
+      ? `Dia ${fixture.day}/${fixture.month}: Suspenso (${scoreText})`
+      : `Dia ${fixture.day}/${fixture.month}: Poupado (${scoreText})`;
+
+  const feedDescription =
+    reason === 'injured'
+      ? next.injured_months > 0
+        ? `Você ficou no Departamento Médico tratando a lesão. Ainda falta ${next.injured_months} rodada(s) para voltar.`
+        : `Você ficou no Departamento Médico e recebeu alta! Liberado para a próxima partida com ${next.attributes.fisico}% de forma física.`
+      : reason === 'suspended'
+      ? `Você cumpriu suspensão por cartão e assistiu da arquibancada. Liberado para voltar na próxima rodada!`
+      : `Você optou por não jogar para descansar e preservar o físico. Forma física subiu para ${next.attributes.fisico}%!`;
+
   next.event_feed.unshift({
-    id: `feed-rest-${Date.now()}`,
+    id: `feed-${reason}-${Date.now()}`,
     year: next.current_year,
     month: fixture.month,
     day: fixture.day,
     category: 'vestiario',
-    title: `Dia ${fixture.day}/${fixture.month}: Poupado (${scoreText})`,
-    description: `Você não jogou para descansar a musculatura e evitar lesão. Energia subiu para ${next.attributes.fisico}%!`,
-    icon: 'icon-health',
+    title: feedTitle,
+    description: feedDescription,
+    icon:
+      reason === 'injured'
+        ? 'icon-injury'
+        : reason === 'suspended'
+        ? 'icon-yellow-card'
+        : 'icon-health',
     badgeText: `RODADA ${fixture.round}`,
-    impactText: `+${35 + physioExtra}% Energia`,
-    isPositive: true,
+    impactText:
+      reason === 'injured' && next.injured_months === 0
+        ? `Alta médica • +${baseRecovery + physioExtra}% Forma`
+        : reason === 'suspended'
+        ? `Suspensão cumprida • +${baseRecovery + physioExtra}% Forma`
+        : `+${baseRecovery + physioExtra}% Forma`,
+    isPositive: reason === 'rest' || next.injured_months === 0,
   });
+
+  const squadCheck = computeSquadWithDynamicStarter(next);
+  next.is_starter = squadCheck.userIsStarter;
 
   const nextFixture = getNextCalendarFixture(next);
   if (nextFixture) {
@@ -2395,7 +2512,13 @@ export function skipMatchToRestAndAvoidInjury(
     processEndOfSeason(next, club);
   }
 
-  return { updatedSlot: next, scoreText };
+  return {
+    updatedSlot: next,
+    scoreText,
+    reason,
+    stillInjured: next.injured_months > 0,
+    stillSuspended: (next.suspended_matches || 0) > 0,
+  };
 }
 
 /**
@@ -2417,10 +2540,6 @@ export function advanceSingleRouletteDay(
 
   const cur = next.current_day || 1;
   next.current_day = cur < targetDay ? cur + 1 : targetDay;
-  if (next.attributes.fisico >= 85 && next.injured_months > 0) {
-    next.injured_months = 0;
-    next.injury_reason = undefined;
-  }
 
   return {
     updatedSlot: next,

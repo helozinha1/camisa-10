@@ -12,6 +12,7 @@ import { CLUBS } from '../../data/items/clubsData';
 import { MONTH_NAMES } from '../../hooks/useCareerEngine';
 import { CalendarFixture, CareerSlot, Club } from '../../types/game';
 import { ClubCrest } from '../ui/ClubCrest';
+import { GameIcon } from '../ui/GameIcon';
 
 const WEEKDAYS_UPPER = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
 const WEEKDAYS_CAP = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -228,6 +229,12 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
   const awayClub = isHome ? nextOppClub : club;
 
   const isInjured = slot.injured_months > 0;
+  const isSuspended = (slot.suspended_matches || 0) > 0;
+  const isBlockedFromPlaying = isInjured || isSuspended;
+  const isTired = !isInjured && displayEnergy < 55;
+  const isRedSuspension = (slot.suspension_reason || '')
+    .toLowerCase()
+    .includes('vermelho');
   const fitnessMeta = getFitnessMeta(displayEnergy, isInjured);
   const squadRel = Math.max(
     0,
@@ -678,6 +685,60 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
           )}
         </p>
 
+        {/* Alertas de Bloqueio (Lesão no DM ou Suspensão por Cartão) */}
+        {isBlockedFromPlaying && (
+          <div className="space-y-2">
+            {isInjured && (
+              <div
+                className="rounded-xl border p-3.5 flex items-start gap-3"
+                style={{
+                  backgroundColor: '#261416',
+                  borderColor: '#F43F5E',
+                }}
+              >
+                <GameIcon name="icon-injury" size={26} className="mt-0.5" />
+                <div className="min-w-0">
+                  <div className="font-heading font-extrabold text-xs sm:text-sm text-[#FDA4AF] uppercase">
+                    Departamento Médico — Você não pode jogar esta partida
+                  </div>
+                  <p className="text-xs text-[#F5D0D6] mt-0.5">
+                    {slot.injury_reason || 'Lesão ativa em tratamento'}. Você ficará de fora desta rodada para se recuperar da lesão.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {isSuspended && (
+              <div
+                className="rounded-xl border p-3.5 flex items-start gap-3"
+                style={{
+                  backgroundColor: isRedSuspension ? '#261416' : '#241F0D',
+                  borderColor: isRedSuspension ? '#EF4444' : '#FFEA00',
+                }}
+              >
+                <GameIcon
+                  name={isRedSuspension ? 'icon-red-card' : 'icon-yellow-card'}
+                  size={26}
+                  className="mt-0.5"
+                />
+                <div className="min-w-0">
+                  <div
+                    className="font-heading font-extrabold text-xs sm:text-sm uppercase"
+                    style={{
+                      color: isRedSuspension ? '#FCA5A5' : '#FFEA00',
+                    }}
+                  >
+                    Suspenso — Você não pode jogar esta partida
+                  </div>
+                  <p className="text-xs text-[#F3EAD0] mt-0.5">
+                    {slot.suspension_reason || 'Suspenso por cartão amarelo'}. Você cumprirá suspensão automática na arquibancada nesta rodada.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Botões Principais na paleta oficial */}
         <div className="space-y-2.5 pt-0.5">
           <motion.button
@@ -686,16 +747,54 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
             disabled={isRollingDays}
             onClick={onAdvanceToMatchDay}
             className="w-full py-3.5 px-5 rounded-xl font-heading font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all hover:brightness-105 disabled:opacity-70"
-            style={{
-              backgroundColor: '#B7FF00',
-              color: '#1A1A1A',
-              boxShadow: '0 6px 20px rgba(183, 255, 0, 0.25)',
-            }}
+            style={
+              isInjured
+                ? {
+                    backgroundColor: '#E11D48',
+                    color: '#FFFFFF',
+                    boxShadow: '0 6px 20px rgba(225, 29, 72, 0.28)',
+                  }
+                : isSuspended
+                ? {
+                    backgroundColor: '#FFEA00',
+                    color: '#1A1A1A',
+                    boxShadow: '0 6px 20px rgba(255, 234, 0, 0.24)',
+                  }
+                : {
+                    backgroundColor: '#B7FF00',
+                    color: '#1A1A1A',
+                    boxShadow: '0 6px 20px rgba(183, 255, 0, 0.25)',
+                  }
+            }
           >
             {isRollingDays ? (
               <span>
                 Avançando calendário · Dia {displayCurrentDay}/{monthShortUpper}...
               </span>
+            ) : isInjured ? (
+              daysUntilMatch > 0 ? (
+                <span>
+                  Avançar no DM (Sem jogar · Recuperar lesão){' '}
+                  <span className="mx-1 opacity-70">›</span> em {daysUntilMatch}{' '}
+                  {daysUntilMatch === 1 ? 'dia' : 'dias'}
+                </span>
+              ) : (
+                <span>
+                  Simular rodada no DM (Sem jogar · Recuperar lesão)
+                </span>
+              )
+            ) : isSuspended ? (
+              daysUntilMatch > 0 ? (
+                <span>
+                  Avançar e cumprir suspensão (Sem jogar){' '}
+                  <span className="mx-1 opacity-70">›</span> em {daysUntilMatch}{' '}
+                  {daysUntilMatch === 1 ? 'dia' : 'dias'}
+                </span>
+              ) : (
+                <span>
+                  Cumprir suspensão e simular rodada (Sem jogar)
+                </span>
+              )
             ) : daysUntilMatch > 0 ? (
               <span>
                 Avançar para o dia do jogo <span className="mx-1 opacity-70">›</span>{' '}
@@ -705,6 +804,7 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
               <span>
                 Jogar partida hoje <span className="mx-1 opacity-70">›</span>{' '}
                 {club.short_name} x {nextOppClub.short_name}
+                {displayEnergy < 45 ? ' (Risco de lesão)' : ''}
               </span>
             )}
           </motion.button>
@@ -712,27 +812,62 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
           <motion.button
             whileTap={{ scale: 0.99 }}
             type="button"
-            disabled={isRollingDays}
+            disabled={isRollingDays || isInjured}
             onClick={onTrainDay}
-            className="w-full py-3 px-5 rounded-xl border font-heading font-extrabold text-sm text-[#FFFFFF] flex items-center justify-center gap-2 transition-all hover:brightness-110 disabled:opacity-50"
+            className="w-full py-3 px-5 rounded-xl border font-heading font-extrabold text-sm text-[#FFFFFF] flex items-center justify-center gap-2 transition-all hover:brightness-110 disabled:opacity-45 disabled:cursor-not-allowed"
             style={{
-              backgroundColor: '#1B5E20',
-              borderColor: '#2E7D32',
+              backgroundColor: isInjured ? '#231416' : '#1B5E20',
+              borderColor: isInjured ? '#5C232A' : '#2E7D32',
             }}
           >
-            <span>Treinar (-8% de forma)</span>
+            <span>
+              {isInjured
+                ? 'Treinar bloqueado (Lesionado no DM)'
+                : 'Treinar (-8% de forma)'}
+            </span>
           </motion.button>
 
-          <div className="flex items-center justify-center pt-1">
-            <button
+          {!isBlockedFromPlaying ? (
+            <motion.button
+              whileTap={{ scale: 0.99 }}
               type="button"
               disabled={isRollingDays}
               onClick={onSkipMatchToRest}
-              className="text-[11px] font-heading font-semibold text-[#B3B3B3] hover:text-[#FFEA00] hover:underline underline-offset-4 transition-colors disabled:opacity-50"
+              className="w-full py-2.5 px-4 rounded-xl border font-heading font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all hover:brightness-110 disabled:opacity-50"
+              style={
+                isTired
+                  ? {
+                      backgroundColor: '#241F0D',
+                      borderColor: '#FFEA00',
+                      color: '#FFEA00',
+                    }
+                  : {
+                      backgroundColor: '#111111',
+                      borderColor: '#2E7D32',
+                      color: '#E5E5E5',
+                    }
+              }
             >
-              Poupar nesta partida (+35% de forma e evita lesão)
-            </button>
-          </div>
+              <span>
+                {isTired
+                  ? 'Optar por não jogar / Poupar (+35% de forma e evita lesão · Recomendado)'
+                  : 'Optar por não jogar esta partida (Poupar · +35% de forma)'}
+              </span>
+            </motion.button>
+          ) : daysUntilMatch > 0 ? (
+            <div className="flex items-center justify-center pt-0.5">
+              <button
+                type="button"
+                disabled={isRollingDays}
+                onClick={onSkipMatchToRest}
+                className="text-[11px] font-heading font-semibold text-[#B3B3B3] hover:text-[#FFEA00] hover:underline underline-offset-4 transition-colors disabled:opacity-50"
+              >
+                {isInjured
+                  ? 'Pular direto e simular partida do DM agora'
+                  : 'Pular direto e cumprir suspensão agora'}
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
