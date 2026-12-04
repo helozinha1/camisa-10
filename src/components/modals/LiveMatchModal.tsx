@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { CLUBS, getRealPlayersForClub } from '../../data/items/clubsData';
 import { STAFF_CATALOG } from '../../data/items/staffCatalog';
+import { getReserveBenchChance } from '../../hooks/useCareerEngine';
 import { fetchLiveClubSquadFromApi } from '../../services/footballApiService';
 import {
   fetchOnlineMultiplayerCareers,
@@ -72,7 +73,7 @@ interface MatchQuestion {
 
 type TacticalStyle = 'retreat' | 'balanced' | 'press';
 
-const REVEAL_CHANCES_COST = 500;
+const BASE_REVEAL_CHANCES_COST = 2500;
 
 function getQuestionsForPosition(
   position: CareerSlot['position'],
@@ -830,6 +831,8 @@ interface LiveMatchModalProps {
     injuryText?: string;
     receivedYellowCard?: boolean;
     receivedRedCard?: boolean;
+    didNotPlay?: boolean;
+    enteredFromBench?: boolean;
     coachDelta: number;
     squadDelta: number;
   }) => void;
@@ -881,9 +884,20 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
   const [tactic, setTactic] = useState<TacticalStyle>('balanced');
   const [chancesRevealed, setChancesRevealed] = useState(false);
   const [subbedOut, setSubbedOut] = useState(false);
+  const [startedOnBench, setStartedOnBench] = useState(false);
+  const [onBenchWaiting, setOnBenchWaiting] = useState(false);
+  const [willEnterFromBench, setWillEnterFromBench] = useState(true);
+  const [subInMinute, setSubInMinute] = useState(1);
+  const [enteredFromBench, setEnteredFromBench] = useState(false);
+  const [benchSnubLogged, setBenchSnubLogged] = useState(false);
   const [momentum, setMomentum] = useState(0); // -100 (home) .. +100 (away)
   const [isEnded, setIsEnded] = useState(false);
   const [onlineFriends, setOnlineFriends] = useState<OnlinePlayerRecord[]>([]);
+
+  const revealChancesCost = Math.max(
+    BASE_REVEAL_CHANCES_COST,
+    Math.round((slot.monthly_salary * 0.35) / 500) * 500
+  );
 
   const myClub = CLUBS.find((c) => c.id === slot.club_id) || CLUBS[0];
   const oppClub =
@@ -915,7 +929,6 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
       .catch(() => {});
 
     setMinute(1);
-    setSpeedMs(650);
     setMatchSeed(Math.floor(1000 + Math.random() * 900000));
     setMyGoals(0);
     setOppGoals(0);
@@ -947,16 +960,51 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     setSubbedOut(false);
     setMomentum(0);
     setIsEnded(false);
-    setLogs([
-      {
-        minute: 1,
-        text: `Apita o árbitro! ${homeClub.name} x ${awayClub.name} (${
-          fixture.competition || myClub.league
-        }).`,
-        icon: 'icon-whistle',
-        type: 'normal',
-      },
-    ]);
+
+    const isReserve = !slot.is_starter;
+    if (isReserve) {
+      const benchInfo = getReserveBenchChance(slot);
+      const enters = Math.random() * 100 < benchInfo.enterChancePct;
+      const pickedSubMin =
+        benchInfo.subInMinuteMin +
+        Math.floor(
+          Math.random() *
+            Math.max(1, benchInfo.subInMinuteMax - benchInfo.subInMinuteMin + 1)
+        );
+      setStartedOnBench(true);
+      setOnBenchWaiting(true);
+      setWillEnterFromBench(enters);
+      setSubInMinute(pickedSubMin);
+      setEnteredFromBench(false);
+      setBenchSnubLogged(false);
+      setSpeedMs(360);
+      setLogs([
+        {
+          minute: 1,
+          text: `Apita o árbitro! Você começa no BANCO DE RESERVAS (${benchInfo.enterChancePct}% de chance de entrar no 2º tempo).`,
+          icon: 'icon-bench',
+          type: 'normal',
+        },
+      ]);
+    } else {
+      setStartedOnBench(false);
+      setOnBenchWaiting(false);
+      setWillEnterFromBench(true);
+      setSubInMinute(1);
+      setEnteredFromBench(false);
+      setBenchSnubLogged(false);
+      setSpeedMs(650);
+      setLogs([
+        {
+          minute: 1,
+          text: `Apita o árbitro! ${homeClub.name} x ${awayClub.name} (${
+            fixture.competition || myClub.league
+          }).`,
+          icon: 'icon-whistle',
+          type: 'normal',
+        },
+      ]);
+    }
   }, [
     isOpen,
     fixture,
@@ -966,6 +1014,7 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     awayClub.name,
     myClub.league,
     slot.id,
+    slot.is_starter,
     slot.attributes.fisico,
     slot.attributes.relacao_elenco,
   ]);
@@ -1066,17 +1115,70 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
       const nextMin = Math.min(90, minute + 2);
       setMinute(nextMin);
 
-      if (!subbedOut) {
+      // Se começou no banco de reservas, verifica se o técnico chama no 2º tempo
+      let currentlyWaitingOnBench = onBenchWaiting;
+      if (onBenchWaiting) {
+        if (willEnterFromBench && nextMin >= subInMinute) {
+          currentlyWaitingOnBench = false;
+          setOnBenchWaiting(false);
+          setEnteredFromBench(true);
+          setSpeedMs(650);
+          onPlaySound('whistle');
+          const pastStages = getAllMatchQuestions()
+            .filter((q) => q.minute < nextMin)
+            .map((q) => q.stage);
+          if (pastStages.length > 0) {
+            setAnsweredStages((prev) =>
+              Array.from(new Set([...prev, ...pastStages]))
+            );
+          }
+          setDecisionConsequence({
+            text: `VOCÊ ENTROU EM CAMPO AOS ${nextMin}’! ${myClub.coach_name} chamou você do banco — aproveite a chance!`,
+            isError: false,
+          });
+          setLogs((prev) => [
+            {
+              minute: nextMin,
+              text: `SUBSTITUIÇÃO (${nextMin}’)! ${myClub.coach_name} coloca ${slot.last_name.toUpperCase()} em campo!`,
+              icon: 'icon-bench',
+              type: 'my_assist',
+            },
+            ...prev,
+          ]);
+        } else if (!willEnterFromBench && !benchSnubLogged && nextMin >= 78) {
+          setBenchSnubLogged(true);
+          setDecisionConsequence({
+            text: `${myClub.coach_name} fez a última troca aos ${nextMin}’ — você não vai entrar nesta partida.`,
+            isError: true,
+          });
+          setLogs((prev) => [
+            {
+              minute: nextMin,
+              text: `BANCO DE RESERVAS (${nextMin}’): ${myClub.coach_name} queimou as alterações e ${slot.last_name.toUpperCase()} ficou sem jogar.`,
+              icon: 'icon-bench',
+              type: 'normal',
+            },
+            ...prev,
+          ]);
+        }
+      }
+
+      const isOnPitch = !subbedOut && !currentlyWaitingOnBench;
+
+      if (isOnPitch) {
         const energyCost =
           tactic === 'press' ? 0.54 : tactic === 'retreat' ? 0.28 : 0.39;
         setLiveEnergy((prev) => Math.max(5, prev - energyCost));
       }
 
-      if (!subbedOut) {
+      if (isOnPitch) {
         const positionQuestions = getAllMatchQuestions();
 
         const pendingQ = positionQuestions.find(
-          (q) => nextMin >= q.minute && !answeredStages.includes(q.stage)
+          (q) =>
+            nextMin >= q.minute &&
+            (!enteredFromBench || q.minute >= subInMinute) &&
+            !answeredStages.includes(q.stage)
         );
         if (pendingQ) {
           setActiveQuestion(pendingQ);
@@ -1124,7 +1226,7 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
         'Camisa 9';
 
       if (
-        !subbedOut &&
+        isOnPitch &&
         !sufferedInjury &&
         liveEnergy < 48 &&
         Math.random() < (liveEnergy < 30 ? 0.08 : 0.03)
@@ -1152,7 +1254,7 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
       const ambientCardChance =
         tactic === 'press' ? 0.008 : tactic === 'balanced' ? 0.003 : 0;
       if (
-        !subbedOut &&
+        isOnPitch &&
         !redCardInMatch &&
         yellowCardsInMatch === 0 &&
         ambientCardChance > 0 &&
@@ -1293,6 +1395,11 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     redCardInMatch,
     tactic,
     subbedOut,
+    onBenchWaiting,
+    willEnterFromBench,
+    subInMinute,
+    enteredFromBench,
+    benchSnubLogged,
     userIsHome,
     onPlaySound,
   ]);
@@ -1574,15 +1681,46 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     if (isEnded || activeQuestion) return;
     onPlaySound('click');
 
+    if (onBenchWaiting && !willEnterFromBench) {
+      handleSimulateRest();
+      return;
+    }
+
+    const effectiveMinForQuestions =
+      onBenchWaiting && willEnterFromBench
+        ? Math.max(minute, subInMinute)
+        : minute;
+
     const nextQ = !subbedOut
       ? getAllMatchQuestions().find(
-          (q) => !answeredStages.includes(q.stage) && q.minute >= minute
+          (q) =>
+            !answeredStages.includes(q.stage) &&
+            q.minute >= effectiveMinForQuestions
         )
       : undefined;
 
     if (!nextQ) {
       handleSimulateRest();
       return;
+    }
+
+    const enteringNow = onBenchWaiting && willEnterFromBench;
+    if (enteringNow) {
+      setOnBenchWaiting(false);
+      setEnteredFromBench(true);
+      setSpeedMs(650);
+      const pastStages = getAllMatchQuestions()
+        .filter((q) => q.minute < subInMinute)
+        .map((q) => q.stage);
+      if (pastStages.length > 0) {
+        setAnsweredStages((prev) =>
+          Array.from(new Set([...prev, ...pastStages]))
+        );
+      }
+      setDecisionConsequence({
+        text: `VOCÊ ENTROU EM CAMPO AOS ${subInMinute}’! ${myClub.coach_name} chamou você do banco — aproveite a chance!`,
+        isError: false,
+      });
     }
 
     const targetMin = nextQ.minute;
@@ -1608,6 +1746,15 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     const addedMyScorers: string[] = [];
     const addedOppScorers: string[] = [];
     const skippedLogs: MatchMinuteEvent[] = [];
+
+    if (enteringNow) {
+      skippedLogs.push({
+        minute: subInMinute,
+        text: `SUBSTITUIÇÃO (${subInMinute}’)! ${myClub.coach_name} coloca ${slot.last_name.toUpperCase()} em campo!`,
+        icon: 'icon-bench',
+        type: 'my_assist',
+      });
+    }
 
     for (let i = 1; i <= skippedTicks; i++) {
       const simMin = Math.min(targetMin - 1, minute + i * 2);
@@ -1660,7 +1807,10 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
 
     const energyCost =
       tactic === 'press' ? 0.54 : tactic === 'retreat' ? 0.28 : 0.39;
-    setLiveEnergy((prev) => Math.max(5, prev - skippedTicks * energyCost));
+    const activePlayTicks = enteringNow
+      ? Math.max(1, Math.floor((targetMin - subInMinute) / 2))
+      : skippedTicks;
+    setLiveEnergy((prev) => Math.max(5, prev - activePlayTicks * energyCost));
     setMomentum((m) =>
       Math.max(
         -92,
@@ -1729,14 +1879,26 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
     setOppGoals((g) => g + extraOppGoals);
     setMyShots((s) => s + extraMyShots);
     setOppShots((s) => s + extraOppShots);
-    if (!subbedOut) {
-      setLiveEnergy((e) => Math.max(8, e - remainingTicks * 2.5));
+    const enteredDuringSim = onBenchWaiting && willEnterFromBench;
+    if (enteredDuringSim) {
+      setOnBenchWaiting(false);
+      setEnteredFromBench(true);
+    }
+    if (!subbedOut && (!onBenchWaiting || enteredDuringSim)) {
+      setLiveEnergy((e) =>
+        Math.max(8, e - remainingTicks * (enteredDuringSim ? 1.5 : 2.5))
+      );
     }
     setLogs((prev) => [
       {
         minute: 90,
-        text: `Restante da partida simulado até o apito final!`,
-        icon: 'icon-whistle',
+        text:
+          onBenchWaiting && !willEnterFromBench
+            ? `Fim de jogo! Você permaneceu no banco de reservas e não entrou em campo.`
+            : enteredDuringSim
+            ? `Você entrou no 2º tempo aos ${subInMinute}’ e a partida foi simulada até o apito final!`
+            : `Restante da partida simulado até o apito final!`,
+        icon: onBenchWaiting && !willEnterFromBench ? 'icon-bench' : 'icon-whistle',
         type: 'normal',
       },
       ...newLogs,
@@ -1748,7 +1910,7 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
   };
 
   const handleRequestSub = () => {
-    if (isEnded || subbedOut) return;
+    if (isEnded || subbedOut || onBenchWaiting) return;
     onPlaySound('click');
     setSubbedOut(true);
     setActiveQuestion(null);
@@ -1771,9 +1933,9 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
   const handleBuyRevealChances = () => {
     if (chancesRevealed) return;
     onPlaySound('click');
-    if (slot.balance < REVEAL_CHANCES_COST) {
+    if (slot.balance < revealChancesCost) {
       setDecisionConsequence({
-        text: `Saldo insuficiente (precisa R$ ${REVEAL_CHANCES_COST.toLocaleString(
+        text: `Saldo insuficiente (precisa R$ ${revealChancesCost.toLocaleString(
           'pt-BR'
         )}) para revelar as probabilidades!`,
         isError: true,
@@ -1781,7 +1943,7 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
       return;
     }
     if (onPurchaseRevealChances) {
-      const ok = onPurchaseRevealChances(REVEAL_CHANCES_COST);
+      const ok = onPurchaseRevealChances(revealChancesCost);
       if (!ok) return;
     }
     onPlaySound('cash');
@@ -1791,33 +1953,38 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
   const won = myGoals > oppGoals;
   const drawn = myGoals === oppGoals;
   const cleanSheet = oppGoals === 0;
+  const didNotPlay = startedOnBench && !enteredFromBench;
 
   // Habilidades agora são ganhas exclusivamente em treinos no CT!
   const earnedSkillPoints = 0;
   const winBonusCash = won ? Math.round(slot.monthly_salary * 0.2) : 0;
-  const matchRating = Math.min(
-    10.0,
-    Math.max(
-      4.8,
-      Number(
-        (
-          6.2 +
-          (won ? 0.5 : drawn ? 0.1 : -0.4) +
-          userGoals * 1.1 +
-          userAssists * 0.75 +
-          userCrosses * 0.2 +
-          userTackles * 0.28 +
-          (slot.position === 'Goleiro'
-            ? userSaves * 0.45 + (cleanSheet ? 0.8 : 0)
-            : 0)
-        ).toFixed(1)
-      )
-    )
-  );
-  const energyLost = Math.max(
-    10,
-    Math.round(slot.attributes.fisico - liveEnergy)
-  );
+  const matchRating = didNotPlay
+    ? 0
+    : Math.min(
+        10.0,
+        Math.max(
+          4.8,
+          Number(
+            (
+              6.2 +
+              (won ? 0.5 : drawn ? 0.1 : -0.4) +
+              userGoals * 1.1 +
+              userAssists * 0.75 +
+              userCrosses * 0.2 +
+              userTackles * 0.28 +
+              (slot.position === 'Goleiro'
+                ? userSaves * 0.45 + (cleanSheet ? 0.8 : 0)
+                : 0)
+            ).toFixed(1)
+          )
+        )
+      );
+  const energyLost = didNotPlay
+    ? 0
+    : Math.max(
+        enteredFromBench ? 5 : 10,
+        Math.round(slot.attributes.fisico - liveEnergy)
+      );
 
   // Momentum visual: -100 = Home domina (esquerda), +100 = Away domina (direita)
   const knobLeftPct = Math.max(4, Math.min(96, 50 + momentum * 0.46));
@@ -1892,6 +2059,16 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
                   }}
                 />
                 <span>{isEnded ? "90' FIM" : `${minute}'`}</span>
+                {onBenchWaiting && !isEnded && (
+                  <span className="ml-1 px-1.5 py-0.5 rounded bg-[#FFEA00]/20 border border-[#FFEA00] text-[#FFEA00] text-[9px] font-heading font-extrabold uppercase">
+                    NO BANCO
+                  </span>
+                )}
+                {enteredFromBench && !isEnded && !subbedOut && (
+                  <span className="ml-1 px-1.5 py-0.5 rounded bg-[#B7FF00]/20 border border-[#B7FF00] text-[#B7FF00] text-[9px] font-heading font-extrabold uppercase">
+                    ENTROU {subInMinute}’
+                  </span>
+                )}
                 {redCardInMatch ? (
                   <span className="ml-1 px-1.5 py-0.5 rounded bg-[#DC2626] text-[#FFFFFF] text-[9px] font-heading font-extrabold uppercase">
                     EXPULSO
@@ -1963,6 +2140,7 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
             momentum={momentum}
             playZone={currentZone}
             hasActivePlay={Boolean(activeQuestion)}
+            userOnBench={onBenchWaiting || subbedOut}
             matchSeed={matchSeed}
             transitionMs={Math.max(260, Math.round(speedMs * 0.94))}
           />
@@ -2159,49 +2337,108 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
           ) : (
             /* RESUMO DE FIM DE JOGO */
             <div className="space-y-3 pt-1">
-              <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div
-                  className="p-2.5 rounded-xl border"
-                  style={{ backgroundColor: '#1A1A1A', borderColor: '#1B5E20' }}
-                >
-                  <span className="text-[11px] text-[#B3B3B3] block">
-                    Sua Nota
-                  </span>
-                  <span
-                    className="font-heading font-extrabold text-xl"
-                    style={{ color: '#B7FF00' }}
+              {didNotPlay ? (
+                <div className="space-y-2.5">
+                  <div
+                    className="px-4 py-3 rounded-xl border text-center space-y-1"
+                    style={{
+                      backgroundColor: '#241F0D',
+                      borderColor: '#FFEA00',
+                    }}
                   >
-                    {matchRating}
-                  </span>
+                    <div className="flex items-center justify-center gap-2 font-heading font-extrabold text-sm text-[#FFEA00] uppercase">
+                      <GameIcon name="icon-bench" size={20} />
+                      <span>Você não entrou em campo (Banco de Reservas)</span>
+                    </div>
+                    <p className="text-xs text-[#E5E5E5]">
+                      {myClub.coach_name} optou por não te colocar nesta partida. Treine no CT para subir seu OVR, melhorar sua confiança com o técnico e ganhar minutos no 2º tempo!
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2.5 text-center">
+                    <div
+                      className="p-2.5 rounded-xl border"
+                      style={{ backgroundColor: '#1A1A1A', borderColor: '#1B5E20' }}
+                    >
+                      <span className="text-[11px] text-[#B3B3B3] block">
+                        Status
+                      </span>
+                      <span className="font-heading font-extrabold text-sm text-[#FFEA00]">
+                        Reserva (0’)
+                      </span>
+                    </div>
+                    <div
+                      className="p-2.5 rounded-xl border"
+                      style={{ backgroundColor: '#1A1A1A', borderColor: '#1B5E20' }}
+                    >
+                      <span className="text-[11px] text-[#B3B3B3] block">
+                        Forma Física
+                      </span>
+                      <span className="font-heading font-extrabold text-sm text-[#B7FF00]">
+                        +12% Descanso
+                      </span>
+                    </div>
+                    <div
+                      className="p-2.5 rounded-xl border"
+                      style={{ backgroundColor: '#1A1A1A', borderColor: '#1B5E20' }}
+                    >
+                      <span className="text-[11px] text-[#B3B3B3] block">
+                        Bicho (Banco)
+                      </span>
+                      <span className="font-heading font-extrabold text-sm text-[#FFFFFF]">
+                        {winBonusCash > 0
+                          ? `+R$ ${Math.round(winBonusCash * 0.5).toLocaleString('pt-BR')}`
+                          : 'R$ 0'}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <div
-                  className="p-2.5 rounded-xl border"
-                  style={{ backgroundColor: '#1A1A1A', borderColor: '#1B5E20' }}
-                >
-                  <span className="text-[11px] text-[#B3B3B3] block">
-                    Participação
-                  </span>
-                  <span
-                    className="font-heading font-extrabold text-base"
-                    style={{ color: '#FFEA00' }}
+              ) : (
+                <div className="grid grid-cols-3 gap-2.5 text-center">
+                  <div
+                    className="p-2.5 rounded-xl border"
+                    style={{ backgroundColor: '#1A1A1A', borderColor: '#1B5E20' }}
                   >
-                    {userGoals}G / {userAssists}A
-                  </span>
+                    <span className="text-[11px] text-[#B3B3B3] block">
+                      {enteredFromBench
+                        ? `Nota (entrou ${subInMinute}’)`
+                        : 'Sua Nota'}
+                    </span>
+                    <span
+                      className="font-heading font-extrabold text-xl"
+                      style={{ color: '#B7FF00' }}
+                    >
+                      {matchRating}
+                    </span>
+                  </div>
+                  <div
+                    className="p-2.5 rounded-xl border"
+                    style={{ backgroundColor: '#1A1A1A', borderColor: '#1B5E20' }}
+                  >
+                    <span className="text-[11px] text-[#B3B3B3] block">
+                      Participação
+                    </span>
+                    <span
+                      className="font-heading font-extrabold text-base"
+                      style={{ color: '#FFEA00' }}
+                    >
+                      {userGoals}G / {userAssists}A
+                    </span>
+                  </div>
+                  <div
+                    className="p-2.5 rounded-xl border"
+                    style={{ backgroundColor: '#1A1A1A', borderColor: '#1B5E20' }}
+                  >
+                    <span className="text-[11px] text-[#B3B3B3] block">
+                      Bônus / Forma
+                    </span>
+                    <span className="font-heading font-extrabold text-sm text-[#FFFFFF]">
+                      {winBonusCash > 0
+                        ? `+R$ ${winBonusCash.toLocaleString('pt-BR')}`
+                        : `-${energyLost}% forma`}
+                    </span>
+                  </div>
                 </div>
-                <div
-                  className="p-2.5 rounded-xl border"
-                  style={{ backgroundColor: '#1A1A1A', borderColor: '#1B5E20' }}
-                >
-                  <span className="text-[11px] text-[#B3B3B3] block">
-                    Bônus / Forma
-                  </span>
-                  <span className="font-heading font-extrabold text-sm text-[#FFFFFF]">
-                    {winBonusCash > 0
-                      ? `+R$ ${winBonusCash.toLocaleString('pt-BR')}`
-                      : `-${energyLost}% forma`}
-                  </span>
-                </div>
-              </div>
+              )}
 
               {(sufferedInjury || yellowCardsInMatch > 0 || redCardInMatch) && (
                 <div className="space-y-1.5">
@@ -2249,24 +2486,30 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
                   onMatchFinished({
                     myClubGoals: myGoals,
                     oppClubGoals: oppGoals,
-                    userGoals,
-                    userAssists,
-                    userCrosses,
-                    userTackles,
-                    userSaves,
-                    userKeyPasses,
+                    userGoals: didNotPlay ? 0 : userGoals,
+                    userAssists: didNotPlay ? 0 : userAssists,
+                    userCrosses: didNotPlay ? 0 : userCrosses,
+                    userTackles: didNotPlay ? 0 : userTackles,
+                    userSaves: didNotPlay ? 0 : userSaves,
+                    userKeyPasses: didNotPlay ? 0 : userKeyPasses,
                     homeScorers: fixture.is_home ? myScorers : oppScorers,
                     awayScorers: fixture.is_home ? oppScorers : myScorers,
                     matchRating,
                     earnedSkillPoints,
                     winBonusCash,
                     energyLost,
-                    sufferedInjury,
-                    injuryText,
-                    receivedYellowCard: yellowCardsInMatch > 0,
-                    receivedRedCard: redCardInMatch,
-                    coachDelta: coachBonus + (won ? 2 : -1),
-                    squadDelta: squadBonus + (userAssists > 0 ? 3 : 1),
+                    sufferedInjury: didNotPlay ? false : sufferedInjury,
+                    injuryText: didNotPlay ? undefined : injuryText,
+                    receivedYellowCard: didNotPlay
+                      ? false
+                      : yellowCardsInMatch > 0,
+                    receivedRedCard: didNotPlay ? false : redCardInMatch,
+                    didNotPlay,
+                    enteredFromBench,
+                    coachDelta: didNotPlay ? 0 : coachBonus + (won ? 2 : -1),
+                    squadDelta: didNotPlay
+                      ? 0
+                      : squadBonus + (userAssists > 0 ? 3 : 1),
                   })
                 }
                 className="w-full py-3.5 rounded-xl font-heading font-extrabold text-sm sm:text-base transition-all hover:brightness-105"
@@ -2312,13 +2555,13 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
                   <span>
                     {chancesRevealed
                       ? 'Chances reveladas neste jogo'
-                      : `Revelar chances: comprar (R$ ${REVEAL_CHANCES_COST})`}
+                      : `Revelar chances: comprar (R$ ${revealChancesCost.toLocaleString('pt-BR')})`}
                   </span>
                 </button>
 
                 <button
                   type="button"
-                  disabled={subbedOut}
+                  disabled={subbedOut || onBenchWaiting}
                   onClick={handleRequestSub}
                   className="sm:col-span-3 py-2.5 px-3 rounded-xl border font-heading font-bold text-xs text-[#FFFFFF] hover:border-[#B7FF00] flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
                   style={{
@@ -2327,7 +2570,13 @@ export const LiveMatchModal: React.FC<LiveMatchModalProps> = ({
                   }}
                 >
                   <Users size={14} style={{ color: '#B7FF00' }} />
-                  <span>{subbedOut ? 'No banco' : 'Pedir substituição'}</span>
+                  <span>
+                    {onBenchWaiting
+                      ? 'No banco (aguardando)'
+                      : subbedOut
+                      ? 'No banco'
+                      : 'Pedir substituição'}
+                  </span>
                 </button>
               </div>
 

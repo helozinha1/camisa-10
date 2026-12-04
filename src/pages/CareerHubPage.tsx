@@ -437,6 +437,8 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
     injuryText?: string;
     receivedYellowCard?: boolean;
     receivedRedCard?: boolean;
+    didNotPlay?: boolean;
+    enteredFromBench?: boolean;
     coachDelta: number;
     squadDelta: number;
   }) => {
@@ -451,7 +453,12 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
     );
     onUpdateSlot(res.updatedSlot);
 
-    if (summary.sufferedInjury) {
+    if (summary.didNotPlay) {
+      setActionBanner({
+        text: `BANCO DE RESERVAS na Rodada ${targetFixture.round}! Você não entrou em campo nesta partida. Treine no CT para aumentar seu OVR e ganhar minutos!`,
+        isPositive: false,
+      });
+    } else if (summary.sufferedInjury) {
       setActionBanner({
         text: `LESÃO EM CAMPO! ${
           summary.injuryText || 'Você foi para o Departamento Médico'
@@ -476,7 +483,7 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
     } else if (res.triggeredEvents.length > 0) {
       setEventQueue(res.triggeredEvents);
       setEventQueueIndex(0);
-    } else {
+    } else if (!summary.didNotPlay) {
       // Dispara Entrevista Coletiva em jogos importantes ou quando a imprensa quiser!
       const comp = targetFixture.competition || club.league;
       const oppTarget =
@@ -1045,6 +1052,8 @@ export const CareerHubPage: React.FC<CareerHubPageProps> = ({
                                 ? 'Lesionado (DM)'
                                 : m.competition.includes('Suspenso')
                                 ? 'Suspenso'
+                                : m.competition.includes('Não entrou')
+                                ? 'Não entrou (Banco)'
                                 : 'Poupado'}
                             </span>
                           </div>

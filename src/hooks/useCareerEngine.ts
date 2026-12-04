@@ -296,6 +296,96 @@ export function getPositionPerformanceAverages(slot: CareerSlot): {
   };
 }
 
+/**
+ * Calcula a chance (%) de um jogador RESERVA entrar no 2º tempo da partida.
+ * Se o jogador estiver jogando mal (nota baixa, OVR muito abaixo do titular ou baixa confiança do técnico),
+ * a chance cai bastante e ele pode ficar os 90 minutos no banco sem jogar.
+ */
+export function getReserveBenchChance(slot: CareerSlot): {
+  enterChancePct: number;
+  statusLabel: string;
+  subInMinuteMin: number;
+  subInMinuteMax: number;
+} {
+  if (slot.is_starter) {
+    return {
+      enterChancePct: 100,
+      statusLabel: 'Titular — começa jogando',
+      subInMinuteMin: 1,
+      subInMinuteMax: 1,
+    };
+  }
+
+  const squadState = computeSquadWithDynamicStarter(slot);
+  const ovrGap = squadState.minStarterOverallInPosition - slot.overall;
+  const coachTrust = slot.attributes.relacao_tecnico ?? 50;
+  const hasPlayed = slot.season_stats.matches > 0;
+  const avgRating = hasPlayed
+    ? slot.season_stats.ratingSum / slot.season_stats.matches
+    : 6.2;
+
+  // Se estiver muito mal na temporada ou sem moral nenhuma com o treinador, praticamente não entra
+  if (coachTrust < 22 || (slot.season_stats.matches >= 2 && avgRating < 5.5)) {
+    return {
+      enterChancePct: 8,
+      statusLabel: 'Fora dos planos — quase sem chance de entrar',
+      subInMinuteMin: 76,
+      subInMinuteMax: 82,
+    };
+  }
+
+  let rawChance = 54;
+  // Confiança do técnico influencia fortemente entrar do banco
+  rawChance += (coachTrust - 50) * 0.9;
+  // Diferença de OVR em relação ao titular da posição
+  if (ovrGap > 4) {
+    rawChance -= (ovrGap - 4) * 2.6;
+  } else {
+    rawChance += (4 - ovrGap) * 2.2;
+  }
+  // Nota média recente (se estiver jogando mal, técnico não coloca; se estiver bem, chama mais cedo)
+  if (hasPlayed) {
+    rawChance += (avgRating - 6.3) * 18;
+  }
+  // Cansaço extremo reduz chance de ser acionado
+  if (slot.attributes.fisico < 35) {
+    rawChance -= 15;
+  }
+
+  const enterChancePct = Math.max(10, Math.min(88, Math.round(rawChance)));
+
+  if (enterChancePct >= 70) {
+    return {
+      enterChancePct,
+      statusLabel: '1ª opção no banco — entra com frequência no 2º tempo',
+      subInMinuteMin: 56,
+      subInMinuteMax: 62,
+    };
+  }
+  if (enterChancePct >= 45) {
+    return {
+      enterChancePct,
+      statusLabel: 'Opção no banco — pode entrar no 2º tempo',
+      subInMinuteMin: 60,
+      subInMinuteMax: 70,
+    };
+  }
+  if (enterChancePct >= 25) {
+    return {
+      enterChancePct,
+      statusLabel: 'Pouco utilizado — entra só às vezes nos minutos finais',
+      subInMinuteMin: 68,
+      subInMinuteMax: 78,
+    };
+  }
+  return {
+    enterChancePct,
+    statusLabel: 'Em baixa no elenco — difícil sair do banco',
+    subInMinuteMin: 74,
+    subInMinuteMax: 82,
+  };
+}
+
 function buildPostMatchCommentsWithReplies(
   slot: CareerSlot,
   clubName: string,
@@ -874,6 +964,8 @@ export function processCompletedLiveMatch(
     injuryText?: string;
     receivedYellowCard?: boolean;
     receivedRedCard?: boolean;
+    didNotPlay?: boolean;
+    enteredFromBench?: boolean;
     coachDelta: number;
     squadDelta: number;
   }
@@ -904,15 +996,16 @@ export function processCompletedLiveMatch(
   const drawn = matchResult.myClubGoals === matchResult.oppClubGoals;
   const lost = matchResult.myClubGoals < matchResult.oppClubGoals;
 
+  const didNotPlay = Boolean(matchResult.didNotPlay);
   const scoreText = `${club.short_name} ${matchResult.myClubGoals} x ${matchResult.oppClubGoals} ${oppClub.short_name}`;
   next.calendar_fixtures = next.calendar_fixtures.map((f) =>
     f.id === fixture.id
       ? {
           ...f,
           played: true,
-          result_text: scoreText,
-          user_goals: matchResult.userGoals,
-          user_assists: matchResult.userAssists,
+          result_text: didNotPlay ? `${scoreText} (Não entrou)` : scoreText,
+          user_goals: didNotPlay ? 0 : matchResult.userGoals,
+          user_assists: didNotPlay ? 0 : matchResult.userAssists,
           won,
         }
       : f
@@ -923,7 +1016,11 @@ export function processCompletedLiveMatch(
     id: `sb-${Date.now()}`,
     round: fixture.round,
     dateLabel: `Dia ${fixture.day}/${fixture.month}/${next.current_year}`,
-    competition: fixture.competition || club.league,
+    competition: didNotPlay
+      ? `${fixture.competition || club.league} (Não entrou)`
+      : matchResult.enteredFromBench
+      ? `${fixture.competition || club.league} (Entrou do banco)`
+      : fixture.competition || club.league,
     home_club_id: fixture.is_home ? club.id : oppClub.id,
     home_club_name: fixture.is_home ? club.name : oppClub.name,
     away_club_id: fixture.is_home ? oppClub.id : club.id,
@@ -936,43 +1033,45 @@ export function processCompletedLiveMatch(
       : matchResult.myClubGoals,
     home_scorers: matchResult.homeScorers,
     away_scorers: matchResult.awayScorers,
-    user_goals: matchResult.userGoals,
-    user_assists: matchResult.userAssists,
-    user_rating: matchResult.matchRating,
+    user_goals: didNotPlay ? 0 : matchResult.userGoals,
+    user_assists: didNotPlay ? 0 : matchResult.userAssists,
+    user_rating: didNotPlay ? 0 : matchResult.matchRating,
   };
   next.match_history_log = [
     scoreboardEntry,
     ...(next.match_history_log || []).slice(0, 29),
   ];
 
-  // Atualiza estatísticas por clube que jogou (Jogos, V, E, D, Gols, Assist., Cruzamentos, Média)
+  // Atualiza estatísticas por clube que jogou (somente se entrou em campo!)
   if (!next.club_career_stats) next.club_career_stats = [];
-  const existingClubStatIdx = next.club_career_stats.findIndex(
-    (c) => c.club_id === club.id
-  );
-  if (existingClubStatIdx >= 0) {
-    const cs = next.club_career_stats[existingClubStatIdx];
-    cs.matches += 1;
-    if (won) cs.wins += 1;
-    else if (drawn) cs.draws += 1;
-    else cs.losses += 1;
-    cs.goals += matchResult.userGoals;
-    cs.assists += matchResult.userAssists;
-    cs.crosses += matchResult.userCrosses;
-    cs.ratingSum += matchResult.matchRating;
-  } else {
-    next.club_career_stats.push({
-      club_id: club.id,
-      club_name: club.name,
-      matches: 1,
-      wins: won ? 1 : 0,
-      draws: drawn ? 1 : 0,
-      losses: lost ? 1 : 0,
-      goals: matchResult.userGoals,
-      assists: matchResult.userAssists,
-      crosses: matchResult.userCrosses,
-      ratingSum: matchResult.matchRating,
-    });
+  if (!didNotPlay) {
+    const existingClubStatIdx = next.club_career_stats.findIndex(
+      (c) => c.club_id === club.id
+    );
+    if (existingClubStatIdx >= 0) {
+      const cs = next.club_career_stats[existingClubStatIdx];
+      cs.matches += 1;
+      if (won) cs.wins += 1;
+      else if (drawn) cs.draws += 1;
+      else cs.losses += 1;
+      cs.goals += matchResult.userGoals;
+      cs.assists += matchResult.userAssists;
+      cs.crosses += matchResult.userCrosses;
+      cs.ratingSum += matchResult.matchRating;
+    } else {
+      next.club_career_stats.push({
+        club_id: club.id,
+        club_name: club.name,
+        matches: 1,
+        wins: won ? 1 : 0,
+        draws: drawn ? 1 : 0,
+        losses: lost ? 1 : 0,
+        goals: matchResult.userGoals,
+        assists: matchResult.userAssists,
+        crosses: matchResult.userCrosses,
+        ratingSum: matchResult.matchRating,
+      });
+    }
   }
 
   // Cansaço e Lesão (+ Recuperação automática do Fisioterapeuta/Nutricionista da sua Equipe Pessoal!)
@@ -992,107 +1091,118 @@ export function processCompletedLiveMatch(
     0
   );
 
-  next.attributes.fisico = Math.min(
-    100,
-    Math.max(5, next.attributes.fisico - matchResult.energyLost + staffEnergyRecovery)
-  );
-  if (matchResult.sufferedInjury) {
-    next.injured_months = Math.max(next.injured_months || 0, 1);
-    next.injury_reason =
-      matchResult.injuryText || 'Lesão muscular sofrida em partida';
-  }
-  if (matchResult.receivedRedCard) {
-    next.season_stats.redCards = (next.season_stats.redCards || 0) + 1;
-    if (matchResult.receivedYellowCard) {
-      next.season_stats.yellowCards = (next.season_stats.yellowCards || 0) + 2;
+  if (didNotPlay) {
+    // Ficou no banco o jogo todo: recupera um pouco de forma física e não soma jogo/nota
+    next.attributes.fisico = Math.min(
+      100,
+      next.attributes.fisico + 12 + staffEnergyRecovery
+    );
+    next.balance += Math.round(matchResult.winBonusCash * 0.5);
+  } else {
+    next.attributes.fisico = Math.min(
+      100,
+      Math.max(5, next.attributes.fisico - matchResult.energyLost + staffEnergyRecovery)
+    );
+    if (matchResult.sufferedInjury) {
+      next.injured_months = Math.max(next.injured_months || 0, 1);
+      next.injury_reason =
+        matchResult.injuryText || 'Lesão muscular sofrida em partida';
     }
-    next.suspended_matches = Math.max(next.suspended_matches || 0, 1);
-    next.suspension_reason = 'Suspenso por expulsão (cartão vermelho)';
-  } else if (matchResult.receivedYellowCard) {
-    next.season_stats.yellowCards = (next.season_stats.yellowCards || 0) + 1;
-    next.suspended_matches = Math.max(next.suspended_matches || 0, 1);
-    next.suspension_reason = 'Suspenso por cartão amarelo';
-  }
+    if (matchResult.receivedRedCard) {
+      next.season_stats.redCards = (next.season_stats.redCards || 0) + 1;
+      if (matchResult.receivedYellowCard) {
+        next.season_stats.yellowCards = (next.season_stats.yellowCards || 0) + 2;
+      }
+      next.suspended_matches = Math.max(next.suspended_matches || 0, 1);
+      next.suspension_reason = 'Suspenso por expulsão (cartão vermelho)';
+    } else if (matchResult.receivedYellowCard) {
+      next.season_stats.yellowCards = (next.season_stats.yellowCards || 0) + 1;
+      next.suspended_matches = Math.max(next.suspended_matches || 0, 1);
+      next.suspension_reason = 'Suspenso por cartão amarelo';
+    }
 
-  next.attributes.relacao_tecnico = Math.max(
-    10,
-    Math.min(
-      100,
-      next.attributes.relacao_tecnico + matchResult.coachDelta + staffCoachBoost
-    )
-  );
-  next.attributes.relacao_elenco = Math.max(
-    10,
-    Math.min(
-      100,
-      (next.attributes.relacao_elenco ?? 50) + matchResult.squadDelta
-    )
-  );
-
-  // Pontos de Evolução agora são ganhos nos treinos; partidas evoluem moral, finanças e carreira
-  if (matchResult.earnedSkillPoints > 0) {
-    next.skill_points = (next.skill_points || 0) + matchResult.earnedSkillPoints;
-  }
-  next.followers += staffExtraFollowers;
-  next.balance += matchResult.winBonusCash;
-  next.season_stats.matches += 1;
-  next.season_stats.wins = (next.season_stats.wins || 0) + (won ? 1 : 0);
-  next.season_stats.draws = (next.season_stats.draws || 0) + (drawn ? 1 : 0);
-  next.season_stats.losses = (next.season_stats.losses || 0) + (lost ? 1 : 0);
-  next.season_stats.goals += matchResult.userGoals;
-  next.season_stats.assists += matchResult.userAssists;
-  next.season_stats.crosses =
-    (next.season_stats.crosses || 0) + matchResult.userCrosses;
-  next.season_stats.tackles =
-    (next.season_stats.tackles || 0) + matchResult.userTackles;
-  next.season_stats.saves =
-    (next.season_stats.saves || 0) + matchResult.userSaves;
-  next.season_stats.keyPasses =
-    (next.season_stats.keyPasses || 0) + matchResult.userKeyPasses;
-  if (matchResult.oppClubGoals === 0) {
-    next.season_stats.cleanSheets += 1;
-  }
-  next.season_stats.ratingSum += matchResult.matchRating;
-
-  next.career_totals.matches += 1;
-  next.career_totals.goals += matchResult.userGoals;
-  next.career_totals.assists += matchResult.userAssists;
-
-  if (won) {
-    next.attributes.aprovacao_torcida = Math.min(
-      100,
-      next.attributes.aprovacao_torcida + 3
+    next.attributes.relacao_tecnico = Math.max(
+      10,
+      Math.min(
+        100,
+        next.attributes.relacao_tecnico + matchResult.coachDelta + staffCoachBoost
+      )
     );
-  }
-  if (matchResult.userGoals > 0 || matchResult.userAssists > 0) {
-    next.attributes.fama = Math.min(
-      100,
-      next.attributes.fama + matchResult.userGoals * 2 + matchResult.userAssists
+    next.attributes.relacao_elenco = Math.max(
+      10,
+      Math.min(
+        100,
+        (next.attributes.relacao_elenco ?? 50) + matchResult.squadDelta
+      )
     );
-    next.followers +=
-      matchResult.userGoals * 1800 + matchResult.userAssists * 950;
+
+    // Pontos de Evolução agora são ganhos nos treinos; partidas evoluem moral, finanças e carreira
+    if (matchResult.earnedSkillPoints > 0) {
+      next.skill_points = (next.skill_points || 0) + matchResult.earnedSkillPoints;
+    }
+    next.followers += staffExtraFollowers;
+    next.balance += matchResult.winBonusCash;
+    next.season_stats.matches += 1;
+    next.season_stats.wins = (next.season_stats.wins || 0) + (won ? 1 : 0);
+    next.season_stats.draws = (next.season_stats.draws || 0) + (drawn ? 1 : 0);
+    next.season_stats.losses = (next.season_stats.losses || 0) + (lost ? 1 : 0);
+    next.season_stats.goals += matchResult.userGoals;
+    next.season_stats.assists += matchResult.userAssists;
+    next.season_stats.crosses =
+      (next.season_stats.crosses || 0) + matchResult.userCrosses;
+    next.season_stats.tackles =
+      (next.season_stats.tackles || 0) + matchResult.userTackles;
+    next.season_stats.saves =
+      (next.season_stats.saves || 0) + matchResult.userSaves;
+    next.season_stats.keyPasses =
+      (next.season_stats.keyPasses || 0) + matchResult.userKeyPasses;
+    if (matchResult.oppClubGoals === 0) {
+      next.season_stats.cleanSheets += 1;
+    }
+    next.season_stats.ratingSum += matchResult.matchRating;
+
+    next.career_totals.matches += 1;
+    next.career_totals.goals += matchResult.userGoals;
+    next.career_totals.assists += matchResult.userAssists;
+
+    if (won) {
+      next.attributes.aprovacao_torcida = Math.min(
+        100,
+        next.attributes.aprovacao_torcida + 3
+      );
+    }
+    if (matchResult.userGoals > 0 || matchResult.userAssists > 0) {
+      next.attributes.fama = Math.min(
+        100,
+        next.attributes.fama + matchResult.userGoals * 2 + matchResult.userAssists
+      );
+      next.followers +=
+        matchResult.userGoals * 1800 + matchResult.userAssists * 950;
+    }
   }
 
-  // Gera Post na Rede Social com Comentários dos Seguidores
-  const matchPost: SocialPost = {
-    id: `post-match-${Date.now()}`,
-    dateLabel: `Dia ${fixture.day}/${fixture.month}/${next.current_year} • Pós-Jogo`,
-    caption: `Fim de jogo (${fixture.competition || club.league}): ${scoreText} • Minha Nota: ${matchResult.matchRating}`,
-    tag: `Rodada ${fixture.round}`,
-    likes: Math.round(next.followers * 0.22) + 80,
-    commentsCount: 2,
-    followersGained: matchResult.userGoals * 800 + 150,
-    comments: buildPostMatchCommentsWithReplies(
-      next,
-      club.name,
-      oppClub.name,
-      won,
-      matchResult.userGoals,
-      matchResult.userAssists,
-      matchResult.matchRating
-    ),
-  };
-  next.social_posts = [matchPost, ...(next.social_posts || []).slice(0, 12)];
+  // Gera Post na Rede Social apenas quando o jogador entrou em campo
+  if (!didNotPlay) {
+    const matchPost: SocialPost = {
+      id: `post-match-${Date.now()}`,
+      dateLabel: `Dia ${fixture.day}/${fixture.month}/${next.current_year} • Pós-Jogo`,
+      caption: `Fim de jogo (${fixture.competition || club.league}): ${scoreText} • Minha Nota: ${matchResult.matchRating}`,
+      tag: `Rodada ${fixture.round}`,
+      likes: Math.round(next.followers * 0.22) + 80,
+      commentsCount: 2,
+      followersGained: matchResult.userGoals * 800 + 150,
+      comments: buildPostMatchCommentsWithReplies(
+        next,
+        club.name,
+        oppClub.name,
+        won,
+        matchResult.userGoals,
+        matchResult.userAssists,
+        matchResult.matchRating
+      ),
+    };
+    next.social_posts = [matchPost, ...(next.social_posts || []).slice(0, 12)];
+  }
 
   // Atualiza tabela da liga
   const myRow = next.league_table.find((r) => r.club_id === club.id);
@@ -1186,11 +1296,16 @@ export function processCompletedLiveMatch(
     month: fixture.month,
     day: fixture.day,
     category: 'partida',
-    title: `Dia ${fixture.day}/${fixture.month}: ${scoreText} (Nota ${matchResult.matchRating})`,
-    description:
-      [...matchResult.homeScorers, ...matchResult.awayScorers].join(' • ') ||
-      'Placar encerrado sem gols.',
-    icon: matchResult.sufferedInjury
+    title: didNotPlay
+      ? `Dia ${fixture.day}/${fixture.month}: ${scoreText} (Não entrou · Banco)`
+      : `Dia ${fixture.day}/${fixture.month}: ${scoreText} (Nota ${matchResult.matchRating})`,
+    description: didNotPlay
+      ? `Você permaneceu no banco de reservas durante toda a partida. Treine no CT para ganhar minutos!`
+      : [...matchResult.homeScorers, ...matchResult.awayScorers].join(' • ') ||
+        'Placar encerrado sem gols.',
+    icon: didNotPlay
+      ? 'icon-bench'
+      : matchResult.sufferedInjury
       ? 'icon-injury'
       : matchResult.receivedRedCard
       ? 'icon-red-card'
@@ -1198,15 +1313,17 @@ export function processCompletedLiveMatch(
       ? 'icon-yellow-card'
       : 'icon-ball',
     badgeText: `RODADA ${fixture.round}`,
-    impactText:
-      matchStatusBadges.length > 0
-        ? `${baseImpact} • ${matchStatusBadges.join(' • ')}`
-        : baseImpact,
-    isPositive:
-      !matchResult.sufferedInjury &&
-      !matchResult.receivedRedCard &&
-      !matchResult.receivedYellowCard &&
-      (won || drawn),
+    impactText: didNotPlay
+      ? `Banco de reservas • +${12 + staffEnergyRecovery}% Forma`
+      : matchStatusBadges.length > 0
+      ? `${baseImpact} • ${matchStatusBadges.join(' • ')}`
+      : baseImpact,
+    isPositive: didNotPlay
+      ? false
+      : !matchResult.sufferedInjury &&
+        !matchResult.receivedRedCard &&
+        !matchResult.receivedYellowCard &&
+        (won || drawn),
   });
 
   const nextFixture = getNextCalendarFixture(next);
@@ -1324,9 +1441,10 @@ export function processCompletedLiveMatch(
 
   const perf = getPositionPerformanceAverages(next);
   const hadGoodMatch =
-    matchResult.matchRating >= 7.0 ||
-    matchResult.userGoals > 0 ||
-    matchResult.userAssists > 0;
+    !didNotPlay &&
+    (matchResult.matchRating >= 7.0 ||
+      matchResult.userGoals > 0 ||
+      matchResult.userAssists > 0);
 
   if (hadGoodMatch && Math.random() < 0.55) {
     const maxSponsorOvrAllowed =

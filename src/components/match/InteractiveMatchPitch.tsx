@@ -21,6 +21,7 @@ interface InteractiveMatchPitchProps {
   momentum: number; // -100 (home dominating) .. +100 (away dominating)
   playZone: PitchPlayZone;
   hasActivePlay: boolean;
+  userOnBench?: boolean;
   matchSeed?: number;
   transitionMs?: number;
 }
@@ -110,6 +111,7 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
   momentum,
   playZone,
   hasActivePlay,
+  userOnBench = false,
   matchSeed = 1337,
   transitionMs = 760,
 }) => {
@@ -159,9 +161,11 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
 
       return base.map((p, idx) => {
         const isGk = idx === 0;
-        const isUser = (isHomeTeam && userIsHome) || (!isHomeTeam && !userIsHome)
-          ? idx === userIndex
-          : false;
+        const isUser =
+          !userOnBench &&
+          ((isHomeTeam && userIsHome) || (!isHomeTeam && !userIsHome))
+            ? idx === userIndex
+            : false;
 
         if (isGk) {
           const gkY = clamp(220 + flowWaveY * 0.26, 178, 262);
@@ -350,6 +354,7 @@ export const InteractiveMatchPitch: React.FC<InteractiveMatchPitchProps> = ({
     momentum,
     playZone,
     hasActivePlay,
+    userOnBench,
     userIsHome,
     userIndex,
     userAppearance.shirtNumber,

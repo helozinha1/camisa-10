@@ -9,7 +9,10 @@ import {
   Zap,
 } from 'lucide-react';
 import { CLUBS } from '../../data/items/clubsData';
-import { MONTH_NAMES } from '../../hooks/useCareerEngine';
+import {
+  getReserveBenchChance,
+  MONTH_NAMES,
+} from '../../hooks/useCareerEngine';
 import { CalendarFixture, CareerSlot, Club } from '../../types/game';
 import { ClubCrest } from '../ui/ClubCrest';
 import { GameIcon } from '../ui/GameIcon';
@@ -235,6 +238,7 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
   const isRedSuspension = (slot.suspension_reason || '')
     .toLowerCase()
     .includes('vermelho');
+  const benchInfo = getReserveBenchChance(slot);
   const fitnessMeta = getFitnessMeta(displayEnergy, isInjured);
   const squadRel = Math.max(
     0,
@@ -684,6 +688,32 @@ export const MatchCalendarHub: React.FC<MatchCalendarHubProps> = ({
             </>
           )}
         </p>
+
+        {/* Status de Banco de Reservas (quando ainda não é titular) */}
+        {!isBlockedFromPlaying && !slot.is_starter && (
+          <div
+            className="rounded-xl border p-3 flex items-start justify-between gap-3"
+            style={{
+              backgroundColor: '#1E1B10',
+              borderColor: '#574B15',
+            }}
+          >
+            <div className="flex items-start gap-2.5 min-w-0">
+              <GameIcon name="icon-bench" size={24} className="mt-0.5" />
+              <div className="min-w-0">
+                <div className="font-heading font-extrabold text-xs text-[#FFEA00] uppercase">
+                  Você começa no Banco de Reservas
+                </div>
+                <p className="text-[11px] sm:text-xs text-[#D4D4D4] mt-0.5">
+                  {benchInfo.statusLabel}. Se estiver mal ou com OVR baixo, pode ficar o jogo todo no banco.
+                </p>
+              </div>
+            </div>
+            <span className="px-2.5 py-1 rounded-full bg-[#FFEA00] text-[#1A1A1A] font-heading font-extrabold text-[11px] shrink-0">
+              {benchInfo.enterChancePct}% entrar
+            </span>
+          </div>
+        )}
 
         {/* Alertas de Bloqueio (Lesão no DM ou Suspensão por Cartão) */}
         {isBlockedFromPlaying && (
